@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ekranik">
+<title>Ekranik – rodzic</title>
+<style>
+:root{--bg:#0b0d10;--side:#111418;--card:#15191e;--card2:#1b2027;--ink:#eef2f0;--mute:#8d97a0;--line:#232a32;--acc:#35d07f;--acc2:#1f9d5c;--acc-ink:#04170c;--acc-soft:rgba(53,208,127,.12);--night-soft:#1d2430;--bad:#ff6b7d;--bad-soft:rgba(255,107,125,.12);--ok:#35d07f;--ok-soft:rgba(53,208,127,.14);--field:#0f1216;--r:18px}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 85% -10%,rgba(53,208,127,.13),transparent 70%),radial-gradient(600px 400px at -10% 110%,rgba(53,208,127,.07),transparent 70%)}
+h1,h2,h3,p{margin:0}
+h2{font-size:18px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:650}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:22px 24px 64px}
+.wrap:has(nav){display:grid;grid-template-columns:248px 1fr;gap:24px;align-items:start}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.wrap:has(nav) header{position:sticky;top:22px;flex-direction:column;align-items:stretch;background:var(--side);border:1px solid var(--line);border-radius:24px;padding:18px 12px;margin:0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;margin-right:auto;letter-spacing:-.01em}
+.wrap:has(nav) .logo{padding:2px 10px 16px;margin:0 0 8px;border-bottom:1px solid var(--line)}
+.logo svg{width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(53,208,127,.45))}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--mute);padding:11px 14px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;text-align:left;transition:background .15s,color .15s}
+nav button svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:var(--card2);color:var(--ink)}
+nav button[aria-current=page]{background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 0 0 1px rgba(53,208,127,.25)}
+nav .out{margin-top:10px;border-top:1px solid var(--line);border-radius:0;padding-top:16px}
+nav .out:hover{background:none;color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:16px}
+.grid{display:block}
+.grid .card{margin:0 0 16px}
+.mute{color:var(--mute)}
+.small{font-size:13.5px}
+.big{font-size:clamp(44px,7vw,68px);line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#b8f3d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer;background:var(--card2);color:var(--ink);transition:transform .1s,filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(180deg,#45e08f,var(--acc));border-color:transparent;color:var(--acc-ink);box-shadow:0 6px 22px -8px rgba(53,208,127,.7)}
+.btn.bad{background:var(--bad-soft);border-color:rgba(255,107,125,.25);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 13px;min-width:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(53,208,127,.18)}
+input::placeholder{color:#5d6670}
+input[type=checkbox],input[type=radio]{width:19px;height:19px;accent-color:var(--acc);margin:0;flex:none}
+input[type=time]::-webkit-calendar-picker-indicator{filter:invert(.7)}
+label.f{display:block;font-weight:600;margin:16px 0 7px;font-size:14px}
+label.c{display:flex;align-items:center;gap:10px;cursor:pointer}
+.day{margin-top:26px}
+.strip{position:relative;height:60px;border-radius:14px;background:var(--field);border:1px solid var(--line);overflow:hidden}
+.strip .n{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#171c24 0 6px,#1a2029 6px 12px)}
+.strip .u{position:absolute;bottom:0;background:linear-gradient(180deg,#5ef0a3,var(--acc2));border-radius:4px 4px 0 0;box-shadow:0 0 14px rgba(53,208,127,.35)}
+.strip .now{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #fff}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:7px;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:18px;font-size:12.5px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.key i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.key span:nth-child(1) i{background:var(--acc)!important}
+.key span:nth-child(2) i{background:#232b36!important}
+.key span:last-child i{background:#fff!important}
+.list>div{padding:13px 0;border-top:1px solid var(--line)}
+.list>div:first-child{border-top:0}
+.bar{height:6px;border-radius:3px;background:var(--field);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),#5ef0a3);border-radius:3px}
+.tag{font-size:12.5px;font-weight:650;padding:4px 11px;border-radius:999px;background:var(--night-soft);color:var(--mute);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.req{background:linear-gradient(135deg,rgba(53,208,127,.16),rgba(53,208,127,.05));border:1px solid rgba(53,208,127,.35);color:var(--ink);border-radius:var(--r);padding:18px 24px;margin-bottom:16px;box-shadow:0 10px 40px -20px rgba(53,208,127,.6)}
+.req p{color:var(--mute)}
+.req .btn{background:var(--card2)}.req .btn.yes{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.warn{background:var(--bad-soft);color:var(--bad);border:1px solid rgba(255,107,125,.25);border-radius:14px;padding:12px 16px;margin-top:12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:18px}
+.week div{text-align:center}.week .col{height:140px;display:flex;align-items:flex-end;background:var(--field);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.week .col i{display:block;width:100%;background:linear-gradient(180deg,#2a3340,#202833)}
+.week .today .col i{background:linear-gradient(180deg,#5ef0a3,var(--acc2));box-shadow:0 0 18px rgba(53,208,127,.4)}
+.lim{display:grid;grid-template-columns:120px 1fr 90px;gap:14px;align-items:center;padding:9px 0}
+.lim input{padding:0;accent-color:var(--acc);width:100%;border:0;background:none;box-shadow:none}
+.lim output{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.narrow{max-width:440px;margin:7vh auto 0;box-shadow:0 30px 80px -40px rgba(53,208,127,.45)}
+.full{width:100%}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(8px);background:var(--card2);border:1px solid rgba(53,208,127,.35);color:var(--ink);padding:11px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw;box-shadow:0 10px 30px -10px #000}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.live{display:inline-flex;align-items:center;gap:9px;background:var(--card2);border:1px solid var(--line);color:#fff;font-weight:650;font-size:14px;padding:6px 15px 6px 11px;border-radius:999px}
+.live i{width:11px;height:11px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{background:#5a1c1c;box-shadow:none}}
+.code{font-size:clamp(34px,7vw,50px);font-weight:700;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--acc);text-shadow:0 0 24px rgba(53,208,127,.45)}
+.codein{font-size:24px;letter-spacing:.1em;text-align:center;width:calc(9ch + 28px);font-variant-numeric:tabular-nums}
+
+.ico{width:30px;height:30px;border-radius:9px;flex:none;object-fit:contain;background:var(--card2);padding:2px}
+.ico.l{display:inline-grid;place-items:center;font-weight:700;color:var(--acc);font-size:14px;padding:0}
+.app{display:flex;align-items:center;gap:12px;min-width:0}
+.app>div{min-width:0}
+.badge{margin-left:auto;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
+.badge.r{background:#ff3b3b;color:#fff}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding:4px 2px;margin-top:12px}
+.bub{max-width:80%;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--card2);overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--acc-soft);border:1px solid rgba(53,208,127,.3)}
+.bub small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.bub audio{width:250px;max-width:100%;height:38px;display:block}
+textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 13px;width:100%;min-height:76px;resize:vertical}
+textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(53,208,127,.18)}
+.btn.rec{background:var(--bad-soft);border-color:rgba(255,107,125,.35);color:var(--bad)}
+.btn.rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b3b;margin-right:8px;animation:pl 1s infinite}
+.helpv{position:relative;outline:0;border-radius:12px;overflow:hidden;border:2px solid var(--acc);cursor:crosshair;touch-action:none;background:#000;box-shadow:0 0 40px -12px rgba(53,208,127,.6)}
+.helpv:focus{box-shadow:0 0 0 3px rgba(53,208,127,.35)}
+.helpv img{display:block;width:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.keys .btn{padding:8px 13px;font-size:13.5px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.opt:first-of-type{border-top:0}
+.opt input{margin-top:3px}
+.opt b{display:block;font-weight:650}
+.opt span{color:var(--mute);font-size:13.5px}
+.steps{margin:10px 0 0;padding-left:20px}.steps li{margin:6px 0}
+code{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px;overflow-wrap:anywhere}
+
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.ring{position:relative;width:168px;height:168px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .bg{stroke:var(--field)}
+.ring .fg{stroke:url(#rg);filter:drop-shadow(0 0 8px rgba(53,208,127,.5));transition:stroke-dashoffset .6s}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:30px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ring small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;background:var(--card2);border:1px solid var(--line);max-width:100%}
+.pill i{width:9px;height:9px;border-radius:50%;background:#5d6670;flex:none}
+.pill.on i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.pill .ico{width:20px;height:20px;border-radius:6px;padding:1px}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:20px}
+.quick button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:13px 14px;font:inherit;font-weight:650;cursor:pointer;text-align:left;transition:border-color .15s,transform .1s}
+.quick button:hover{border-color:rgba(53,208,127,.45)}
+.quick button:active{transform:scale(.97)}
+.quick button svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.quick button small{font-weight:500;color:var(--mute);font-size:12.5px}
+.quick button.bad svg{stroke:var(--bad)}
+.quick button.act{border-color:var(--acc);background:var(--acc-soft)}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.task .tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.task.done .tick{border-color:var(--acc)}
+.task.ok .tick{background:var(--acc);border-color:var(--acc)}
+.task.ok .tick::after{content:"";width:9px;height:5px;border:solid var(--acc-ink);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.task .t{flex:1;min-width:0}
+.fire{display:inline-flex;align-items:center;gap:6px}
+.fire svg{width:18px;height:18px;fill:#ffb03b}
+.privbox{display:grid;place-items:center;text-align:center;gap:8px;min-height:220px;padding:28px;border-radius:12px;background:repeating-linear-gradient(135deg,#12161b 0 14px,#151a20 14px 28px);border:1px solid var(--line)}
+.privbox svg{width:42px;height:42px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.helpv .privbox{position:absolute;inset:0;border-radius:0}
+.helpv.full{position:fixed;inset:0;z-index:60;border-radius:0;display:flex;align-items:center;justify-content:center}
+.helpv.full img{max-height:100vh;width:auto;max-width:100vw}
+.helpv .fsx{position:absolute;right:10px;top:10px;z-index:2;display:none}
+.helpv.full .fsx{display:inline-block}
+@media(max-width:860px){
+ .wrap,.wrap:has(nav){display:block;padding:14px}
+ .wrap:has(nav) header{position:static;flex-direction:column;border-radius:22px;padding:14px 10px;margin-bottom:16px}
+ .wrap:has(nav) .logo{padding:0 8px 12px;margin-bottom:6px}
+ header,nav{min-width:0;max-width:100%}
+ nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;flex-direction:row;overflow-x:auto;gap:2px;scrollbar-width:none;background:rgba(17,20,24,.94);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 30px -8px #000}
+ nav button{flex-direction:column;gap:3px;font-size:11px;padding:7px 10px;border-radius:16px;min-width:64px;align-items:center;position:relative}
+ nav button svg{width:21px;height:21px}
+ nav .badge{position:absolute;top:2px;right:8px;margin:0;font-size:10px;padding:0 5px;min-width:16px}
+ nav .out{border-top:0;margin:0;padding-top:7px}
+ .wrap:has(nav){padding-bottom:110px}
+ .wrap:has(nav) header{padding:10px 12px;border-radius:18px}
+ .wrap:has(nav) .logo{border:0;padding:0;margin:0}
+ .hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px}
+ .hero .row{justify-content:center}
+ nav .out{margin:0;border:0;padding-top:9px}
+ .card{padding:20px}
+ .lim{grid-template-columns:96px 1fr 70px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><header id="head"></header><main id="app"></main></div>
+<div id="toast" role="status"></div>
+<script>window.EKREMOTE=true</script>
+<script>
+const $=s=>document.querySelector(s),DAYS=['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'],SH=['pon.','wt.','śr.','czw.','pt.','sob.','niedz.'];
+const LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="19" rx="6" fill="#151a20" stroke="#35d07f" stroke-width="1.6"/><circle cx="16" cy="13.5" r="5.6" fill="#35d07f"/><circle cx="19.2" cy="11.4" r="4.7" fill="#151a20"/><rect x="10" y="26" width="12" height="3" rx="1.5" fill="#35d07f"/></svg>';
+const IC={dzis:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',podglad:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',limity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',apki:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',ustaw:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
+IC.wiad='<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>';
+IC.strony='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>';
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+let BASE='',token='',tab='dzis',P=null,C=null,view='',gone=false,pend={wait:0,unread:0,help:''},msgs=[];
+try{token=sessionStorage.getItem('t')||''}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hm=s=>{s=Math.max(0,s);let m=s>0&&s<60?1:Math.floor(s/60),h=Math.floor(m/60);m%=60;return h?h+' h'+(m?' '+m+' min':''):m+' min'};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)}
+async function api(u,b){
+  const r=await fetch(BASE+'/api/'+u,{method:b?'POST':'GET',headers:{'X-Ekranik':'1','X-Token':token,...(b?{'Content-Type':'application/json'}:{})},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status==401&&u!='login')logout();if(window.EKREMOTE&&(r.status==530||r.status==502||r.status==404)&&u!='login'){findBase()}throw Error(j.error||'Coś poszło nie tak. Spróbuj ponownie.')}
+  return j}
+const act=async(f,ok)=>{try{await f();if(ok)toast(ok)}catch(e){toast(e.message)}};
+function setTok(t){token=t;try{sessionStorage.setItem('t',t)}catch(e){}}
+function logout(){stopView();stopHelp();setTok('');P=null;location.hash='';route()}
+const typing=()=>{const f=document.activeElement;return f&&f.matches('input,select,textarea')};
+
+// ikony programów: z laptopa dziecka, a gdy ich brak, pierwsza litera
+function ico(exe,name){
+  const l=esc((name||exe||'?').trim()[0]?.toUpperCase()||'?');
+  if(!exe)return `<span class="ico l">${l}</span>`;
+  const src=window.EKicon?EKicon(exe,name):BASE+'/api/icon?exe='+encodeURIComponent(exe);
+  return src?`<img class="ico" src="${esc(src)}" alt="" data-l="${l}" onerror="icoFail(this)">`:`<span class="ico l">${l}</span>`}
+function icoFail(el){const s=document.createElement('span');s.className='ico l';s.textContent=el.dataset.l;el.replaceWith(s)}
+const audioSrc=id=>window.EKaudio?EKaudio(id):BASE+'/api/audio?id='+id+(location.hash=='#rodzic'?'&t='+encodeURIComponent(token):'');
+
+function strip(d){
+  let h='';const seg=(a,b)=>`<div class="n" style="left:${a/14.4}%;width:${(b-a)/14.4}%"></div>`;
+  for(const[a,b]of d.nights||[])h+=seg(a,b);
+  (d.hours||[]).forEach((s,i)=>{if(s>0)h+=`<div class="u" style="left:calc(${i/.24}% + 2px);width:calc(${1/.24}% - 4px);height:${Math.max(6,s/36)}%" title="${i}:00 – ${hm(s)}"></div>`});
+  h+=`<div class="now" style="left:${d.nowMin/14.4}%"></div>`;
+  return `<div class="day"><div class="strip" role="img" aria-label="Użycie laptopa w ciągu doby">${h}</div><div class="ticks"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div class="key"><span><i></i>używanie laptopa</span>${(d.nights||[]).length?'<span><i></i>godziny snu</span>':''}<span><i style="width:2px"></i>teraz</span></div></div>`}
+function status(d){
+  if(d.reason=='lock')return[d.lockMsg||'Zablokowany',d.lockTill?'Laptop odblokuje się o '+d.lockTill+'.':'Rodzic zablokował laptop.'];
+  if(d.reason=='break')return['Przerwa','Popatrz w dal i rozprostuj nogi. Wróć o '+d.breakEnd+'.'];
+  if(d.reason=='bed')return['Pora snu','Laptop odblokuje się o '+d.bedEnd+'.'];
+  if(d.reason=='limit')return['Koniec czasu','Dzisiejszy limit został wykorzystany.'];
+  if(d.remaining<0)return['Bez limitu','Dziś użyto '+hm(d.used)+'.'];
+  return[hm(d.remaining),'zostało na dziś. Użyto '+hm(d.used)+' z '+hm(d.limit)+'.']}
+const nameOf=(exe)=>{const d=P||C;return(d.rules||[]).find(x=>x.target==exe)?.name||(P&&P.known||[]).find(x=>x.exe==exe)?.name||exe.replace(/\.exe$/,'')};
+function what(r){
+  if(r.kind=='newapp')return `Nowy program: ${esc(nameOf(r.target))}`;
+  if(r.kind=='app'||r.kind=='site')return `Odblokowanie: ${esc(r.kind=='app'?nameOf(r.target):r.target)} na ${hm(r.minutes*60)}`;
+  return `${hm(r.minutes*60)} więcej`}
+IC.obiad='<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 2 2M11 3v5a2 2 0 0 1-2 2M17 21V3c-2 1.5-3 4-3 7v4h3"/>';
+IC.nauka='<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 2 3 3.5 6 3.5s6-1.5 6-3.5V9"/>';
+IC.spac='<path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z"/>';
+IC.plus='<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>';
+IC.lock='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
+IC.zadania='<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>';
+const FIRE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.4 1.2-4 2.5-5 0 2 1 3 2 3.5C11 9 10 6 12 2z"/></svg>';
+function ring(d){
+  const[a,b]=status(d),tot=Math.max(1,d.limit||1),frac=d.reason?0:d.remaining<0?1:Math.max(0,Math.min(1,d.remaining/tot)),R=78,L=2*Math.PI*R;
+  return `<div class="ring" role="img" aria-label="${esc(a)} ${esc(b)}"><svg viewBox="0 0 180 180"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ff2ab"/><stop offset="1" stop-color="#1f9d5c"/></linearGradient></defs><circle class="bg" cx="90" cy="90" r="${R}"/><circle class="fg" cx="90" cy="90" r="${R}" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-frac)}"/></svg><div><span><b>${d.reason?'–':d.remaining<0?'∞':hm(d.remaining).replace(' min','<small style="display:inline;font-size:15px"> min</small>')}</b><small>${d.reason?'zablokowane':d.remaining<0?'bez limitu':'zostało'}</small></span></div></div>`}
+const c3=c=>c?c.slice(0,3)+' '+c.slice(3):'';
+const ST={wait:['','czeka na odpowiedź'],yes:['ok','przyznane'],no:['bad','odrzucone']};
+
+// ---------- nagrywanie głosu ----------
+let recorder=null,recTimer=null;
+const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+async function toggleRec(btn,url,done){
+  if(recorder){recorder.stop();return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Brak dostępu do mikrofonu.');return}
+  const chunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  recorder.onstop=async()=>{clearTimeout(recTimer);stream.getTracks().forEach(t=>t.stop());recorder=null;btn.classList.remove('rec');btn.textContent='Nagraj głos';
+    const blob=new Blob(chunks,{type:chunks[0]?.type||'audio/webm'});if(blob.size<100)return;
+    try{const r=await fetch(BASE+url,{method:'POST',headers:{'X-Ekranik':'1','X-Token':token,'Content-Type':blob.type},body:blob});if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Nie udało się wysłać nagrania.');toast('Nagranie wysłane');done&&done()}catch(e){toast(e.message)}};
+  recorder.start();btn.classList.add('rec');btn.textContent='Zakończ i wyślij';recTimer=setTimeout(()=>recorder&&recorder.stop(),60000)}
+function chat(list,me){
+  return `<div class="chat" id="chat">${list.map(m=>`<div class="bub ${m.from==me?'me':''}">${m.voice?`<audio controls preload="none" src="${esc(audioSrc(m.id))}"></audio>`:esc(m.text)}<small>${m.from=='child'?esc((P||C).child||'Dziecko'):'Rodzic'} · ${m.day==todayKey()?'':m.day.slice(8)+'.'+m.day.slice(5,7)+' '}${m.time}</small></div>`).join('')||'<p class="mute">Nie ma jeszcze wiadomości.</p>'}</div>`}
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const chatEnd=()=>{const c=$('#chat');if(c)c.scrollTop=c.scrollHeight};
+
+// ---------- panel dziecka ----------
+function drawChild(){
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div><button class="btn" onclick="location.hash='rodzic'">Panel rodzica</button>`;
+  const[a,b]=status(C),w=C.requests.find(r=>r.status=='wait'&&r.kind!='newapp');
+  let h='';
+  if(C.help=='live')h+='<p style="margin:0 0 12px"><span class="live"><i></i>Rodzic pomaga zdalnie i steruje komputerem</span> <button class="btn bad" style="margin-left:8px" onclick="childHelp(false)">Zakończ pomoc</button></p>';
+  else if(C.viewing)h+='<p style="margin:0 0 12px"><span class="live"><i></i>Rodzic ogląda ekran</span></p>';
+  if(C.school)h+=`<p class="req" style="margin-bottom:16px"><b>Teraz jest ${C.focus?'czas nauki':'czas szkoły'} (do ${esc(C.schoolEnd)}).</b> Działają tylko programy, na które pozwolił rodzic.</p>`;
+  const open=C.tasks.filter(x=>x.status!='ok');
+  h+=`<section class="card"><div class="hero">${ring(C)}<div><h1 style="font-size:28px">${C.reason?esc(a):'Twój czas na dziś'}</h1><p class="mute" style="margin-top:4px">${esc(b)}</p><div class="stat"><span class="pill fire">${FIRE}${C.streak} ${C.streak==1?'dzień':'dni'} w limicie z rzędu</span>${C.rollover?`<span class="pill">W banku: ${hm(C.bank)}</span>`:''}</div></div></div>${strip(C)}</section>
+  ${C.tasks.length?`<section class="card"><h2>Zadania za czas</h2><p class="mute small">Zrób zadanie, kliknij „Zrobione”, a gdy rodzic zatwierdzi, dostaniesz dodatkowy czas.</p><div style="margin-top:8px">${C.tasks.map(x=>`<div class="task ${x.status}"><span class="tick"></span><div class="t"><b>${esc(x.title)}</b><div class="mute small">+${x.minutes} min · ${{open:'do zrobienia',done:'czeka, aż rodzic sprawdzi',ok:'zrobione, czas dodany'}[x.status]}</div></div>${x.status=='open'?`<button class="btn main" onclick="taskDone(${x.id})">Zrobione</button>`:''}</div>`).join('')}</div></section>`:''}
+  ${C.rollover&&C.bank>=60?`<section class="card"><h2>Bank czasu</h2><p class="mute small">Masz ${hm(C.bank)} zaoszczędzone z poprzednich dni. Wykorzystaj, kiedy chcesz.</p><div class="row" style="margin-top:12px">${[15,30,60].filter(m=>m*60<=C.bank).map(m=>`<button class="btn" onclick="useBank(${m})">Użyj ${m} min</button>`).join('')}<button class="btn main" onclick="useBank(${Math.floor(C.bank/60)})">Użyj wszystkiego</button></div></section>`:''}
+  <section class="card"><h2>Poproś rodzica</h2><p class="mute small">Dostaniesz kod. Pokaż go rodzicowi, a on wpisze go w panelu na swoim telefonie.</p>
+  ${w?`<div style="margin-top:18px"><p class="mute">Kod dla rodzica</p><p class="code">${c3(w.code)}</p><p class="mute small">${what(w)}</p></div>`:`<form onsubmit="return ask(event)"><label class="f" for="k">Co odblokować</label><select id="k" class="full"><option value="time|">Więcej czasu na laptopie</option>${C.rules.map(x=>`<option value="${x.kind}|${esc(x.target)}">${x.kind=='app'?'Program':'Strona'}: ${esc(x.name)}${C.passes[x.target]?' (odblokowane do '+C.passes[x.target]+')':''}</option>`).join('')}</select>
+  <label class="f" for="m">Na ile</label><select id="m" class="full"><option value="15">15 minut</option><option value="30">30 minut</option><option value="60">1 godzina</option></select>
+  <label class="f" for="r">Po co? (nie musisz pisać)</label><input id="r" class="full" maxlength="120" placeholder="np. kończę lekcje"><button class="btn main" style="margin-top:16px">Pokaż kod dla rodzica</button></form>`}</section>
+  <section class="card"><h2>Wiadomości do rodzica</h2><p class="mute small">Napisz albo nagraj głos, np. gdy potrzebujesz więcej czasu albo chcesz o czymś przypomnieć.</p>${chat(msgs,'child')}
+  <form onsubmit="return childMsg(event)" style="margin-top:12px"><label class="f" for="cm">Twoja wiadomość</label><textarea id="cm" maxlength="500" placeholder="np. Pamiętaj, że jutro mam wycieczkę i potrzebuję 20 zł"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn main">Wyślij</button>${canRec()?`<button type="button" class="btn" onclick="toggleRec(this,'/api/voice',()=>{view='';route()})">Nagraj głos</button>`:''}</div></form></section>
+  <section class="card"><h2>Pomoc zdalna</h2>${C.help=='live'?'<p class="mute" style="margin:6px 0 12px">Rodzic widzi twój ekran i może klikać oraz pisać. Na górze ekranu jest pasek z przyciskiem Zakończ.</p><button class="btn bad" onclick="childHelp(false)">Zakończ pomoc</button>':C.help=='wait'?'<p class="mute" style="margin:6px 0 12px">Czekam, aż rodzic się połączy. Rodzic dostał powiadomienie.</p><button class="btn" onclick="childHelp(false)">Anuluj</button>':'<p class="mute" style="margin:6px 0 12px">Coś nie działa? Rodzic może zobaczyć twój ekran i pomóc ze swojego telefonu albo komputera. Działa to tylko wtedy, gdy sam o to poprosisz, i możesz to zakończyć w każdej chwili.</p><button class="btn main" onclick="childHelp(true)">Poproś o pomoc</button>'}</section>
+  <section class="card"><h2>Dzisiejsze prośby</h2><div class="list" style="margin-top:8px">${C.requests.map(r=>`<div class="between"><span>${what(r)}</span><span class="tag ${ST[r.status][0]}">${ST[r.status][1]}</span></div>`).join('')||'<p class="mute">Nie ma dziś żadnych próśb.</p>'}</div>
+  <h2 style="margin-top:24px">Co widzi rodzic</h2><p class="mute small" style="margin-top:6px">Czas przy laptopie, nazwy używanych programów i nazwy stron (sama nazwa z karty przeglądarki, np. „YouTube”). Rodzic może włączyć podgląd ekranu i wtedy w rogu widać napis „Rodzic ogląda ekran”. Pomoc zdalna działa tylko na twoją prośbę. Ekranik nie zapisuje haseł, tego, co piszesz w innych programach, ani nagrań ekranu.</p></section>`;
+  $('#app').innerHTML=h;chatEnd()}
+function ask(e){e.preventDefault();const[kind,target]=$('#k').value.split('|');act(async()=>{await api('request',{kind,target,minutes:+$('#m').value,reason:$('#r').value});view='';await route()});return false}
+function childMsg(e){e.preventDefault();act(async()=>{await api('msg',{text:$('#cm').value});$('#cm').value='';view='';await route()},'Wiadomość wysłana');return false}
+const taskDone=id=>act(async()=>{await api('taskdone',{id});view='';await route()},'Super! Rodzic dostał powiadomienie');
+const useBank=m=>act(async()=>{await api('bank',{minutes:m});view='';await route()},'Dodano '+m+' min z banku');
+const childHelp=on=>act(async()=>{await api('help',{on});view='';await route()},on?'Rodzic dostał prośbę o pomoc':'');
+
+// ---------- logowanie ----------
+function userPick(us,sel){return us.map(u=>`<label class="c" style="padding:8px 0"><input type="checkbox" name="u" value="${esc(u.name)}" ${sel.includes(u.name.toLowerCase())?'checked':''}><span>${esc(u.name)}${u.admin?' <span class="mute small">(administrator)</span>':''}</span></label>`).join('')||'<p class="mute">Nie znaleziono kont.</p>'}
+const picked=()=>[...document.querySelectorAll('[name=u]:checked')].map(x=>x.value);
+async function drawSetup(){
+  const us=await api('users');
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>`;
+  $('#app').innerHTML=`<section class="card narrow"><h2>Pierwsze uruchomienie</h2><p class="mute" style="margin-top:6px">To hasło wpisuje rodzic. Zapisz je, bo nie da się go odczytać.</p>
+  <form onsubmit="return setup(event)"><label class="f" for="p1">Hasło rodzica (co najmniej 8 znaków)</label><input id="p1" type="password" class="full" minlength="8" required autocomplete="new-password"><label class="f" for="p2">Powtórz hasło</label><input id="p2" type="password" class="full" required autocomplete="new-password">
+  <p class="f" style="font-weight:600;margin-top:18px">Którego konta pilnować?</p>${userPick(us,[])}<p class="mute small">Wybierz konto dziecka. Konta rodzica nie zaznaczaj.</p><button class="btn main full" style="margin-top:18px">Zapisz i otwórz panel</button></form></section>`}
+function setup(e){e.preventDefault();if($('#p1').value!=$('#p2').value){toast('Hasła się różnią');return false}
+  act(async()=>{const j=await api('setup',{password:$('#p1').value,users:picked()});setTok(j.token);view='';location.hash='rodzic';route()});return false}
+function drawLogin(){
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>${window.EKREMOTE?`<button class="btn" onclick="try{localStorage.removeItem('ekTopic')}catch(e){}location.reload()">Inny laptop</button>`:`<button class="btn" onclick="location.hash=''">Wróć</button>`}`;
+  $('#app').innerHTML=`<section class="card narrow"><h2>Panel rodzica</h2><form onsubmit="return login(event)"><label class="f" for="p">Hasło</label><input id="p" type="password" class="full" required autocomplete="current-password"><div id="c2" hidden><label class="f" for="pc">Kod z aplikacji Authenticator</label><input id="pc" class="full codein" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" style="width:100%"></div><button class="btn main full" style="margin-top:16px">Zaloguj</button></form></section>`;$('#p').focus()}
+function login(e){e.preventDefault();(async()=>{try{
+  const r=await fetch(BASE+'/api/login',{method:'POST',headers:{'X-Ekranik':'1','Content-Type':'application/json'},body:JSON.stringify({password:$('#p').value,code:$('#pc').value.replace(/\s/g,'')})});
+  const j=await r.json().catch(()=>({}));
+  if(j.need2fa){$('#c2').hidden=false;$('#pc').focus();toast('Wpisz kod z aplikacji Authenticator');return}
+  if(!r.ok)throw Error(j.error||'Nie udało się zalogować.');
+  $('#p').value='';setTok(j.token);view='';route()}catch(e){toast(e.message)}})();return false}
+
+// ---------- panel rodzica ----------
+const APP_URL='https://bh7hbartosz-lang.github.io/ekranik/';
+const TABS={dzis:'Dziś',wiad:'Wiadomości',podglad:'Podgląd i pomoc',zadania:'Zadania',limity:'Limity',apki:'Programy',strony:'Strony',ustaw:'Ustawienia'};
+function navBadge(k){
+  if(k=='dzis'&&pend.wait)return `<span class="badge">${pend.wait}</span>`;
+  if(k=='wiad'&&pend.unread)return `<span class="badge">${pend.unread}</span>`;
+  if(k=='podglad'&&pend.help=='wait')return '<span class="badge r">!</span>';
+  if(k=='zadania'&&P&&P.tasks.some(x=>x.status=='done'))return `<span class="badge">${P.tasks.filter(x=>x.status=='done').length}</span>`;
+  return ''}
+function drawNav(){
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div><nav>${Object.entries(TABS).map(([k,v])=>`<button onclick="go('${k}')" ${k==tab?'aria-current="page"':''}>${svg(k)}${v}${navBadge(k)}</button>`).join('')}<button class="out" onclick="act(()=>api('logout',{})).then(logout)">${svg('out')}Wyloguj</button></nav>`}
+const opt=(id,on,title,desc,ch)=>`<label class="opt"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="${ch||`save({${id}:this.checked})`}"><div><b>${title}</b><span>${desc}</span></div></label>`;
+function drawParent(){
+  const c=P.config;drawNav();
+  let h='';
+  if(tab=='dzis'){
+    const[a,b]=status(P);
+    if(pend.help=='wait')h+=`<div class="req between" style="border-color:rgba(255,80,80,.45);background:linear-gradient(135deg,rgba(255,80,80,.14),rgba(255,80,80,.04))"><div><h3>${esc(P.child)} prosi o pomoc zdalną</h3><p>Zobaczysz ekran i pomożesz myszą oraz klawiaturą.</p></div><button class="btn main" onclick="go('podglad');startHelp()">Połącz i pomóż</button></div>`;
+    h+=`<section class="card"><form class="between" onsubmit="return code(event)"><div><h2>Kod z ekranu dziecka</h2><p class="mute small">Dziecko pokazuje kod, a ty go wpisujesz. Prośba od razu zostaje przyjęta.</p></div><div class="row"><input id="cd" class="codein" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-label="Kod z ekranu dziecka"><button class="btn main">Zatwierdź</button></div></form></section>`;
+    h+=P.requests.filter(r=>r.status=='wait').map(r=>`<div class="req between"><div class="app">${r.kind=='newapp'||r.kind=='app'?ico(r.target,nameOf(r.target)):''}<div><h3>${r.kind=='time'||!r.kind?'Prośba o '+hm(r.minutes*60):what(r)}</h3><p>${r.kind=='newapp'?'Pierwsze uruchomienie, ':''}${r.reason?esc(r.reason)+', ':''}godz. ${r.time}</p></div></div><div class="row"><button class="btn yes" onclick="doAct('yes',{id:${r.id}},'Zgoda wysłana')">Zgoda</button><button class="btn" onclick="doAct('no',{id:${r.id}},'Prośba odrzucona')">Odmów</button></div></div>`).join('');
+    h+=P.tasks.filter(x=>x.status=='done').map(x=>`<div class="req between"><div><h3>Zrobione: ${esc(x.title)}</h3><p>Nagroda +${x.minutes} min, zgłoszone o ${esc(x.when)}</p></div><div class="row"><button class="btn yes" onclick="task('ok',${x.id},'Nagroda przyznana')">Zatwierdź</button><button class="btn" onclick="task('no',${x.id},'Zadanie wróciło do zrobienia')">Jeszcze nie</button></div></div>`).join('');
+    const nw=P.now||{},blocked=c.locked||P.reason=='lock';
+    h+=`<section class="card"><div class="hero">${ring(P)}<div><div class="row"><span class="pill ${nw.online?'on':''}"><i></i>${nw.online?'Teraz przy laptopie':'Nie korzysta z laptopa'}</span>${nw.online&&nw.exe?`<span class="pill">${ico(nw.exe,nw.app)}${esc(nw.app)}${nw.site?' · '+esc(nw.site):''}</span>`:''}${P.focus?'<span class="pill on"><i></i>Tryb nauki</span>':''}</div>
+    <h1 style="font-size:26px;margin-top:14px">${esc(P.child)}${P.reason?' · '+esc(a):''}</h1><p class="mute" style="margin-top:4px">${esc(b)}</p>
+    <div class="stat"><span class="pill fire">${FIRE}${P.streak} ${P.streak==1?'dzień':'dni'} w limicie</span>${P.rollover?`<span class="pill">Bank czasu: ${hm(P.bank)}</span>`:''}</div></div></div>
+    <div class="quick">
+     <button onclick="doAct('grant',{minutes:15},'Dodano 15 minut')">${svg('plus')}+15 min<small>więcej czasu</small></button>
+     <button onclick="doAct('grant',{minutes:60},'Dodano godzinę')">${svg('plus')}+1 h<small>więcej czasu</small></button>
+     <button onclick="doAct('dinner',{minutes:30},'Laptop zablokowany na obiad')">${svg('obiad')}Obiad<small>blokada na 30 min</small></button>
+     <button class="${P.focus?'act':''}" onclick="${P.focus?`doAct('focusoff',{},'Koniec nauki')`:`doAct('focus',{minutes:45},'Tryb nauki na 45 min')`}">${svg('nauka')}${P.focus?'Zakończ naukę':'Nauka 45 min'}<small>tylko dozwolone programy</small></button>
+     <button onclick="doAct('sleep',{},'Dobranoc! Laptop zablokowany do rana')">${svg('spac')}Idź spać<small>blokada do 7:00</small></button>
+     <button class="${blocked?'act':'bad'}" onclick="${blocked?`doAct('unlock',{},'Laptop odblokowany')`:`doAct('lock',{},'Laptop zablokowany')`}">${svg('lock')}${blocked?'Odblokuj':'Zablokuj'}<small>${blocked?'koniec blokady':'od razu'}</small></button>
+    </div>${strip(P)}</section>`;
+    if(!c.users.length)h+='<p class="warn" style="margin:0 0 16px">Żadne konto nie jest pilnowane. Wybierz konto dziecka w Ustawieniach.</p>';
+    const mx=Math.max(1,...P.apps.map(x=>x.sec)),sx=Math.max(1,...P.sites.map(x=>x.sec)),wm=Math.max(3600,...P.week.map(x=>x.sec));
+    h+=`<section class="card"><h2>Programy dziś</h2><div class="list" style="margin-top:8px">${P.apps.slice(0,10).map(x=>`<div><div class="between"><span class="app">${ico(x.exe,x.name)}${esc(x.name)}</span><span class="mute">${hm(x.sec)}</span></div><div class="bar"><i style="width:${x.sec/mx*100}%"></i></div></div>`).join('')||'<p class="mute">Nic jeszcze nie uruchomiono.</p>'}</div></section>
+    <section class="card"><h2>Strony dziś</h2><p class="mute small">Nazwy stron z kart przeglądarki, bez adresów i treści.</p><div class="list" style="margin-top:8px">${P.sites.slice(0,10).map(x=>`<div><div class="between"><span class="app">${ico('',x.name)}${esc(x.name)}</span><span class="mute">${hm(x.sec)}</span></div><div class="bar"><i style="width:${x.sec/sx*100}%"></i></div></div>`).join('')||'<p class="mute">Dziś nie było jeszcze stron.</p>'}</div></section>
+    <section class="card"><h2>Ostatnie 7 dni</h2><div class="week">${P.week.map((x,i)=>`<div class="${i==6?'today':''}"><div class="col" title="${hm(x.sec)}"><i style="height:${x.sec/wm*100}%"></i></div><div class="small" style="margin-top:6px">${SH[x.wd]}</div><div class="small mute">${x.sec?(x.sec/3600).toFixed(1).replace('.',',')+' h':'0'}</div></div>`).join('')}</div></section>`}
+  if(tab=='wiad'){
+    h+=`<section class="card"><h2>Wiadomości z ${esc(P.child)}</h2>${chat(msgs,'parent')}
+    <form onsubmit="return parentMsg(event)" style="margin-top:12px"><label class="f" for="pm">Odpowiedź</label><textarea id="pm" maxlength="500" placeholder="np. Za 10 minut obiad!"></textarea>
+    <label class="c" style="margin-top:10px"><input type="checkbox" id="pop" checked>Pokaż na ekranie dziecka, na wierzchu wszystkich okien</label>
+    <div class="row" style="margin-top:12px"><button class="btn main">Wyślij</button>${canRec()?`<button type="button" class="btn" onclick="toggleRec(this,'/api/pvoice?popup='+($('#pop').checked?1:0),loadMsgs)">Nagraj głos</button>`:''}</div></form></section>`}
+  if(tab=='podglad'){
+    const cn={tl:'lewym górnym',tr:'prawym górnym',bl:'lewym dolnym',br:'prawym dolnym'}[c.corner];
+    h+=`<section class="card" id="helpc">${helpHTML()}</section>
+    <section class="card"><div class="between"><div style="max-width:620px"><h2>Podgląd ekranu</h2><p class="mute small" style="margin-top:4px">Gdy podgląd jest włączony, w ${cn} rogu ekranu dziecka widać napis <b>Rodzic ogląda ekran</b> z czerwoną kropką. Obraz odświeża się co sekundę i nie jest nigdzie zapisywany.</p></div><button class="btn main" id="vbtn" onclick="toggleView()">${viewTimer?'Zatrzymaj podgląd':'Pokaż ekran'}</button></div><div id="vbox" style="margin-top:16px">${viewTimer?'<p class="mute">Łączenie…</p>':''}</div></section>`}
+  if(tab=='zadania'){
+    h+=`<section class="card"><h2>Zadania za czas</h2><p class="mute small" style="margin-top:4px">Dziecko oznacza zadanie jako zrobione, a ty zatwierdzasz. Wtedy dostaje dodatkowe minuty na dziś.</p><div style="margin-top:10px">${P.tasks.map(x=>`<div class="task ${x.status}"><span class="tick"></span><div class="t"><b>${esc(x.title)}</b><div class="mute small">+${x.minutes} min${x.repeat?' · codziennie':''} · ${{open:'do zrobienia',done:'czeka na zatwierdzenie',ok:'zrobione'}[x.status]}</div></div>${x.status=='done'?`<button class="btn yes main" onclick="task('ok',${x.id},'Nagroda przyznana')">Zatwierdź</button>`:''}<button class="btn" onclick="task('del',${x.id},'Usunięto')">Usuń</button></div>`).join('')||'<p class="mute">Nie ma jeszcze zadań. Dodaj pierwsze poniżej.</p>'}</div>
+    <form onsubmit="return addTask(event)"><label class="f" for="tt">Nowe zadanie</label><input id="tt" class="full" maxlength="80" placeholder="np. Posprzątaj pokój, Odrób lekcje, Wynieś śmieci" required>
+    <div class="row" style="margin-top:10px"><label for="tm" class="mute">Nagroda</label><select id="tm">${[10,15,20,30,45,60].map(m=>`<option value="${m}" ${m==30?'selected':''}>+${m} min</option>`).join('')}</select><label class="c"><input type="checkbox" id="tr" checked>Codziennie od nowa</label><button class="btn main">Dodaj zadanie</button></div></form></section>
+    <section class="card">${opt('rollover',c.rollover,'Bank czasu','Niewykorzystane minuty przechodzą na następne dni, np. na weekend. Dziecko samo decyduje, kiedy je wykorzysta.')}<div class="row" style="margin-top:6px"><label for="rm" class="mute">Najwyżej w banku</label><select id="rm" onchange="save({rollMax:+this.value})">${[30,60,90,120,180,240].map(m=>`<option value="${m}" ${c.rollMax==m?'selected':''}>${hm(m*60)}</option>`).join('')}</select><span class="pill">Teraz w banku: ${hm(P.bank)}</span></div></section>
+    <section class="card"><h2 class="fire">${FIRE}Seria: ${P.streak} ${P.streak==1?'dzień':'dni'} w limicie</h2><p class="mute small" style="margin-top:4px">Dziecko widzi swoją serię w panelu. Mieszczenie się w limicie dzień po dniu motywuje lepiej niż same blokady.</p></section>`}
+  if(tab=='limity'){
+    h+=`<section class="card"><label class="c"><input type="checkbox" id="lo" ${c.limitOn?'checked':''}><h2>Dzienny limit czasu</h2></label><div style="margin-top:12px">${DAYS.map((d,i)=>`<div class="lim"><label for="l${i}">${d}</label><input type="range" id="l${i}" min="0" max="720" step="15" value="${c.limits[i]}" oninput="this.nextElementSibling.value=hm(this.value*60)"><output>${hm(c.limits[i]*60)}</output></div>`).join('')}</div></section>
+    <section class="card"><label class="c"><input type="checkbox" id="bo" ${c.bedOn?'checked':''}><h2>Godziny snu</h2></label><p class="mute small" style="margin-top:4px">W tych godzinach laptop jest zablokowany.</p>
+    ${[['a','Noce przed dniem szkoły (niedziela–czwartek)',c.bedWeek],['b','Noce weekendowe (piątek i sobota)',c.bedWeekend]].map(([k,t,b])=>`<p style="font-weight:600;margin:16px 0 6px">${t}</p><div class="row"><span>od</span><input type="time" id="${k}1" value="${b[0]}" aria-label="${t}, od"><span>do</span><input type="time" id="${k}2" value="${b[1]}" aria-label="${t}, do"></div>`).join('')}</section>
+    <section class="card"><label class="c"><input type="checkbox" id="so" ${c.schoolOn?'checked':''}><h2>Czas szkoły</h2></label><p class="mute small" style="margin-top:4px">Od poniedziałku do piątku w tych godzinach działają tylko programy oznaczone w zakładce Programy jako „Zawsze dozwolony”.</p>
+    <div class="row" style="margin-top:12px"><span>od</span><input type="time" id="s1" value="${c.school[0]}" aria-label="Czas szkoły, od"><span>do</span><input type="time" id="s2" value="${c.school[1]}" aria-label="Czas szkoły, do"></div></section>
+    <section class="card"><label class="c"><input type="checkbox" id="bk" ${c.breaks?'checked':''}><h2>Przerwy dla oczu</h2></label><p class="mute small" style="margin-top:4px">Po dłuższym siedzeniu laptop sam robi krótką przerwę. Minutę wcześniej dziecko dostaje ostrzeżenie.</p>
+    <div class="row" style="margin-top:12px"><span>co</span><select id="be">${[30,45,60,90].map(m=>`<option value="${m}" ${c.breakEvery==m?'selected':''}>${m} min</option>`).join('')}</select><span>przerwa</span><select id="bl">${[2,5,10,15].map(m=>`<option value="${m}" ${c.breakLen==m?'selected':''}>${m} min</option>`).join('')}</select></div></section><button class="btn main" onclick="saveLim()">Zapisz limity</button>`}
+  if(tab=='apki'){
+    const known=P.known.filter(k=>!c.apps.some(a=>a.exe==k.exe));
+    h+=`<section class="card"><h2>Zasady dla programów</h2><div class="list" style="margin-top:8px">${c.apps.map((a,i)=>`<div class="between"><div class="app">${ico(a.exe,a.name)}<div><h3>${esc(a.name)} ${P.passes[a.exe]?`<span class="tag ok">odblokowany do ${P.passes[a.exe]}</span>`:''}</h3><span class="mute small">${esc(a.exe)}</span></div></div><div class="row"><select aria-label="Zasada dla ${esc(a.name)}" onchange="setApp(${i},this.value)"><option value="block" ${a.blocked?'selected':''}>Zablokowany</option>${[15,30,45,60,90,120,180].map(m=>`<option value="${m}" ${!a.blocked&&!a.free&&a.limit==m?'selected':''}>Limit ${hm(m*60)}</option>`).join('')}<option value="free" ${a.free?'selected':''}>Zawsze dozwolony</option></select><button class="btn" onclick="delApp(${i})">Usuń</button></div></div>`).join('')||'<p class="mute">Nie ma jeszcze żadnych zasad. Dodaj program poniżej.</p>'}</div>
+    <form onsubmit="return addApp(event)"><label class="f" for="ax">Dodaj program</label><div class="row"><input id="ax" list="kn" placeholder="np. RobloxPlayerBeta.exe" required style="flex:1 1 240px"><datalist id="kn">${known.map(k=>`<option value="${esc(k.exe)}">${esc(k.name)}</option>`).join('')}</datalist><button class="btn main">Dodaj</button></div><p class="mute small" style="margin-top:6px">„Zawsze dozwolony” nie liczy się do dziennego limitu i działa w czasie szkoły, np. Word albo program do lekcji.</p></form></section>
+    ${known.length?`<section class="card"><h2>Używane na tym laptopie</h2><p class="mute small">Kliknij, żeby ustawić zasadę.</p><div class="list" style="margin-top:8px">${known.slice(0,30).map(k=>`<div class="between"><span class="app">${ico(k.exe,k.name)}<span>${esc(k.name)} <span class="mute small">${esc(k.exe)}</span></span></span><button class="btn" onclick="quickApp('${esc(k.exe)}')">Dodaj zasadę</button></div>`).join('')}</div></section>`:''}
+    <section class="card">${opt('newApps',c.newApps,'Nowe programy wymagają zgody','Gdy dziecko pierwszy raz uruchomi program, którego jeszcze nie było na tym laptopie, program się zamknie, a ty dostaniesz prośbę z kodem. Wszystko, co już było używane, zostaje dozwolone.')}</section>`}
+  if(tab=='strony'){
+    h+=`<section class="card"><h2>Filtr stron</h2><p class="mute small" style="margin-top:4px">Działa w przeglądarkach Edge, Chrome i Brave na koncie dziecka. Gdy filtr jest włączony, Firefox, Opera i Vivaldi są zamykane. Zmiany zaczynają działać po ponownym otwarciu przeglądarki.</p><div style="margin-top:10px">
+    ${opt('safeSearch',c.safeSearch,'Bezpieczne wyszukiwanie','Google i Bing ukrywają treści dla dorosłych, a YouTube działa w trybie ograniczonym.')}
+    ${opt('adultBlock',c.adultBlock,'Blokuj strony dla dorosłych','Używa darmowego rodzinnego filtra Cloudflare, który blokuje strony dla dorosłych i strony z wirusami.')}
+    ${opt('noPrivate',c.noPrivate,'Wyłącz tryb incognito','Bez okien prywatnych, w których nie widać historii.')}
+    ${opt('allowOnly',c.allowOnly,'Tylko dozwolone strony','Działają wyłącznie strony z listy poniżej. Dobre dla młodszych dzieci.')}</div>
+    ${c.allowOnly?`<div class="list" style="margin-top:8px">${c.allowSites.map((s,i)=>`<div class="between"><span class="app">${ico('',s)}${esc(s)}</span><button class="btn" onclick="delAllow(${i})">Usuń</button></div>`).join('')||'<p class="mute">Lista jest pusta, więc żadna strona nie działa.</p>'}</div><form onsubmit="return addAllow(event)"><label class="f" for="wx">Dodaj dozwoloną stronę</label><div class="row"><input id="wx" placeholder="np. wikipedia.org" required style="flex:1 1 240px"><button class="btn main">Dodaj</button></div></form>`:''}</section>
+    <section class="card"><h2>Limity dla stron</h2><p class="mute small" style="margin-top:4px">Np. YouTube 30 minut dziennie. Gdy czas się skończy albo strona jest zablokowana, nad przeglądarką pojawia się animowana plansza i karta się zamyka.</p>
+    <div class="list" style="margin-top:8px">${c.siteLimits.map((r,i)=>`<div class="between"><span class="app">${ico('',r.name)}<span>${esc(r.name)} ${P.passes[r.name]?`<span class="tag ok">odblokowana do ${P.passes[r.name]}</span>`:''}<span class="mute small"> · dziś ${hm((P.sites.find(x=>x.name.toLowerCase()==r.name.toLowerCase())||{sec:0}).sec)}</span></span></span><div class="row"><select aria-label="Limit dla ${esc(r.name)}" onchange="setSL(${i},this.value)"><option value="block" ${r.blocked?'selected':''}>Zablokowana</option>${[15,30,45,60,90,120].map(m=>`<option value="${m}" ${!r.blocked&&r.limit==m?'selected':''}>Limit ${hm(m*60)}</option>`).join('')}</select><button class="btn" onclick="delSL(${i})">Usuń</button></div></div>`).join('')||'<p class="mute">Nie ma jeszcze limitów dla stron.</p>'}</div>
+    ${P.sites.filter(x=>!c.siteLimits.some(r=>r.name.toLowerCase()==x.name.toLowerCase())).length?`<p class="f" style="font-weight:600">Strony używane dziś</p><div class="row">${P.sites.filter(x=>!c.siteLimits.some(r=>r.name.toLowerCase()==x.name.toLowerCase())).slice(0,8).map(x=>`<button class="btn" onclick="addSL('${esc(x.name).replace(/'/g,'&#39;')}')">+ ${esc(x.name)}</button>`).join('')}</div>`:''}
+    <form onsubmit="event.preventDefault();addSL($('#slx').value);return false"><label class="f" for="slx">Dodaj stronę po nazwie z karty</label><div class="row"><input id="slx" placeholder="np. YouTube" required maxlength="40" style="flex:1 1 220px"><button class="btn main">Dodaj limit</button></div></form></section>
+    <section class="card"><h2>Zablokowane strony</h2><div class="list" style="margin-top:8px">${c.sites.map((s,i)=>`<div class="between"><span class="app">${ico('',s)}${esc(s)} ${P.passes[s]?`<span class="tag ok">odblokowana do ${P.passes[s]}</span>`:''}</span><button class="btn" onclick="delSite(${i})">Usuń</button></div>`).join('')||'<p class="mute">Żadna strona nie jest zablokowana.</p>'}</div>
+    <form onsubmit="return addSite(event)"><label class="f" for="sx">Dodaj stronę</label><div class="row"><input id="sx" placeholder="np. tiktok.com" required style="flex:1 1 240px"><button class="btn main">Dodaj</button></div><p class="mute small" style="margin-top:6px">Blokada działa tylko na pilnowanym koncie. Otwartą już stronę trzeba odświeżyć.</p></form></section>`}
+  if(tab=='ustaw'){
+    const bad=P.users.filter(u=>u.admin&&c.users.includes(u.name.toLowerCase()));
+    h+=`<section class="card"><h2>Dostęp spoza domu</h2><div style="margin-top:6px">${opt('remote',c.remote,'Panel i powiadomienia z każdego miejsca','Za darmo, bez zakładania kont. Ekranik uruchamia bezpieczny tunel Cloudflare (adres https) i wysyła powiadomienia przez darmową aplikację ntfy.')}</div>
+    ${c.remote?`<p style="margin-top:12px">${P.remoteURL?`Adres panelu: <code>${esc(P.remoteURL)}</code>`:'<span class="mute">Uruchamiam tunel… Za pierwszym razem pobiera się darmowy program Cloudflare (ok. minuty).</span>'}</p>
+    <ol class="steps"><li>Zainstaluj na telefonie darmową aplikację <b>ntfy</b> (Google Play, App Store).</li><li>Kliknij w niej <b>+</b> i wpisz temat: <code>${esc(P.topic)}</code> <button class="btn" style="padding:4px 12px" onclick="copyTopic()">Kopiuj</button></li><li>Gotowe. O prośbach, wiadomościach i pomocy dostaniesz powiadomienie, a kliknięcie otwiera panel.</li></ol>
+    <p class="mute small" style="margin-top:8px">Adres panelu zmienia się po ponownym uruchomieniu laptopa. Nowy przychodzi w powiadomieniu. Temat traktuj jak hasło i nie podawaj go innym.</p>`:''}</section>
+    <section class="card"><h2>Aplikacja na telefon</h2><p class="mute small" style="margin-top:4px">Panel rodzica działa jak aplikacja na iPhonie i Androidzie, z ikoną na ekranie głównym.</p>
+    <ol class="steps"><li><b>Android:</b> otwórz panel w Chrome, kliknij ⋮ i wybierz „Zainstaluj aplikację”.</li><li><b>iPhone:</b> otwórz panel w Safari, kliknij Udostępnij i wybierz „Do ekranu początkowego”.</li>
+    ${c.remote?`<li><b>Z każdego miejsca:</b> otwórz <code>${esc(APP_URL)}</code> i wpisz temat <code>${esc(P.topic)}</code>. Aplikacja sama znajdzie laptopa, nawet gdy zmieni się jego adres.</li>`:'<li>Żeby aplikacja działała poza domem, włącz wyżej „Dostęp spoza domu”.</li>'}</ol></section>
+    <section class="card"><h2>Bezpieczeństwo</h2>
+    <div style="margin-top:6px">${opt('totp2',P.totp,'Kod z aplikacji przy logowaniu','Logując się spoza laptopa, oprócz hasła wpisujesz 6-cyfrowy kod z Google Authenticator albo Microsoft Authenticator. Nawet ktoś, kto pozna hasło, nie wejdzie.',P.totp?'totpOff(this)':'totpStart(this)')}<div id="totpbox"></div>
+    ${opt('lanOn',c.lanOn,'Panel w domowym Wi-Fi','Otwieranie panelu w domu pod adresem z sieci lokalnej. To połączenie nie jest szyfrowane, więc lepiej używać aplikacji rodzica.')}</div>
+    <p class="f" style="font-weight:600">Ostatnie logowania</p><div class="list" id="logins"><p class="mute">Wczytuję…</p></div></section>
+    <section class="card"><h2>Imię dziecka</h2><p class="mute small" style="margin-top:4px">Widać je w powiadomieniach i wiadomościach.</p><form class="row" style="margin-top:10px" onsubmit="event.preventDefault();save({childName:$('#cn').value});return false"><input id="cn" value="${esc(c.childName||'')}" placeholder="${esc(P.child)}" maxlength="30" style="flex:1 1 200px"><button class="btn main">Zapisz</button></form></section>
+    <section class="card"><h2>Pilnowane konta</h2><div style="margin-top:8px">${userPick(P.users,c.users)}</div>${bad.length?`<p class="warn">Konto ${esc(bad[0].name)} jest administratorem. Limity i blokady działają, ale ktoś, kto dobrze zna Windows, może usunąć Ekranik bez hasła. Pewniejsze jest konto standardowe.</p>`:''}<button class="btn main" style="margin-top:14px" onclick="save({users:picked()})">Zapisz konta</button></section>
+    ${c.lanOn?`<section class="card"><h2>Panel w domowej sieci Wi-Fi</h2><p class="mute small" style="margin-top:4px">W domu możesz też otworzyć panel pod tym adresem w przeglądarce telefonu.</p>${P.lan.length?P.lan.map(u=>`<p style="margin-top:10px"><code>${esc(u)}</code></p>`).join(''):'<p class="warn">Laptop nie jest teraz połączony z siecią Wi-Fi.</p>'}<p class="mute small" style="margin-top:8px">Jeśli strona się nie otwiera, ustaw w Windows tę sieć Wi-Fi jako prywatną.</p></section>`:''}
+    <section class="card"><h2>Napis podczas podglądu ekranu</h2><p class="mute small" style="margin-top:4px">W tym rogu ekranu dziecka pojawia się „Rodzic ogląda ekran”, gdy włączysz podgląd.</p><div class="row" style="margin-top:12px;gap:18px">${[['tl','Lewy górny'],['tr','Prawy górny'],['bl','Lewy dolny'],['br','Prawy dolny']].map(([k,v])=>`<label class="c"><input type="radio" name="cor" value="${k}" ${c.corner==k?'checked':''} onchange="save({corner:this.value},'Zapisano')">${v}</label>`).join('')}</div></section>
+    <section class="card"><h2>Zmiana hasła</h2><form onsubmit="return pass(event)" style="max-width:360px"><label class="f" for="o">Obecne hasło</label><input id="o" type="password" class="full" required autocomplete="off"><label class="f" for="n">Nowe hasło (co najmniej 8 znaków)</label><input id="n" type="password" class="full" minlength="8" required autocomplete="new-password"><button class="btn main" style="margin-top:14px">Zmień hasło</button></form></section>
+    <section class="card"><h2>Odinstalowanie</h2><p class="mute" style="margin-top:6px">Usuwa program, wszystkie zasady i statystyki. Blokady przestają działać od razu.</p><form onsubmit="return uninst(event)" style="max-width:360px"><label class="f" for="ud">Hasło rodzica</label><input id="ud" type="password" class="full" required autocomplete="off"><button class="btn bad" style="margin-top:14px">Odinstaluj Ekranik</button></form></section>`}
+  $('#app').innerHTML=h;
+  if(tab=='wiad')chatEnd();
+  if(tab=='podglad'&&helpTimer)bindHelp();
+  if(tab=='ustaw')api('logins').then(l=>{const el=$('#logins');if(el)el.innerHTML=l.slice(-8).reverse().map(x=>`<div class="between"><span>${x.ok?'Udane':'Nieudane'} · ${esc(x.where)}${x.note?` <span class="mute small">(${esc(x.note)})</span>`:''}</span><span class="tag ${x.ok?'ok':'bad'}">${esc(x.time.slice(5))}</span></div>`).join('')||'<p class="mute">Brak logowań.</p>'}).catch(()=>{})}
+
+// ---------- podgląd ----------
+const PRIV='<div class="privbox" role="status"><div>'+'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'+'<p><b>Dziecko wpisuje hasło</b></p><p class="mute small">Obraz jest ukryty, żeby nikt nie zobaczył hasła. Wróci sam za chwilę.</p></div></div>';
+let viewTimer=null,viewUrl='',viewMiss=0;
+function stopView(){if(viewTimer){clearInterval(viewTimer);viewTimer=null;api('view',{on:false}).catch(()=>{})}if(viewUrl){URL.revokeObjectURL(viewUrl);viewUrl=''}}
+async function frame(){
+  const box=$('#vbox');if(!box||!viewTimer){stopView();return}
+  try{await api('view',{on:true});
+    const r=await fetch(BASE+'/api/frame',{headers:{'X-Ekranik':'1','X-Token':token}});
+    if(!viewTimer)return;
+    if(r.status==200&&r.headers.get('X-Private')=='1'){if(!box.querySelector('.privbox'))box.innerHTML=PRIV;viewMiss=0}
+    else if(r.status==200){const u=URL.createObjectURL(await r.blob());let im=box.querySelector('img');if(!im){box.innerHTML='<img alt="Ekran dziecka" style="width:100%;border-radius:10px;display:block;border:1px solid var(--line)">';im=box.querySelector('img')}im.src=u;if(viewUrl)URL.revokeObjectURL(viewUrl);viewUrl=u;viewMiss=0}
+    else if(++viewMiss==5)box.innerHTML='<p class="mute">Brak obrazu. Na pilnowanym koncie nikt nie jest teraz zalogowany albo laptop śpi.</p>'
+  }catch(e){}}
+function toggleView(){if(viewTimer){stopView();$('#vbtn').textContent='Pokaż ekran';$('#vbox').innerHTML='';return}
+  $('#vbtn').textContent='Zatrzymaj podgląd';$('#vbox').innerHTML='<p class="mute">Łączenie…</p>';viewMiss=0;viewTimer=setInterval(frame,1000);frame()}
+
+// ---------- pomoc zdalna (rodzic) ----------
+let helpTimer=null,helpUrl='',evq=[],evTimer=null,lastMove=0;
+function helpHTML(){
+  if(helpTimer)return `<div class="between"><div><h2>Pomagasz zdalnie</h2><p class="mute small" style="margin-top:4px">Klikaj w obraz, żeby klikać na laptopie dziecka. Kliknij obraz i pisz na klawiaturze. Na telefonie użyj pola „Wpisz tekst”.</p></div><button class="btn bad" onclick="endHelp()">Zakończ pomoc</button></div>
+  <div class="helpv" id="hv" tabindex="0" aria-label="Ekran dziecka. Kliknij, żeby sterować." style="margin-top:14px"><button class="btn fsx" onclick="event.stopPropagation();fullHelp(false)">Zamknij pełny ekran</button><img id="him" alt=""><p class="mute" id="hwait" style="padding:40px;text-align:center">Łączenie z ekranem…</p></div>
+  <p class="mute small" style="margin-top:8px">Na telefonie: dotknij, żeby kliknąć, przytrzymaj, żeby kliknąć prawym, przesuń palcem, żeby przewinąć.</p>
+  <div class="keys">${[['Esc',27],['Tab',9],['Enter',13],['⌫',8],['Del',46],['←',37],['↑',38],['↓',40],['→',39]].map(([l,v])=>`<button class="btn" onclick="sendKey(${v})">${l}</button>`).join('')}<button class="btn" onclick="sendKey(67,1)">Ctrl+C</button><button class="btn" onclick="sendKey(86,1)">Ctrl+V</button><button class="btn" onclick="sendKey(90,1)">Ctrl+Z</button><button class="btn" onclick="sendKey(9,0,0,1)">Alt+Tab</button><button class="btn" onclick="sendKey(91,1)">Start</button><button class="btn" onclick="pushEv({t:'down',b:2,x:lastXY[0],y:lastXY[1]});pushEv({t:'up',b:2,x:lastXY[0],y:lastXY[1]})">Prawy klik</button><button class="btn main" onclick="fullHelp(true)">Pełny ekran</button></div>
+  <form class="row" style="margin-top:12px" onsubmit="event.preventDefault();const v=$('#htx').value;if(v){pushEv({t:'text',s:v});$('#htx').value=''}return false"><input id="htx" placeholder="Wpisz tekst" style="flex:1 1 220px" autocomplete="off"><button class="btn main">Wpisz</button></form>`;
+  if(pend.help=='wait')return `<div class="between"><div><h2>${esc(P.child)} prosi o pomoc</h2><p class="mute small" style="margin-top:4px">Po połączeniu zobaczysz ekran i będziesz mógł klikać oraz pisać. Na ekranie dziecka będzie widać pasek „Rodzic pomaga zdalnie” z przyciskiem Zakończ.</p></div><button class="btn main" onclick="startHelp()">Połącz i pomóż</button></div>`;
+  return `<h2>Pomoc zdalna</h2><p class="mute small" style="margin-top:4px">Gdy dziecko kliknie w swoim panelu „Poproś o pomoc”, dostaniesz powiadomienie. Wtedy zobaczysz jego ekran i pomożesz myszą i klawiaturą. Bez prośby dziecka sterowanie nie działa.</p>`}
+let lastXY=[.5,.5];
+function stopHelp(){clearInterval(helpTimer);helpTimer=null;clearInterval(evTimer);evTimer=null;evq=[];if(helpUrl){URL.revokeObjectURL(helpUrl);helpUrl=''}}
+const startHelp=()=>act(async()=>{await api('helpctl',{action:'start'});stopView();helpTimer=setInterval(hframe,300);evTimer=setInterval(flushEv,90);if(tab=='podglad'){$('#helpc').innerHTML=helpHTML();bindHelp()}hframe()});
+const endHelp=()=>act(async()=>{stopHelp();await api('helpctl',{action:'stop'}).catch(()=>{});pend.help='';if($('#helpc'))$('#helpc').innerHTML=helpHTML()},'Pomoc zakończona');
+async function hframe(){
+  if(!helpTimer)return;
+  try{const r=await fetch(BASE+'/api/hframe',{headers:{'X-Ekranik':'1','X-Token':token}});
+    if(r.status==409){stopHelp();pend.help='';toast('Pomoc zdalna się zakończyła');if($('#helpc'))$('#helpc').innerHTML=helpHTML();return}
+    const pv=$('#hv')?.querySelector('.privbox');
+    if(r.status==200&&r.headers.get('X-Private')=='1'){$('#hwait')?.remove();if(!pv)$('#hv').insertAdjacentHTML('beforeend',PRIV);return}
+    pv?.remove();
+    if(r.status==200&&$('#him')){const u=URL.createObjectURL(await r.blob());$('#him').src=u;$('#hwait')?.remove();if(helpUrl)URL.revokeObjectURL(helpUrl);helpUrl=u}}catch(e){}}
+function pushEv(e){evq.push(e)}
+async function flushEv(){if(!evq.length)return;const events=evq.splice(0,60);try{await api('input',{events})}catch(e){}}
+const VK={Enter:13,Backspace:8,Tab:9,Escape:27,ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,Delete:46,Home:36,End:35,PageUp:33,PageDown:34,Insert:45,Meta:91};
+function fullHelp(on){const hv=$('#hv');if(!hv)return;hv.classList.toggle('full',on);try{on?hv.requestFullscreen?.().catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()}catch(e){}try{on&&screen.orientation?.lock?.('landscape').catch(()=>{})}catch(e){}}
+function sendKey(vk,c,sh,alt){pushEv({t:'key',vk,c:!!c,sh:!!sh,alt:!!alt});$('#hv')?.focus()}
+function bindHelp(){
+  const hv=$('#hv');if(!hv||hv.dataset.b)return;hv.dataset.b=1;
+  const xy=e=>{const r=hv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+  let tch=null;
+  hv.addEventListener('pointerdown',e=>{if(e.target.closest('.fsx'))return;e.preventDefault();hv.focus();hv.setPointerCapture(e.pointerId);const[x,y]=xy(e);lastXY=[x,y];
+    if(e.pointerType=='touch'){tch={x,y,cy:e.clientY,t:Date.now(),moved:false,timer:setTimeout(()=>{if(tch&&!tch.moved){pushEv({t:'down',b:2,x,y});pushEv({t:'up',b:2,x,y});navigator.vibrate?.(30);tch.done=true}},550)};return}
+    pushEv({t:'down',b:e.button,x,y})});
+  hv.addEventListener('pointerup',e=>{const[x,y]=xy(e);
+    if(e.pointerType=='touch'&&tch){clearTimeout(tch.timer);if(!tch.moved&&!tch.done){pushEv({t:'move',x:tch.x,y:tch.y});pushEv({t:'down',b:0,x:tch.x,y:tch.y});pushEv({t:'up',b:0,x:tch.x,y:tch.y})}tch=null;return}
+    pushEv({t:'up',b:e.button,x,y})});
+  hv.addEventListener('pointermove',e=>{const[x,y]=xy(e);
+    if(e.pointerType=='touch'&&tch){const dy=e.clientY-tch.cy;if(Math.abs(dy)>14){tch.moved=true;pushEv({t:'wheel',x:tch.x,y:tch.y,d:dy>0?120:-120});tch.cy=e.clientY}return}
+    const n=Date.now();if(n-lastMove<70)return;lastMove=n;lastXY=[x,y];pushEv({t:'move',x,y})});
+  hv.addEventListener('contextmenu',e=>e.preventDefault());
+  hv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=xy(e);pushEv({t:'wheel',x,y,d:e.deltaY>0?-120:120})},{passive:false});
+  hv.addEventListener('keydown',e=>{
+    if(e.key.length==1&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();pushEv({t:'text',s:e.key});return}
+    let vk=VK[e.key]||(/^F\d{1,2}$/.test(e.key)?111+ +e.key.slice(1):0)||(e.key.length==1?e.key.toUpperCase().charCodeAt(0):0);
+    if(['Control','Shift','Alt'].includes(e.key)||!vk)return;
+    e.preventDefault();pushEv({t:'key',vk,c:e.ctrlKey,sh:e.shiftKey,alt:e.altKey})})}
+
+// ---------- zapisywanie ----------
+function go(t){if(t!=tab)stopView();tab=t;drawParent();if(t=='wiad')loadMsgs()}
+async function loadP(){P=await api('parent');drawParent()}
+async function loadMsgs(){try{msgs=await api('pmsgs');pend.unread=0;if(tab=='wiad'&&!typing()){drawParent()}else drawNav()}catch(e){}}
+function code(e){e.preventDefault();act(async()=>{const j=await api('code',{code:$('#cd').value});toast(j.kind=='newapp'?'Program dozwolony':j.kind=='time'?'Dodano '+hm(j.minutes*60):'Odblokowano na '+hm(j.minutes*60));await loadP()});return false}
+const doAct=(type,x,ok)=>act(async()=>{await api('action',{type,...x});await loadP()},ok);
+const save=(ch,ok)=>act(async()=>{await api('config',ch);await loadP()},ok||'Zapisano');
+function saveLim(){const b=[$('#a1').value,$('#a2').value],w=[$('#b1').value,$('#b2').value],s=[$('#s1').value,$('#s2').value];if([...b,...w,...s].some(x=>!x))return toast('Uzupełnij wszystkie godziny');
+  save({limitOn:$('#lo').checked,limits:DAYS.map((_,i)=>+$('#l'+i).value),bedOn:$('#bo').checked,bedWeek:b,bedWeekend:w,schoolOn:$('#so').checked,school:s,breaks:$('#bk').checked,breakEvery:+$('#be').value,breakLen:+$('#bl').value})}
+function setApp(i,v){const a=P.config.apps.map(x=>({...x}));a[i].blocked=v=='block';a[i].free=v=='free';a[i].limit=v=='block'||v=='free'?0:+v;save({apps:a})}
+function delApp(i){save({apps:P.config.apps.filter((_,j)=>j!=i)})}
+function newRule(x){const k=P.known.find(y=>y.exe==x);return{exe:x,name:k?k.name:x.replace('.exe',''),blocked:true,limit:0,free:false}}
+function addApp(e){e.preventDefault();let x=$('#ax').value.trim().toLowerCase();if(!x.endsWith('.exe'))x+='.exe';save({apps:[...P.config.apps,newRule(x)]},'Program zablokowany');return false}
+function quickApp(x){save({apps:[...P.config.apps,newRule(x)]},'Program zablokowany. Możesz zmienić zasadę na limit.')}
+const task=(action,id,ok)=>act(async()=>{await api('task',{action,id});await loadP()},ok);
+function addTask(e){e.preventDefault();act(async()=>{await api('task',{action:'add',title:$('#tt').value,minutes:+$('#tm').value,repeat:$('#tr').checked});await loadP()},'Zadanie dodane');return false}
+function setSL(i,v){const a=P.config.siteLimits.map(x=>({...x}));a[i].blocked=v=='block';a[i].limit=v=='block'?0:+v;save({siteLimits:a})}
+function delSL(i){save({siteLimits:P.config.siteLimits.filter((_,j)=>j!=i)})}
+function addSL(n){save({siteLimits:[...P.config.siteLimits,{name:n,limit:30,blocked:false}]},'Limit 30 min dodany. Możesz go zmienić.')}
+async function totpStart(cb){cb.checked=false;try{const j=await api('totp',{action:'start'});$('#totpbox').innerHTML=`<ol class="steps"><li>Zainstaluj na telefonie Google Authenticator albo Microsoft Authenticator.</li><li>Dodaj konto: <a class="btn" style="padding:4px 12px" href="${esc(j.uri)}">Otwórz w aplikacji</a> albo wpisz klucz ręcznie: <code>${esc(j.secret.replace(/(.{4})/g,'$1 ').trim())}</code></li><li>Wpisz kod, który pokazuje aplikacja:</li></ol><form class="row" style="margin-top:8px" onsubmit="event.preventDefault();act(async()=>{await api('totp',{action:'confirm',code:$('#tc').value.replace(/\\s/g,'')});await loadP()},'Kod z aplikacji włączony');return false"><input id="tc" class="codein" inputmode="numeric" maxlength="7" placeholder="000 000" autocomplete="one-time-code"><button class="btn main">Włącz</button></form>`}catch(e){toast(e.message)}}
+function totpOff(cb){cb.checked=true;$('#totpbox').innerHTML=`<form class="row" style="margin:8px 0" onsubmit="event.preventDefault();act(async()=>{await api('totp',{action:'off',password:$('#tpw').value});await loadP()},'Kod z aplikacji wyłączony');return false"><input id="tpw" type="password" placeholder="Hasło rodzica" autocomplete="current-password" style="flex:1 1 200px"><button class="btn bad">Wyłącz kod</button></form>`}
+function delSite(i){save({sites:P.config.sites.filter((_,j)=>j!=i)})}
+function addSite(e){e.preventDefault();save({sites:[...P.config.sites,$('#sx').value]},'Strona zablokowana');return false}
+function delAllow(i){save({allowSites:P.config.allowSites.filter((_,j)=>j!=i)})}
+function addAllow(e){e.preventDefault();save({allowSites:[...P.config.allowSites,$('#wx').value]},'Strona dozwolona');return false}
+function parentMsg(e){e.preventDefault();act(async()=>{await api('pmsg',{text:$('#pm').value,popup:$('#pop').checked});$('#pm').value='';await loadMsgs()},$('#pop').checked?'Wysłano i pokazano na ekranie dziecka':'Wysłano');return false}
+function pass(e){e.preventDefault();act(async()=>{await api('password',{old:$('#o').value,password:$('#n').value});e.target.reset()},'Hasło zmienione');return false}
+function copyTopic(){navigator.clipboard?.writeText(P.topic).then(()=>toast('Skopiowano'),()=>toast('Zaznacz temat i skopiuj ręcznie'))}
+function uninst(e){e.preventDefault();act(async()=>{await api('uninstall',{password:$('#ud').value});gone=true;$('#head').innerHTML='';$('#app').innerHTML='<section class="card narrow"><h2>Ekranik został odinstalowany</h2><p class="mute" style="margin-top:6px">Możesz zamknąć tę stronę.</p></section>'});return false}
+
+// ---------- powiadomienia w panelu ----------
+let actx=null;addEventListener('pointerdown',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}},{once:true});
+function ding(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch(e){}navigator.vibrate?.([120,60,120])}
+async function pollPending(){
+  if(view!='parent'||!token)return;
+  try{const n=await api('pending'),o=pend;pend=n;
+    let say='';
+    if(n.wait>o.wait)say='Nowa prośba od '+n.child;
+    if(n.unread>o.unread)say='Nowa wiadomość od '+n.child;
+    if(n.help=='wait'&&o.help!='wait')say=n.child+' prosi o pomoc zdalną';
+    if(say){ding();toast(say)}
+    document.title=(n.wait+n.unread+(n.help=='wait'?1:0))?`(${n.wait+n.unread+(n.help=='wait'?1:0)}) Ekranik`:'Ekranik';
+    if(n.wait!=o.wait||n.help!=o.help){if(tab=='dzis'&&!typing())await loadP();else if(tab=='podglad'&&!helpTimer&&$('#helpc'))$('#helpc').innerHTML=helpHTML();drawNav()}
+    if(n.unread!=o.unread){if(tab=='wiad')await loadMsgs();else drawNav()}
+  }catch(e){}}
+
+async function route(){
+  if(gone||(window.EKREMOTE&&!BASE))return;
+  try{
+    C=await api('child');
+    if(!C.setup){if(view!='setup'){view='setup';await drawSetup()}return}
+    if(window.EKREMOTE&&location.hash!='#rodzic'){location.hash='rodzic';return}
+    if(location.hash=='#rodzic'){
+      if(!token){if(view!='login'){view='login';drawLogin()}return}
+      if(view!='parent'){view='parent';pend=await api('pending');await loadP();if(tab=='wiad')loadMsgs()}
+      else if(tab=='dzis'&&!typing())await loadP();
+    }else{
+      if(recorder)return;
+      msgs=await api('msgs').catch(()=>msgs);
+      if(view!='child'||!(typing()||($('#r')&&$('#r').value)||($('#cm')&&$('#cm').value))){view='child';drawChild()}
+    }
+  }catch(e){if(e instanceof TypeError)toast('Brak połączenia z Ekranikiem');else toast(e.message)}}
+addEventListener('hashchange',()=>{view='';stopHelp();route()});
+// Aplikacja rodzica z własnego adresu: znajduje laptopa po wiadomości w ntfy (adres tunelu się zmienia).
+async function findBase(){
+  let topic='';try{topic=localStorage.getItem('ekTopic')||''}catch(e){}
+  const m=location.hash.match(/^#t=([\w-]{8,64})$/);if(m){topic=m[1];try{localStorage.setItem('ekTopic',topic)}catch(e){}history.replaceState(null,'','#rodzic')}
+  if(!topic){drawConnect();return false}
+  $('#app').innerHTML='<section class="card narrow"><h2>Szukam laptopa…</h2><p class="mute" style="margin-top:6px">To potrwa chwilę.</p></section>';
+  try{const r=await fetch('https://ntfy.sh/'+encodeURIComponent(topic)+'/json?poll=1&since=13h');const lines=(await r.text()).trim().split('\n').map(l=>{try{return JSON.parse(l)}catch(e){return{}}});
+    const hit=lines.filter(x=>x.click&&/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\//.test(x.click)).pop();
+    if(!hit){drawConnect('Nie widzę laptopa. Sprawdź, czy jest włączony i czy w Ustawieniach panelu jest włączony „Dostęp spoza domu”.');return false}
+    BASE=new URL(hit.click).origin;return true}catch(e){drawConnect('Brak internetu albo serwer powiadomień nie odpowiada.');return false}}
+function drawConnect(err){
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>`;
+  $('#app').innerHTML=`<section class="card narrow"><h2>Połącz z laptopem</h2><p class="mute" style="margin-top:6px">Wpisz temat z panelu na laptopie: Ustawienia, potem „Dostęp spoza domu”.</p>${err?`<p class="warn">${esc(err)}</p>`:''}<form onsubmit="event.preventDefault();try{localStorage.setItem('ekTopic',$('#tp').value.trim())}catch(e){}boot();return false"><label class="f" for="tp">Temat</label><input id="tp" class="full" required pattern="[\w-]{8,64}" placeholder="ekranik-…" autocomplete="off"><button class="btn main full" style="margin-top:16px">Połącz</button></form></section>`}
+async function boot(){
+  if(window.EKREMOTE){if(!location.hash.startsWith('#t='))location.hash='rodzic';if(!await findBase())return}
+  route();setInterval(route,8000);setInterval(pollPending,4000)}
+if('serviceWorker' in navigator&&!window.EKicon)navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+</script>
+</body>
+</html>
