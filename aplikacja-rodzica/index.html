@@ -10,11 +10,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ekranik">
 <title>Ekranik – rodzic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0d10;--side:#111418;--card:#15191e;--card2:#1b2027;--ink:#eef2f0;--mute:#8d97a0;--line:#232a32;--acc:#35d07f;--acc2:#1f9d5c;--acc-ink:#04170c;--acc-soft:rgba(53,208,127,.12);--night-soft:#1d2430;--bad:#ff6b7d;--bad-soft:rgba(255,107,125,.12);--ok:#35d07f;--ok-soft:rgba(53,208,127,.14);--field:#0f1216;--r:18px}
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,"Segoe UI",system-ui,sans-serif;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 85% -10%,rgba(53,208,127,.13),transparent 70%),radial-gradient(600px 400px at -10% 110%,rgba(53,208,127,.07),transparent 70%)}
 h1,h2,h3,p{margin:0}
 h2{font-size:18px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
@@ -159,6 +160,27 @@ code{background:var(--field);border:1px solid var(--line);border-radius:8px;padd
 .helpv.full img{max-height:100vh;width:auto;max-width:100vw}
 .helpv .fsx{position:absolute;right:10px;top:10px;z-index:2;display:none}
 .helpv.full .fsx{display:inline-block}
+
+h1,h2,.logo,.big,.code,.ring b,.quick button,.zas h1{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.01em}
+h2{font-size:17px;font-weight:700}
+.quick button{font-size:13.5px;font-weight:700}
+.quick button small{font-family:Manrope,sans-serif}
+main>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+main>*:nth-child(2){animation-delay:.05s}main>*:nth-child(3){animation-delay:.1s}main>*:nth-child(4){animation-delay:.15s}main>*:nth-child(5){animation-delay:.2s}main>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.ring .fg{animation:ringin 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringin{from{stroke-dashoffset:490}}
+.quick button{position:relative;overflow:hidden}
+.quick button::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(53,208,127,.22),transparent 65%);opacity:0;transition:opacity .25s}
+.quick button:hover::after{opacity:1}
+.btn.main{position:relative;overflow:hidden}
+.btn.main::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.req{animation:rise .5s both,glowp 2.4s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:0 10px 50px -14px rgba(53,208,127,.85)}}
+.lockmsg{max-width:520px;margin:10vh auto 0;text-align:center}
+.lockmsg svg{width:64px;height:64px;stroke:var(--acc);fill:none;stroke-width:1.6;filter:drop-shadow(0 0 16px rgba(53,208,127,.5))}
+@media(prefers-reduced-motion:reduce){main>*,.req,.ring .fg,.btn.main::before{animation:none!important}}
 @media(max-width:860px){
  .wrap,.wrap:has(nav){display:block;padding:14px}
  .wrap:has(nav) header{position:static;flex-direction:column;border-radius:22px;padding:14px 10px;margin-bottom:16px}
@@ -179,6 +201,356 @@ code{background:var(--field);border:1px solid var(--line);border-radius:8px;padd
  .lim{grid-template-columns:96px 1fr 70px;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== wygląd v3: szkło, zorza w tle, płynne przejścia ===== */
+:root{--bg:#05070a;--side:rgba(14,18,23,.72);--card:rgba(17,21,27,.66);--card2:rgba(30,36,45,.7);--line:rgba(255,255,255,.07);--ink:#f1f5f2;--mute:#8f9aa3;--acc:#3ee08a;--acc2:#18a865;--hi:#c3f75e;--teal:#22c7b8;--acc-soft:rgba(62,224,138,.12);--field:rgba(8,11,15,.6);--r:22px;--grad:linear-gradient(135deg,#c3f75e 0%,#3ee08a 48%,#22c7b8 100%)}
+body{background:var(--bg);font-size:15.5px}
+body::before{background:radial-gradient(48vw 38vh at var(--a1x,80%) var(--a1y,-6%),rgba(62,224,138,.20),transparent 70%),radial-gradient(40vw 34vh at var(--a2x,-8%) var(--a2y,96%),rgba(34,199,184,.14),transparent 70%),radial-gradient(30vw 26vh at 50% 50%,rgba(195,247,94,.05),transparent 70%);animation:aur 22s ease-in-out infinite alternate}
+@property --a1x{syntax:'<percentage>';inherits:false;initial-value:80%}@property --a1y{syntax:'<percentage>';inherits:false;initial-value:-6%}@property --a2x{syntax:'<percentage>';inherits:false;initial-value:-8%}@property --a2y{syntax:'<percentage>';inherits:false;initial-value:96%}
+@keyframes aur{50%{--a1x:62%;--a1y:8%;--a2x:10%;--a2y:80%}100%{--a1x:88%;--a1y:20%;--a2x:-2%;--a2y:110%}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);mask:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+.card,.req,.wrap:has(nav) header{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%),var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -36px rgba(0,0,0,.9);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;overflow:hidden;isolation:isolate}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),rgba(62,224,138,.10),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card:hover{border-color:rgba(62,224,138,.18);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 30px 70px -40px rgba(62,224,138,.35)}
+.wrap:has(nav) header{background:var(--side);border-color:var(--line);border-radius:28px;box-shadow:0 30px 70px -40px #000}
+.logo{font-family:Unbounded,Manrope,sans-serif;font-size:18px}
+.logo svg{animation:logo 6s ease-in-out infinite}@keyframes logo{50%{filter:drop-shadow(0 0 18px rgba(62,224,138,.8))}}
+nav button{position:relative;border-radius:16px;padding:12px 14px;transition:background .25s,color .25s,transform .2s}
+nav button:hover{background:rgba(255,255,255,.04);transform:translateX(3px)}
+nav button[aria-current=page]{background:linear-gradient(90deg,rgba(62,224,138,.18),rgba(62,224,138,.04));color:#eafff3;box-shadow:inset 0 0 0 1px rgba(62,224,138,.22)}
+nav button[aria-current=page]::before{content:"";position:absolute;left:-12px;top:22%;bottom:22%;width:4px;border-radius:4px;background:var(--grad);box-shadow:0 0 14px var(--acc);animation:barin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes barin{from{transform:scaleY(0)}}
+nav button[aria-current=page] svg{stroke:var(--acc);filter:drop-shadow(0 0 6px rgba(62,224,138,.6))}
+.btn{border-radius:14px;transition:transform .15s,filter .2s,box-shadow .25s,background .2s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-1px)}
+.btn.main{background:var(--grad);background-size:160% 160%;color:#03140b;box-shadow:0 10px 30px -12px rgba(62,224,138,.8);animation:gmove 6s ease-in-out infinite}
+@keyframes gmove{50%{background-position:100% 50%}}
+.btn.main:hover{box-shadow:0 14px 36px -10px rgba(62,224,138,.95)}
+.rip{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+input,select,textarea{background:var(--field);border-color:var(--line);border-radius:14px}
+input:focus,select:focus,textarea:focus{border-color:rgba(62,224,138,.7);box-shadow:0 0 0 4px rgba(62,224,138,.14),0 0 24px -6px rgba(62,224,138,.5)}
+.big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(62,224,138,.25))}
+.ring .fg{stroke-width:13}
+.ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from var(--rot,0deg),transparent 0 70%,rgba(62,224,138,.35),transparent);animation:spin 6s linear infinite;-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 66%,transparent 67%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 66%,transparent 67%)}
+@property --rot{syntax:'<angle>';inherits:false;initial-value:0deg}@keyframes spin{to{--rot:360deg}}
+.quick button{border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--card2);transition:transform .2s,border-color .2s,box-shadow .25s}
+.quick button:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(62,224,138,.7)}
+.quick button svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.quick button:hover svg{transform:scale(1.18) rotate(-6deg)}
+.pill{background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.tag{border-radius:10px}
+.req{background:linear-gradient(135deg,rgba(62,224,138,.18),rgba(34,199,184,.06));border-color:rgba(62,224,138,.35);border-radius:var(--r)}
+.req::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);background-size:250% 100%;animation:sheen 3.5s ease-in-out infinite}
+.req{position:relative}@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+#toast{background:rgba(20,26,33,.9);backdrop-filter:blur(14px);border-color:rgba(62,224,138,.4);padding:12px 20px 12px 16px;transform:translateX(-50%) translateY(20px) scale(.96);transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+#toast::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);margin-right:10px;vertical-align:1px}
+#toast.on{transform:translateX(-50%) scale(1)}
+.chat .bub{animation:bub .35s cubic-bezier(.3,1.4,.5,1) both}.chat .bub.me{background:linear-gradient(135deg,rgba(62,224,138,.22),rgba(34,199,184,.12))}
+@keyframes bub{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.strip .u{background:var(--grad)}
+.week .today .col i{background:var(--grad)}
+/* przejścia między zakładkami */
+main.swap>*{animation:swapin .45s cubic-bezier(.2,.8,.2,1) both}
+main.swap>*:nth-child(2){animation-delay:.04s}main.swap>*:nth-child(3){animation-delay:.08s}main.swap>*:nth-child(4){animation-delay:.12s}main.swap>*:nth-child(n+5){animation-delay:.16s}
+@keyframes swapin{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(4px)}}
+::view-transition-old(root){animation:vtout .22s ease-in both}::view-transition-new(root){animation:vtin .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-6px)}}@keyframes vtin{from{opacity:0;transform:translateY(10px)}}
+/* ekran logowania, konto rodzinne, lista laptopów */
+.hero2{text-align:left;padding-top:34px}
+.hero2 .orb{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(195,247,94,.35),rgba(62,224,138,.12) 55%,rgba(0,0,0,0) 75%),rgba(255,255,255,.03);border:1px solid rgba(62,224,138,.3);margin-bottom:16px;animation:orb 5s ease-in-out infinite;box-shadow:0 20px 50px -20px rgba(62,224,138,.8)}
+.hero2 .orb svg{width:46px;height:46px}
+@keyframes orb{50%{transform:translateY(-6px) rotate(-3deg)}}
+.ttl{font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.link{background:none;border:0;color:var(--acc);font:inherit;font-weight:700;margin-top:16px;cursor:pointer;padding:6px 0}
+.link:hover{text-decoration:underline}
+.seek{text-align:center}.radar{position:relative;width:110px;height:110px;margin:6px auto 18px;display:grid;place-items:center}
+.radar svg{width:38px;height:38px;stroke:var(--acc);fill:none;stroke-width:1.8;position:relative}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(62,224,138,.5);animation:ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.radar i:nth-child(2){animation-delay:.8s}.radar i:nth-child(3){animation-delay:1.6s}
+@keyframes ping{from{transform:scale(.3);opacity:1}to{transform:scale(1.25);opacity:0}}
+.devs{display:grid;gap:10px;margin-top:18px}
+.dev{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer;animation:swapin .45s cubic-bezier(.2,.8,.2,1) both;transition:transform .2s,border-color .2s}
+.dev:hover{transform:translateY(-2px);border-color:rgba(62,224,138,.45)}
+.dev .av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 18px Unbounded,sans-serif;color:#03140b;background:var(--grad);flex:none}
+.dev b{display:block}.dev small{color:var(--mute)}.dev svg{width:22px;height:22px;margin-left:auto;stroke:var(--mute);fill:none;stroke-width:1.8}
+.famhead{display:flex;gap:14px;align-items:center}
+.famico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--acc-soft);border:1px solid rgba(62,224,138,.3);flex:none}
+.famico svg{width:24px;height:24px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.famok{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fam{border-color:rgba(62,224,138,.22)}
+@media(max-width:860px){
+ nav{background:rgba(12,15,20,.82);backdrop-filter:blur(20px) saturate(150%);border-radius:24px;box-shadow:0 18px 40px -12px #000}
+ nav button[aria-current=page]::before{left:22%;right:22%;top:auto;bottom:2px;width:auto;height:3px}
+ nav button:hover{transform:none}
+ .card{padding:20px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){body::before,.ring::before,.btn.main,.hero2 .orb,.req::before,.logo svg{animation:none!important}}
+.scanbtn{display:inline-flex;align-items:center;gap:9px}.scanbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.scancard{border-color:rgba(62,224,138,.2)}
+.qrrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.qrimg{width:150px;height:150px;border-radius:16px;background:#fff;padding:4px;box-shadow:0 18px 40px -18px rgba(62,224,138,.7);animation:swapin .5s .1s both}
+.scan{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(3,5,8,.6);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
+.scan.on{opacity:1}.scanbox{width:min(460px,100%);background:rgba(16,20,26,.92);border:1px solid var(--line);border-radius:26px;padding:22px;transform:translateY(24px) scale(.97);transition:transform .4s cubic-bezier(.3,1.3,.5,1);box-shadow:0 40px 90px -30px #000}
+.scan.on .scanbox{transform:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;transition:all .2s}
+.chip.on{background:var(--grad);color:#03140b;border-color:transparent;box-shadow:0 8px 20px -8px rgba(62,224,138,.8)}
+.cam{position:relative;margin-top:16px;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;inset:16%}.frame i{position:absolute;width:26%;height:26%;border:4px solid var(--acc);filter:drop-shadow(0 0 8px var(--acc))}
+.frame i:nth-child(1){left:0;top:0;border-width:4px 0 0 4px;border-radius:14px 0 0 0}.frame i:nth-child(2){right:0;top:0;border-width:4px 4px 0 0;border-radius:0 14px 0 0}.frame i:nth-child(3){left:0;bottom:0;border-width:0 0 4px 4px;border-radius:0 0 0 14px}.frame i:nth-child(4){right:0;bottom:0;border-width:0 4px 4px 0;border-radius:0 0 14px 0}
+.frame b{position:absolute;left:4%;right:4%;height:3px;border-radius:3px;background:var(--grad);box-shadow:0 0 16px var(--acc);animation:scanl 2.2s ease-in-out infinite alternate}
+@keyframes scanl{from{top:4%}to{top:94%}}
+.camhint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-weight:700;padding:0 14px;text-shadow:0 2px 8px #000}.camhint.bad{color:#ff9aa6}
+.okanim{text-align:center;padding:16px 6px}.okanim svg{width:96px;height:96px;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 18px rgba(62,224,138,.7));margin-bottom:12px}
+.okanim circle{stroke-dasharray:151;stroke-dashoffset:151;animation:dash .6s ease-out forwards}.okanim path{stroke-dasharray:40;stroke-dashoffset:40;animation:dash .4s .45s ease-out forwards}
+@keyframes dash{to{stroke-dashoffset:0}}.okanim .btn{margin-top:18px}
+/* ===== v4: górny pasek, Aktywność, czytelniej ===== */
+main>*{animation:none}
+main.swap>*{animation:swapin .5s cubic-bezier(.2,.8,.2,1) both}
+.wrap:has(nav){display:block;max-width:1160px;padding-top:16px}
+.wrap:has(nav) header{position:sticky;top:12px;z-index:40;display:flex;flex-direction:row;align-items:center;gap:14px;margin:0 0 22px;padding:8px 10px 8px 18px;border-radius:22px;background:rgba(12,15,20,.72);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 50px -30px #000}
+.wrap:has(nav) .logo{border:0;padding:0;margin:0;font-size:17px;gap:9px;flex:none}
+.wrap:has(nav) .logo svg{width:30px;height:30px}
+nav.tn{position:relative;display:flex;flex-direction:row;gap:2px;margin:0 auto;padding:4px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav.tn::-webkit-scrollbar{display:none}
+nav.tn .ind{position:absolute;left:0;top:4px;bottom:4px;border-radius:12px;background:linear-gradient(135deg,rgba(195,247,94,.22),rgba(62,224,138,.2) 50%,rgba(34,199,184,.16));box-shadow:inset 0 0 0 1px rgba(62,224,138,.35),0 8px 24px -10px rgba(62,224,138,.7);transition:transform .5s cubic-bezier(.3,1.3,.5,1),width .5s cubic-bezier(.3,1.3,.5,1);pointer-events:none}
+nav.tn button{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:none;border:0;color:var(--mute);font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;transition:color .25s}
+nav.tn button:hover{color:var(--ink);background:none;transform:none}
+nav.tn button[aria-current=page]{color:#effff6;background:none;box-shadow:none}
+nav.tn button[aria-current=page]::before{display:none}
+nav.tn button svg{width:18px;height:18px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+nav.tn button[aria-current=page] svg{stroke:var(--acc);transform:scale(1.12)}
+nav.tn .bd:empty{display:none}nav.tn .badge{margin-left:2px;font-size:11px;padding:0 6px;min-width:18px;animation:pop .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.hr{display:flex;align-items:center;gap:6px;flex:none}
+.who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,255,255,.04)}
+.who .av,.dev .av{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#03140b;font:700 14px Unbounded,sans-serif}
+.ib{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mute);cursor:pointer;transition:all .2s}
+.ib:hover{color:var(--ink);border-color:rgba(62,224,138,.4)}.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1120px){nav.tn .lb{display:none}nav.tn button[aria-current=page] .lb{display:inline}.who span:last-child{display:none}}
+@media(max-width:860px){
+ .wrap:has(nav) header{top:8px;padding:8px 8px 8px 14px;border-radius:18px;margin-bottom:14px}
+ nav.tn{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;margin:0;z-index:50;justify-content:space-between;background:rgba(10,13,18,.88);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 18px 40px -10px #000}
+ nav.tn button{flex-direction:row;padding:10px 11px;font-size:13px;min-width:0}
+ nav.tn .ind{top:6px;bottom:6px}
+ nav.tn .badge{position:absolute;top:2px;right:2px;margin:0}
+ .wrap:has(nav){padding-bottom:110px}
+}
+/* nagłówki sekcji w Blokadach */
+.subh{display:flex;align-items:baseline;gap:12px;margin:6px 4px 12px}.subh h2{font-size:20px}
+main>.subh:not(:first-child){margin-top:26px}
+/* Aktywność */
+.ahead{padding:26px}
+.rng{position:relative;display:flex;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:4px}
+.rng .ri{position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:10px;background:var(--grad);box-shadow:0 8px 20px -8px rgba(62,224,138,.8);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.rng button{position:relative;z-index:1;flex:1;min-width:84px;border:0;background:none;color:var(--mute);font:inherit;font-weight:800;padding:8px 14px;cursor:pointer;transition:color .3s}
+.rng button.on{color:#03140b}
+.astat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.astat>div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.astat small{color:var(--mute);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.astat b{font:700 26px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.astat b.nm{font-size:20px}
+.astat .lock b{background:linear-gradient(135deg,#ffb35c,#ff6b7d);-webkit-background-clip:text;background-clip:text}
+.adonut{display:flex;align-items:center;gap:26px;margin-top:22px;flex-wrap:wrap}
+.dn{width:150px;height:150px;border-radius:50%;position:relative;flex:none;display:grid;place-items:center;-webkit-mask:radial-gradient(circle,transparent 54%,#000 55%);mask:radial-gradient(circle,transparent 54%,#000 55%);box-shadow:0 0 40px -10px rgba(62,224,138,.5)}
+main.swap .dn{animation:dnin 1s cubic-bezier(.2,.8,.2,1) both}@keyframes dnin{from{transform:rotate(-120deg) scale(.7);opacity:0}}
+.adonut .dnw{position:relative;width:150px;height:150px;flex:none}.adonut .dnc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.adonut .dnc b{display:block;font:700 18px Unbounded,sans-serif}.adonut .dnc small{color:var(--mute);font-size:12px}
+.adonut ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 18px;flex:1;min-width:220px}
+.adonut li{display:flex;align-items:center;gap:10px;font-weight:600}.adonut li i{width:12px;height:12px;border-radius:4px;flex:none}.adonut li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adonut li b{color:var(--mute);font-variant-numeric:tabular-nums}
+.alist{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.arow{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);transition:background .2s,border-color .2s,transform .2s}
+.arow:hover{background:rgba(255,255,255,.045);border-color:rgba(62,224,138,.2)}
+main.swap .arow{animation:swapin .5s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+.arow>.app{flex:1;min-width:0}.arow .ico{width:40px;height:40px;border-radius:12px}
+.an{flex:1;min-width:0}.an b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.an .tm{font:700 16px Unbounded,sans-serif;font-variant-numeric:tabular-nums;flex:none}
+.an .bar{height:8px;margin-top:8px;border-radius:6px}
+.an .bar i{border-radius:6px}
+main.swap .bar i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}
+.bar.hot i{background:linear-gradient(90deg,#ffb35c,#ff6b7d)}
+.tags{margin-top:6px;gap:6px}.tags:empty{display:none}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);flex:none;max-width:420px;justify-content:flex-end}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:800;padding:7px 11px;border-radius:10px;cursor:pointer;transition:all .2s}
+.seg button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.seg button.on{background:var(--grad);color:#03140b;box-shadow:0 6px 16px -6px rgba(62,224,138,.8)}
+.seg button.blk.on{background:linear-gradient(135deg,#ff9f6b,#ff5d73);color:#200307;box-shadow:0 6px 16px -6px rgba(255,93,115,.8)}
+@media(max-width:860px){.astat{grid-template-columns:1fr 1fr}.arow{flex-direction:column;align-items:stretch;gap:10px}.seg{max-width:none;justify-content:flex-start}.ahead{padding:20px}}
+/* Dziś: najczęściej używane */
+.topu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px}
+.tu{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.tu:hover{transform:translateY(-2px);border-color:rgba(62,224,138,.35)}
+.tu span{display:flex;flex-direction:column;min-width:0;position:relative;z-index:1}.tu b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tu small{color:var(--mute)}
+.tu .ico{position:relative;z-index:1}
+.tu>i{position:absolute;left:0;bottom:0;height:3px;background:var(--grad);border-radius:0 3px 3px 0}
+main.swap .tu{animation:swapin .5s var(--d,0s) both}main.swap .tu>i{animation:grow 1.1s .2s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.unlock{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 14px;border-radius:999px;background:rgba(255,179,92,.1);border:1px solid rgba(255,179,92,.3);color:#ffcf9a;font-weight:700}
+.unlock svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+/* czytelniej: większe odstępy i kontrast */
+body{font-size:16px;line-height:1.6}.mute{color:#98a3ac}.card{padding:26px}h2{font-size:18px}
+/* tryb obrazkowy w panelu dziecka */
+.pic .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.pic .tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 12px;border-radius:24px;background:var(--card2);border:1px solid var(--line);color:var(--ink);font:800 18px Manrope,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
+.pic .tile:hover{transform:translateY(-3px) scale(1.02);border-color:rgba(62,224,138,.5)}
+.pic .tile svg{width:56px;height:56px;stroke:var(--acc);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px rgba(62,224,138,.5))}
+.wrap:has(nav) header{flex-wrap:nowrap}
+nav.tn{flex:0 1 auto;min-width:0}
+nav.tn .lb{display:none}nav.tn button[aria-current=page] .lb{display:inline;animation:lbin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes lbin{from{opacity:0;transform:translateX(-6px)}}
+@media(min-width:1500px){nav.tn .lb{display:inline}}
+.adonut ul{grid-template-columns:repeat(2,minmax(160px,240px));flex:0 1 auto}
+.adonut li b{margin-left:auto}
+#demobar{max-width:calc(100vw - 24px);overflow-x:auto}
+.req{animation:glowp 2.4s ease-in-out infinite}
+main.swap>.req{animation:swapin .5s cubic-bezier(.2,.8,.2,1) both,glowp 2.4s ease-in-out infinite}
+@media(max-width:860px){
+ .wrap:has(nav) header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,15,20,.96)}
+ .astat b{font-size:20px;white-space:normal}.astat b.nm{font-size:17px}.astat small{font-size:11px}
+ .adonut{justify-content:center}.adonut ul{grid-template-columns:1fr;width:100%}
+}
+.ttlm{display:none}
+@media(max-width:860px){
+ nav.tn{justify-content:space-between;overflow:hidden}
+ nav.tn button{flex:1 1 0;justify-content:center;padding:12px 0}
+ nav.tn button .lb,nav.tn button[aria-current=page] .lb{display:none}
+ .ttlm{display:block;font:700 15px Unbounded,sans-serif;margin-left:auto;margin-right:6px;animation:lbin .35s both}
+ .wrap:has(nav) .logo span{display:none}
+ .who{display:none}
+}
+.alerts{border-color:rgba(255,159,107,.25)}
+.al{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
+main.swap .al{animation:swapin .5s var(--d,0s) both}
+.al .ai{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,159,107,.12);flex:none}.al .ai svg{width:20px;height:20px;stroke:#ffb35c;fill:none;stroke-width:1.9}
+.al.adult .ai,.al.tamper .ai{background:rgba(255,93,115,.14)}.al.adult .ai svg,.al.tamper .ai svg{stroke:#ff6b7d}
+.al>div{flex:1;min-width:0;display:flex;flex-direction:column}.al span{color:var(--mute);font-size:14px}.al time{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.lockf{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(62,224,138,.08);border:1px solid rgba(62,224,138,.3);margin:6px 0 10px}.lockf svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:1.8;flex:none}.lockf b{display:block}.lockf span{color:var(--mute);font-size:14px}
+.kday{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.kday>div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kday small{display:block;color:var(--mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.kday b{font:700 24px Unbounded,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:860px){.kday{grid-template-columns:1fr 1fr}}
+.pic .big2{font:700 24px Unbounded,sans-serif}
+.gring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--f)*360deg),rgba(255,255,255,.08) 0);position:relative}
+.gring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card2)}.gring .ico{position:relative;width:46px;height:46px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.pdays{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pday{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
+main.swap .pday{animation:swapin .5s var(--d,0s) both}
+.pday.today{border-color:rgba(62,224,138,.35);background:rgba(62,224,138,.05)}
+.pdh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pdh b{min-width:110px}
+.mini{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.mini:hover{color:var(--ink);border-color:rgba(62,224,138,.4)}
+.pbar{position:relative;height:16px;margin:12px 0 22px;border-radius:8px;background:rgba(255,255,255,.05)}
+.pbar i{position:absolute;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.12)}.pbar i span{position:absolute;top:21px;left:-6px;font-size:11px;color:var(--mute);font-style:normal}
+.pbar em{position:absolute;top:0;bottom:0;border-radius:8px}.pbar em.hz{background:rgba(62,224,138,.14)}.pbar em.ok{background:var(--grad);box-shadow:0 0 14px -2px rgba(62,224,138,.7)}
+main.swap .pbar em.ok{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.pbar .nowl{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff}
+.prow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.pl{min-width:130px;color:var(--mute);font-weight:700;font-size:14px}
+.prow input[type=time]{width:auto;padding:7px 9px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slot{display:inline-flex;align-items:center;gap:4px;padding:4px 6px 4px 8px;border-radius:12px;background:rgba(62,224,138,.1);border:1px solid rgba(62,224,138,.35);animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+.slot input[type=time]{background:transparent;border:0;padding:3px 2px;width:auto;color:var(--ink)}.slot button{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:8px}.slot button:hover{color:#ff6b7d;background:rgba(255,107,125,.1)}
+.chipadd{border:1px dashed rgba(62,224,138,.5);background:none;color:var(--acc);border-radius:12px;padding:7px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}.chipadd:hover{background:rgba(62,224,138,.08)}
+.psave{margin-top:16px;align-items:center}.psave.dirty .btn.main{animation:gmove 6s ease-in-out infinite,glowp 1.6s ease-in-out infinite}
+.pday{padding:12px 14px}.pdh b{min-width:100px}
+.pbar{height:8px;margin:10px 0 18px}.pbar i span{top:13px;font-size:10.5px}
+.pgrid{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start}.pgrid .prow{margin-top:0}.pl{min-width:auto}
+.prow input[type=time]{padding:5px 8px;font-size:14px}.slot{padding:2px 4px 2px 6px}.slot input[type=time]{font-size:14px}.chipadd{padding:5px 10px}
+.hrows{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hrow{display:grid;grid-template-columns:14px 220px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.025)}
+.hrow i{width:10px;height:10px;border-radius:50%}.hrow i.ok{background:var(--acc);box-shadow:0 0 10px var(--acc)}.hrow i.bad{background:#ff6b7d;box-shadow:0 0 10px #ff6b7d;animation:glowp 1.4s infinite}.hrow i.nn{background:#5a6472}
+.hrow span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.hrow{grid-template-columns:14px 1fr}.hrow span{grid-column:2}}
+.plan2 .psent{margin:6px 0 14px;font-size:16px;line-height:1.55;color:#cfd8d3}
+.pmode{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pmode button{text-align:left;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.03);border:1.5px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;transition:all .25s}
+.pmode button b{display:block;font-size:16px}.pmode button small{color:var(--mute)}
+.pmode button.on{border-color:var(--acc);background:rgba(62,224,138,.1);box-shadow:0 10px 26px -14px rgba(62,224,138,.8)}
+.pmode button:hover{border-color:rgba(62,224,138,.5)}
+.pweek{margin-top:18px;display:flex;flex-direction:column;gap:6px;padding:14px 16px 22px;border-radius:18px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.pwr{display:grid;grid-template-columns:52px 1fr 64px;gap:12px;align-items:center}.pwr span{color:var(--mute);font-weight:700;font-size:13px}.pwr small{text-align:right;color:var(--mute);font-weight:700}
+.pwr.today span,.pwr.today small{color:var(--acc)}
+.pwr .tline i span{display:none}.pwr:last-child .tline i span{display:block}
+.tline{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.06)}
+.tline i{position:absolute;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.1)}.tline i span{position:absolute;top:16px;left:-5px;font-size:10.5px;color:var(--mute);font-style:normal}
+.tline em{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--grad);box-shadow:0 0 12px -3px rgba(62,224,138,.8)}
+main.swap .tline em{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.tline b{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff}
+.sepl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;cursor:pointer}
+.pgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:10px}
+.pg{padding:16px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+main.swap .pg{animation:swapin .5s both}
+.pgh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pgh b{display:block;font-size:16px}.ptot{font:700 18px Unbounded,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.ptl{margin:12px 0 26px}
+.pline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.tsel{width:auto;padding:7px 30px 7px 10px;font:700 15px Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.pslots2{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.pw{display:flex;align-items:center;gap:8px;animation:pop .3s cubic-bezier(.3,1.5,.5,1)}.pn{width:22px;color:var(--mute);font-weight:800}
+.pdel{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px 8px;border-radius:8px}.pdel:hover{color:#ff6b7d;background:rgba(255,107,125,.08)}
+.gen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--mute);font-size:14px;font-weight:600}
+.psave2{position:static;display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:16px;padding:10px 12px;border-radius:16px}
+.psave2.dirty{position:sticky;bottom:12px;z-index:5;background:rgba(14,18,23,.92);border:1px solid rgba(62,224,138,.4);backdrop-filter:blur(12px);box-shadow:0 14px 40px -16px #000;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.psave2.dirty span{margin-right:auto;font-weight:700}
+@media(max-width:860px){.pmode{grid-template-columns:1fr}.pwr{grid-template-columns:42px 1fr 52px;gap:8px}.psave2{bottom:96px}}
+.kp1{font-size:18px;margin:8px 0 14px}.kp1 b{color:var(--acc)}
+.kchips{display:flex;flex-wrap:wrap;gap:8px}
+.kc{display:flex;flex-direction:column;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);font:700 16px Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.kc small{color:var(--mute);font-size:12px;font-weight:700}
+.kc.now{border-color:var(--acc);background:rgba(62,224,138,.12);box-shadow:0 0 22px -8px rgba(62,224,138,.9)}.kc.now small{color:var(--acc)}
+.kc.past{opacity:.5;text-decoration:line-through}
+.pic .kt.now{border-color:var(--acc);background:rgba(62,224,138,.14);animation:glowp 2s infinite}.pic .kt.past{opacity:.45}.pic .kt small{color:var(--mute);font-weight:700}
+.kc.past{text-decoration:none}
+@media(max-width:860px){.pmode{grid-template-columns:repeat(3,1fr);gap:6px}.pmode button{padding:10px 8px;text-align:center}.pmode button b{font-size:13.5px}.pmode button small{display:none}.plan2 .psent{font-size:15px}}
+.plan2 .link{margin:0;padding:0 2px;display:inline}
+.tsel{min-width:92px;flex:none;padding:7px 26px 7px 10px!important;background-position:right 8px center}
+@media(max-width:860px){.pw{gap:6px}.pline{gap:6px}.pline span:first-child{width:100%}}
+.subnav{position:sticky;top:84px;z-index:20;display:flex;gap:2px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0 0 18px;padding:5px;border-radius:16px;background:rgba(12,15,20,.85);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 30px -20px #000}
+.subnav::-webkit-scrollbar{display:none}
+.subnav .si{position:absolute;left:0;top:5px;bottom:5px;border-radius:11px;background:var(--grad);box-shadow:0 8px 20px -8px rgba(62,224,138,.8);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1)}
+.subnav button{position:relative;z-index:1;flex:none;border:0;background:none;color:var(--mute);font:inherit;font-weight:800;font-size:14.5px;padding:9px 16px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:color .3s}
+.subnav button[aria-selected=true]{color:#03140b}.subnav button:hover:not([aria-selected=true]){color:var(--ink)}
+.subnav{position:sticky}.subnav{isolation:isolate}
+.quick button.prim{background:linear-gradient(135deg,rgba(195,247,94,.22),rgba(62,224,138,.16));border-color:rgba(62,224,138,.5)}.quick button.prim svg{stroke:var(--acc)}
+.codeline{margin-top:14px;align-items:center;gap:10px}.codeline .codein{max-width:150px}
+main>.subh .badge{margin-left:4px}
+@media(max-width:860px){.subnav{top:76px;width:100%}.subnav button{padding:9px 12px;font-size:13.5px}.codeline span{width:100%}}
+
+/* szybkie menu */
+.qm{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(3,5,8,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:qmBg .2s ease both}
+.qm.out{animation:qmBg .18s ease reverse both}.qm.out .qmb{animation:qmIn .18s ease reverse both}
+@keyframes qmBg{from{opacity:0}}@keyframes qmIn{from{opacity:0;transform:translateY(-14px) scale(.97)}}
+.qmb{width:min(620px,100%);max-height:76vh;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(26,32,40,.96),rgba(15,19,24,.97));border:1px solid rgba(62,224,138,.22);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset,0 0 60px rgba(62,224,138,.08);overflow:hidden;animation:qmIn .26s cubic-bezier(.2,.9,.25,1.1) both}
+.qmh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.qmh svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qmh input{flex:1;background:none!important;border:0!important;box-shadow:none!important;outline:0;padding:6px 0!important;height:auto!important;color:var(--ink);font:600 17px inherit;font-family:inherit;min-width:0}
+.qmh input::placeholder{color:var(--mute)}
+.qmh .bk{background:none;border:0;color:var(--mute);cursor:pointer;padding:4px;display:grid;place-items:center}.qmh .bk svg{stroke:var(--mute)}
+.qmk{font:700 11px ui-monospace,Menlo,monospace;color:var(--mute);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:2px 7px;background:rgba(255,255,255,.03);white-space:nowrap}
+.qml{overflow:auto;padding:8px;overscroll-behavior:contain}
+.qmg{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:12px 12px 6px}
+.qmi{width:100%;display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .12s}
+.qmi .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);flex:none;transition:all .15s}
+.qmi .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qmi b{display:block;font-size:15px}.qmi small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.qmi .tx{flex:1;min-width:0}
+.qmi.sel{background:rgba(62,224,138,.1)}.qmi.sel .ic{background:var(--acc);color:#04170c;box-shadow:0 0 18px rgba(62,224,138,.45)}
+.qmi.red .ic{color:#ff8a98}.qmi.red.sel .ic{background:#ff6b7d;color:#200}
+.qmi.hot .ic{color:#ff8a98;animation:qmPulse 1.4s infinite}@keyframes qmPulse{50%{box-shadow:0 0 0 6px rgba(255,107,125,.15)}}
+.qmi[disabled]{opacity:.45;cursor:default}.qmi[disabled].sel{background:rgba(255,255,255,.04)}.qmi[disabled].sel .ic{background:rgba(255,255,255,.05);color:inherit;box-shadow:none}
+.qme{padding:26px;text-align:center;color:var(--mute)}
+.qmf{display:flex;gap:16px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;flex-wrap:wrap}
+.qmf span{display:flex;align-items:center;gap:6px}
+.qmx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.qmx textarea{width:100%;min-height:96px;resize:vertical;background:var(--field,rgba(8,11,15,.6));border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-size:16px;padding:12px 14px;outline:0}
+.qmx textarea:focus{border-color:rgba(62,224,138,.5)}
+.qmc{display:flex;flex-wrap:wrap;gap:8px}
+.qmc button{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
+.qmc button:hover,.qmc button.sel{border-color:var(--acc);background:rgba(62,224,138,.12)}
+.qmt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qmt button{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:16px 8px;font:inherit;cursor:pointer;transition:all .15s}
+.qmt button b{display:block;font-size:22px}.qmt button small{color:var(--mute);font-size:12px}
+.qmt button:hover,.qmt button.sel{border-color:var(--acc);background:rgba(62,224,138,.12);transform:translateY(-2px)}
+.qmt button .qmk{display:inline-block;margin-top:6px}
+.qmr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qmr .btn{display:inline-flex;align-items:center;gap:8px;flex-direction:row;width:auto;height:auto;padding:11px 18px}.qmr .btn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linejoin:round}
+.qmfab svg{stroke:var(--acc)!important}
+@media(max-width:860px){.qm{padding:0;align-items:flex-end}.qmb{width:100%;max-height:86vh;border-radius:24px 24px 0 0;animation-name:qmUp}@keyframes qmUp{from{transform:translateY(100%)}}.qm.out .qmb{animation:qmUp .2s ease reverse both}.qmf{display:none}.qmh>.qmk{display:none}.qmi .qmk{display:none}.qmt button .qmk{display:none}.qmb::before{content:"";width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.18);margin:9px auto 0;flex:none}}
 </style>
 </head>
 <body>
@@ -190,6 +562,13 @@ const $=s=>document.querySelector(s),DAYS=['Poniedziałek','Wtorek','Środa','Cz
 const LOGO='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="19" rx="6" fill="#151a20" stroke="#35d07f" stroke-width="1.6"/><circle cx="16" cy="13.5" r="5.6" fill="#35d07f"/><circle cx="19.2" cy="11.4" r="4.7" fill="#151a20"/><rect x="10" y="26" width="12" height="3" rx="1.5" fill="#35d07f"/></svg>';
 const IC={dzis:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',podglad:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',limity:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',apki:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',ustaw:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
 IC.wiad='<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>';
+IC.rodz='<circle cx="9" cy="7" r="3.2"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M14.5 20c0-2.6 1.3-4.6 3.5-4.6S21.5 17.4 21.5 20"/>';
+IC.lap='<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>';
+IC.qr='<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/>';
+IC.upd='<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/>';
+IC.ucho='<path d="M7 9a5 5 0 1 1 9.5 2.2c-.8 1.5-2.5 2.3-2.5 4.3a3 3 0 0 1-5.6 1.5"/><path d="M10 9.5a2 2 0 0 1 3.6-1.2"/>';
+IC.zap='<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>';IC.send='<path d="M4 12l16-8-6 16-3-7z"/>';IC.back='<path d="M15 6l-6 6 6 6"/>';IC.akt='<path d="M3 12h4l3-8 4 16 3-8h4"/>';
+IC.blok='<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>';
 IC.strony='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>';
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 let BASE='',token='',tab='dzis',P=null,C=null,view='',gone=false,pend={wait:0,unread:0,help:''},msgs=[];
@@ -231,6 +610,7 @@ function status(d){
   return[hm(d.remaining),'zostało na dziś. Użyto '+hm(d.used)+' z '+hm(d.limit)+'.']}
 const nameOf=(exe)=>{const d=P||C;return(d.rules||[]).find(x=>x.target==exe)?.name||(P&&P.known||[]).find(x=>x.exe==exe)?.name||exe.replace(/\.exe$/,'')};
 function what(r){
+  if(r.kind=='bank')return `${hm(r.minutes*60)} z banku czasu`;
   if(r.kind=='newapp')return `Nowy program: ${esc(nameOf(r.target))}`;
   if(r.kind=='app'||r.kind=='site')return `Odblokowanie: ${esc(r.kind=='app'?nameOf(r.target):r.target)} na ${hm(r.minutes*60)}`;
   return `${hm(r.minutes*60)} więcej`}
@@ -266,18 +646,20 @@ const chatEnd=()=>{const c=$('#chat');if(c)c.scrollTop=c.scrollHeight};
 
 // ---------- panel dziecka ----------
 function drawChild(){
-  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div><button class="btn" onclick="location.hash='rodzic'">Panel rodzica</button>`;
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>${C.childSession?'':`<button class="btn" onclick="location.hash='rodzic'">Panel rodzica</button>`}`;
   const[a,b]=status(C),w=C.requests.find(r=>r.status=='wait'&&r.kind!='newapp');
   let h='';
   if(C.help=='live')h+='<p style="margin:0 0 12px"><span class="live"><i></i>Rodzic pomaga zdalnie i steruje komputerem</span> <button class="btn bad" style="margin-left:8px" onclick="childHelp(false)">Zakończ pomoc</button></p>';
   else if(C.viewing)h+='<p style="margin:0 0 12px"><span class="live"><i></i>Rodzic ogląda ekran</span></p>';
   if(C.school)h+=`<p class="req" style="margin-bottom:16px"><b>Teraz jest ${C.focus?'czas nauki':'czas szkoły'} (do ${esc(C.schoolEnd)}).</b> Działają tylko programy, na które pozwolił rodzic.</p>`;
+  if(C.picture){drawPic(h,a,b,w);return}
   const open=C.tasks.filter(x=>x.status!='ok');
-  h+=`<section class="card"><div class="hero">${ring(C)}<div><h1 style="font-size:28px">${C.reason?esc(a):'Twój czas na dziś'}</h1><p class="mute" style="margin-top:4px">${esc(b)}</p><div class="stat"><span class="pill fire">${FIRE}${C.streak} ${C.streak==1?'dzień':'dni'} w limicie z rzędu</span>${C.rollover?`<span class="pill">W banku: ${hm(C.bank)}</span>`:''}</div></div></div>${strip(C)}</section>
+  h+=`<section class="card"><div class="hero">${ring(C)}<div><h1 style="font-size:28px">${C.reason?esc(a):'Twój czas na dziś'}</h1><p class="mute" style="margin-top:4px">${esc(b)}</p>${C.until?`<span class="unlock">${svg('limity')}${unlockTxt(C.until)}</span>`:''}<div class="stat"><span class="pill fire">${FIRE}${C.streak} ${C.streak==1?'dzień':'dni'} w limicie z rzędu</span>${C.rollover?`<span class="pill">W banku: ${hm(C.bank)}</span>`:''}</div></div></div>${strip(C)}</section>
+  ${kidDay()}
   ${C.tasks.length?`<section class="card"><h2>Zadania za czas</h2><p class="mute small">Zrób zadanie, kliknij „Zrobione”, a gdy rodzic zatwierdzi, dostaniesz dodatkowy czas.</p><div style="margin-top:8px">${C.tasks.map(x=>`<div class="task ${x.status}"><span class="tick"></span><div class="t"><b>${esc(x.title)}</b><div class="mute small">+${x.minutes} min · ${{open:'do zrobienia',done:'czeka, aż rodzic sprawdzi',ok:'zrobione, czas dodany'}[x.status]}</div></div>${x.status=='open'?`<button class="btn main" onclick="taskDone(${x.id})">Zrobione</button>`:''}</div>`).join('')}</div></section>`:''}
-  ${C.rollover&&C.bank>=60?`<section class="card"><h2>Bank czasu</h2><p class="mute small">Masz ${hm(C.bank)} zaoszczędzone z poprzednich dni. Wykorzystaj, kiedy chcesz.</p><div class="row" style="margin-top:12px">${[15,30,60].filter(m=>m*60<=C.bank).map(m=>`<button class="btn" onclick="useBank(${m})">Użyj ${m} min</button>`).join('')}<button class="btn main" onclick="useBank(${Math.floor(C.bank/60)})">Użyj wszystkiego</button></div></section>`:''}
+  ${C.rollover&&C.bank>=60?`<section class="card"><h2>Bank czasu</h2><p class="mute small">Masz ${hm(C.bank)} zaoszczędzone z poprzednich dni. Poproś o nie, a gdy rodzic się zgodzi, czas się doda.</p><div class="row" style="margin-top:12px">${[15,30,60].filter(m=>m*60<=C.bank).map(m=>`<button class="btn" onclick="useBank(${m})">Poproś o ${m} min</button>`).join('')}<button class="btn main" onclick="useBank(${Math.floor(C.bank/60)})">Poproś o wszystko</button></div></section>`:''}
   <section class="card"><h2>Poproś rodzica</h2><p class="mute small">Dostaniesz kod. Pokaż go rodzicowi, a on wpisze go w panelu na swoim telefonie.</p>
-  ${w?`<div style="margin-top:18px"><p class="mute">Kod dla rodzica</p><p class="code">${c3(w.code)}</p><p class="mute small">${what(w)}</p></div>`:`<form onsubmit="return ask(event)"><label class="f" for="k">Co odblokować</label><select id="k" class="full"><option value="time|">Więcej czasu na laptopie</option>${C.rules.map(x=>`<option value="${x.kind}|${esc(x.target)}">${x.kind=='app'?'Program':'Strona'}: ${esc(x.name)}${C.passes[x.target]?' (odblokowane do '+C.passes[x.target]+')':''}</option>`).join('')}</select>
+  ${w?`<div style="margin-top:18px"><div class="qrrow"><div><p class="mute">Kod dla rodzica</p><p class="code">${c3(w.code)}</p><p class="mute small">${what(w)}</p></div>${window.EKREMOTE?'':`<img class="qrimg" src="${esc(window.EKqr?EKqr(w.code):BASE+'/api/qr?code='+w.code)}" alt="Kod QR do zeskanowania aplikacją rodzica" width="150" height="150">`}</div></div>`:`<form onsubmit="return ask(event)"><label class="f" for="k">Co odblokować</label><select id="k" class="full"><option value="time|">Więcej czasu na laptopie</option>${C.rules.map(x=>`<option value="${x.kind}|${esc(x.target)}">${x.kind=='app'?'Program':'Strona'}: ${esc(x.name)}${C.passes[x.target]?' (odblokowane do '+C.passes[x.target]+')':''}</option>`).join('')}</select>
   <label class="f" for="m">Na ile</label><select id="m" class="full"><option value="15">15 minut</option><option value="30">30 minut</option><option value="60">1 godzina</option></select>
   <label class="f" for="r">Po co? (nie musisz pisać)</label><input id="r" class="full" maxlength="120" placeholder="np. kończę lekcje"><button class="btn main" style="margin-top:16px">Pokaż kod dla rodzica</button></form>`}</section>
   <section class="card"><h2>Wiadomości do rodzica</h2><p class="mute small">Napisz albo nagraj głos, np. gdy potrzebujesz więcej czasu albo chcesz o czymś przypomnieć.</p>${chat(msgs,'child')}
@@ -286,11 +668,51 @@ function drawChild(){
   <section class="card"><h2>Pomoc zdalna</h2>${C.help=='live'?'<p class="mute" style="margin:6px 0 12px">Rodzic widzi twój ekran i może klikać oraz pisać. Na górze ekranu jest pasek z przyciskiem Zakończ.</p><button class="btn bad" onclick="childHelp(false)">Zakończ pomoc</button>':C.help=='wait'?'<p class="mute" style="margin:6px 0 12px">Czekam, aż rodzic się połączy. Rodzic dostał powiadomienie.</p><button class="btn" onclick="childHelp(false)">Anuluj</button>':'<p class="mute" style="margin:6px 0 12px">Coś nie działa? Rodzic może zobaczyć twój ekran i pomóc ze swojego telefonu albo komputera. Działa to tylko wtedy, gdy sam o to poprosisz, i możesz to zakończyć w każdej chwili.</p><button class="btn main" onclick="childHelp(true)">Poproś o pomoc</button>'}</section>
   <section class="card"><h2>Dzisiejsze prośby</h2><div class="list" style="margin-top:8px">${C.requests.map(r=>`<div class="between"><span>${what(r)}</span><span class="tag ${ST[r.status][0]}">${ST[r.status][1]}</span></div>`).join('')||'<p class="mute">Nie ma dziś żadnych próśb.</p>'}</div>
   <h2 style="margin-top:24px">Co widzi rodzic</h2><p class="mute small" style="margin-top:6px">Czas przy laptopie, nazwy używanych programów i nazwy stron (sama nazwa z karty przeglądarki, np. „YouTube”). Rodzic może włączyć podgląd ekranu i wtedy w rogu widać napis „Rodzic ogląda ekran”. Pomoc zdalna działa tylko na twoją prośbę. Ekranik nie zapisuje haseł, tego, co piszesz w innych programach, ani nagrań ekranu.</p></section>`;
-  $('#app').innerHTML=h;chatEnd()}
+  $('#app').innerHTML=h;subTabs('kid');chatEnd()}
+// panel dziecka: mój dzień, moje gry, mój tydzień
+function endAt(){return C.remaining>0&&!C.reason?new Date(Date.now()+C.remaining*1000).toTimeString().slice(0,5):''}
+function kidDay(){const e=endAt(),apps=C.myApps||[],wk=C.myWeek||[],wm=Math.max(3600,...wk.map(x=>x.sec));
+  return `<section class="card"><h2>Mój dzień</h2><div class="kday">
+   <div><small>Koniec czasu</small><b>${e||(C.reason?'teraz':'—')}</b></div>
+   <div><small>Pora snu</small><b>${esc(C.bedAt||'—')}</b></div>
+   <div><small>Dziś przy laptopie</small><b data-up="${C.used}">${hm(C.used)}</b></div>
+   <div><small>Seria</small><b>${C.streak||0} ${(C.streak||0)==1?'dzień':'dni'}</b></div></div>
+</section>${kidPlan()}
+  ${apps.length?`<section class="card"><h2>Moje gry i programy dziś</h2><div class="alist">${apps.map((x,i)=>`<div class="arow" style="--d:${i*.04}s"><div class="app">${ico(x.exe,x.name)}<div class="an"><div class="between"><b>${esc(x.name)}</b><span class="tm">${hm(x.sec)}</span></div><div class="row tags">${x.rule=='block'?'<span class="tag bad">zablokowana</span>':x.rule=='free'?'<span class="tag ok">bez limitu</span>':x.left!=null?`<span class="tag ${x.left<600?'bad':'ok'}">zostało ${hm(x.left)}</span>`:''}</div></div></div></div>`).join('')}</div></section>`:''}
+  <section class="card"><h2>Mój tydzień</h2><div class="week">${wk.map((x,i)=>`<div class="${i==6?'today':''}"><div class="col" title="${hm(x.sec)}"><i style="height:${x.sec/wm*100}%"></i></div><div class="small" style="margin-top:6px">${SH[x.wd]}</div></div>`).join('')}</div></section>`}
+// harmonogram dla dziecka: oś dnia, „teraz możesz do…”, następne okienko, jutro
+const e24=m=>m==1440?'24:00':m2t(m);
+function kidNow(){const w=C.planWin||[],n=new Date(),nm=n.getHours()*60+n.getMinutes();return{w,nm,cur:w.find(x=>nm>=x[0]&&nm<x[1]),next:w.find(x=>x[0]>nm),tom:C.planTom||[]}}
+function kidPlan(){const{w,nm,cur,next,tom}=kidNow();if(!w.length&&!tom.length)return'';
+  const head=cur?`Teraz możesz korzystać z laptopa do <b>${e24(cur[1])}</b>.`:next?`Teraz przerwa. Następne okienko: <b>${m2t(next[0])}–${e24(next[1])}</b>.`:`Na dziś koniec.${tom.length?` Jutro od <b>${m2t(tom[0][0])}</b>.`:''}`;
+  return `<section class="card kplan"><h2>Kiedy mogę korzystać z laptopa</h2><p class="kp1">${head}</p><div class="ptl">${tl(w,true)}</div>
+   <div class="kchips">${w.map(x=>{const st=nm>=x[1]?'past':nm>=x[0]?'now':'later';return `<span class="kc ${st}">${m2t(x[0])}–${e24(x[1])}<small>${st=='past'?'minęło':st=='now'?'teraz':'później'}</small></span>`}).join('')}</div>
+   ${tom.length?`<p class="mute" style="margin-top:12px">Jutro: ${wins(tom)}</p>`:''}</section>`}
+// tryb obrazkowy: duże kafelki i głos zamiast czytania
+const talk=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.rate=.95;speechSynthesis.speak(u)}catch(e){}};
+IC.mik='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';IC.dlon='<path d="M7 11V5a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L3 14a2 2 0 0 1 3.4-2L7 13"/>';
+function drawPic(h,a,b,w){
+  const say=C.reason?a+'. '+(C.until?unlockTxt(C.until):b):'Masz jeszcze '+hm(C.remaining)+' na dziś';
+  h+=`<section class="card pic"><div class="hero">${ring(C)}<div><h1 style="font-size:30px">${C.reason?esc(a):'Masz jeszcze '+hm(C.remaining)}</h1>${C.until?`<span class="unlock">${svg('limity')}${unlockTxt(C.until)}</span>`:''}<div class="row" style="margin-top:14px"><button class="btn" onclick="talk(${esc(JSON.stringify(say))})">🔊 Posłuchaj</button></div></div></div>
+  ${w?`<div class="qrrow" style="margin-top:20px"><div><p class="code">${c3(w.code)}</p><p class="mute">Pokaż rodzicowi</p></div><img class="qrimg" src="${esc(window.EKqr?EKqr(w.code):BASE+'/api/qr?code='+w.code)}" alt="Kod QR dla rodzica" width="150" height="150"></div>`:''}
+  <div class="tiles">
+   ${w?'':`<button class="tile" onclick="talk('Poprosiłeś o więcej czasu. Pokaż kod rodzicowi.');act(async()=>{await api('request',{kind:'time',minutes:30});view='';await route()})">${svg('limity')}Więcej czasu</button>`}
+   ${canRec()?`<button class="tile" onclick="talk('Mów teraz. Kliknij jeszcze raz, żeby wysłać.');toggleRec(this,'/api/voice',()=>{talk('Wysłane do rodzica');view='';route()})">${svg('mik')}Nagraj dla rodzica</button>`:''}
+   <button class="tile" onclick="talk('Rodzic dostał prośbę o pomoc');childHelp(true)">${svg('dlon')}Pomoc rodzica</button>
+   ${C.bedAt?`<button class="tile" onclick="talk(${esc(JSON.stringify('Spanie o godzinie '+C.bedAt))})">${svg('spac')}<span class="big2">${esc(C.bedAt)}</span></button>`:''}
+  </div>
+  ${(()=>{const{w,nm,cur,next}=kidNow();if(!w.length)return'';const say=cur?'Możesz grać do '+e24(cur[1]):next?'Teraz przerwa. Następne granie o '+m2t(next[0]):'Na dziś koniec grania';
+    return `<h2 style="margin-top:22px">Kiedy mogę grać</h2><div class="tiles">${w.map(x=>{const st=nm>=x[1]?'past':nm>=x[0]?'now':'later';return `<button class="tile kt ${st}" onclick="talk(${esc(JSON.stringify(st=='now'?'Teraz możesz grać do '+e24(x[1]):st=='past'?'To granie już minęło':'Granie od '+m2t(x[0])+' do '+e24(x[1])))})">${svg(st=='past'?'zadania':st=='now'?'akt':'limity')}<span class="big2">${m2t(x[0])}</span><small>do ${e24(x[1])}</small></button>`}).join('')}</div><button class="btn" style="margin-top:10px" onclick="talk(${esc(JSON.stringify(say))})">🔊 ${esc(say)}</button>`})()}
+  ${(C.myApps||[]).length?`<h2 style="margin-top:22px">Moje gry</h2><div class="tiles">${C.myApps.slice(0,6).map(x=>{const f=x.rule=='block'?0:x.left!=null?Math.max(0,x.left)/Math.max(1,x.left+x.sec):1,msg=x.rule=='block'?x.name+' jest zablokowana':x.left!=null?x.name+': zostało '+hm(x.left):x.name+': bez limitu';
+    return `<button class="tile gt" onclick="talk(${esc(JSON.stringify(msg))})"><span class="gring" style="--f:${f}">${ico(x.exe,x.name)}</span><span class="big2">${x.rule=='block'?'⛔':x.left!=null?hm(x.left):'∞'}</span></button>`}).join('')}</div>`:''}
+  <div>
+   ${C.tasks.filter(x=>x.status=='open').map(x=>`<button class="tile" onclick="talk(${esc(JSON.stringify('Zrobione: '+x.title))});taskDone(${x.id})">${svg('zadania')}${esc(x.title)}</button>`).join('')}
+  </div></section>`;
+  $('#app').innerHTML=h}
 function ask(e){e.preventDefault();const[kind,target]=$('#k').value.split('|');act(async()=>{await api('request',{kind,target,minutes:+$('#m').value,reason:$('#r').value});view='';await route()});return false}
 function childMsg(e){e.preventDefault();act(async()=>{await api('msg',{text:$('#cm').value});$('#cm').value='';view='';await route()},'Wiadomość wysłana');return false}
 const taskDone=id=>act(async()=>{await api('taskdone',{id});view='';await route()},'Super! Rodzic dostał powiadomienie');
-const useBank=m=>act(async()=>{await api('bank',{minutes:m});view='';await route()},'Dodano '+m+' min z banku');
+const useBank=m=>act(async()=>{await api('bank',{minutes:m});view='';await route()},'Prośba wysłana. Pokaż rodzicowi kod.');
 const childHelp=on=>act(async()=>{await api('help',{on});view='';await route()},on?'Rodzic dostał prośbę o pomoc':'');
 
 // ---------- logowanie ----------
@@ -300,13 +722,14 @@ async function drawSetup(){
   const us=await api('users');
   $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>`;
   $('#app').innerHTML=`<section class="card narrow"><h2>Pierwsze uruchomienie</h2><p class="mute" style="margin-top:6px">To hasło wpisuje rodzic. Zapisz je, bo nie da się go odczytać.</p>
-  <form onsubmit="return setup(event)"><label class="f" for="p1">Hasło rodzica (co najmniej 8 znaków)</label><input id="p1" type="password" class="full" minlength="8" required autocomplete="new-password"><label class="f" for="p2">Powtórz hasło</label><input id="p2" type="password" class="full" required autocomplete="new-password">
+  <form onsubmit="return setup(event)"><label class="f" for="fam">Login konta rodzinnego</label><input id="fam" class="full" minlength="3" maxlength="60" placeholder="np. kowalscy albo mama@poczta.pl" autocomplete="username"><p class="mute small" style="margin-top:6px">Tym loginem i hasłem zalogujesz się w aplikacji rodzica na telefonie. Drugi laptop łączysz tymi samymi danymi.</p><label class="f" for="p1">Hasło rodzica (co najmniej 8 znaków)</label><input id="p1" type="password" class="full" minlength="8" required autocomplete="new-password"><label class="f" for="p2">Powtórz hasło</label><input id="p2" type="password" class="full" required autocomplete="new-password">
   <p class="f" style="font-weight:600;margin-top:18px">Którego konta pilnować?</p>${userPick(us,[])}<p class="mute small">Wybierz konto dziecka. Konta rodzica nie zaznaczaj.</p><button class="btn main full" style="margin-top:18px">Zapisz i otwórz panel</button></form></section>`}
 function setup(e){e.preventDefault();if($('#p1').value!=$('#p2').value){toast('Hasła się różnią');return false}
-  act(async()=>{const j=await api('setup',{password:$('#p1').value,users:picked()});setTok(j.token);view='';location.hash='rodzic';route()});return false}
+  act(async()=>{const j=await api('setup',{password:$('#p1').value,family:$('#fam').value,users:picked()});setTok(j.token);view='';location.hash='rodzic';route()});return false}
 function drawLogin(){
-  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>${window.EKREMOTE?`<button class="btn" onclick="try{localStorage.removeItem('ekTopic')}catch(e){}location.reload()">Inny laptop</button>`:`<button class="btn" onclick="location.hash=''">Wróć</button>`}`;
-  $('#app').innerHTML=`<section class="card narrow"><h2>Panel rodzica</h2><form onsubmit="return login(event)"><label class="f" for="p">Hasło</label><input id="p" type="password" class="full" required autocomplete="current-password"><div id="c2" hidden><label class="f" for="pc">Kod z aplikacji Authenticator</label><input id="pc" class="full codein" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" style="width:100%"></div><button class="btn main full" style="margin-top:16px">Zaloguj</button></form></section>`;$('#p').focus()}
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>${window.EKREMOTE?`<button class="btn" onclick="LS.set('ekDev','');boot()">Inny laptop</button>`:`<button class="btn" onclick="location.hash=''">Wróć</button>`}`;
+  $('#app').innerHTML=`<section class="card narrow hero2"><div class="orb">${LOGO}</div><h2>Panel rodzica</h2>${window.EKREMOTE&&LS.get('ekDev')?`<p class="mute small" style="margin-top:4px">${esc(LS.get('ekDev'))}</p>`:''}<form onsubmit="return login(event)"><label class="f" for="p">Hasło</label><input id="p" type="password" class="full" required autocomplete="current-password"><div id="c2" hidden><label class="f" for="pc">Kod z aplikacji Authenticator</label><input id="pc" class="full codein" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" style="width:100%"></div><button class="btn main full" style="margin-top:16px">Zaloguj</button></form></section>`;
+  if(FAMPW&&window._auto!=BASE){window._auto=BASE;$('#p').value=FAMPW;login({preventDefault(){}});return}$('#p').focus()}
 function login(e){e.preventDefault();(async()=>{try{
   const r=await fetch(BASE+'/api/login',{method:'POST',headers:{'X-Ekranik':'1','Content-Type':'application/json'},body:JSON.stringify({password:$('#p').value,code:$('#pc').value.replace(/\s/g,'')})});
   const j=await r.json().catch(()=>({}));
@@ -315,16 +738,131 @@ function login(e){e.preventDefault();(async()=>{try{
   $('#p').value='';setTok(j.token);view='';route()}catch(e){toast(e.message)}})();return false}
 
 // ---------- panel rodzica ----------
-const APP_URL='https://bh7hbartosz-lang.github.io/ekranik/';
-const TABS={dzis:'Dziś',wiad:'Wiadomości',podglad:'Podgląd i pomoc',zadania:'Zadania',limity:'Limity',apki:'Programy',strony:'Strony',ustaw:'Ustawienia'};
+const APP_URL='https://bh7hbartosz-lang.github.io/ekranik/aplikacja-rodzica/';
+const TABS={dzis:'Dziś',akt:'Aktywność',wiad:'Wiadomości',podglad:'Podgląd',zadania:'Zadania',limity:'Limity',blok:'Blokady',ustaw:'Ustawienia'};
 function navBadge(k){
   if(k=='dzis'&&pend.wait)return `<span class="badge">${pend.wait}</span>`;
   if(k=='wiad'&&pend.unread)return `<span class="badge">${pend.unread}</span>`;
   if(k=='podglad'&&pend.help=='wait')return '<span class="badge r">!</span>';
   if(k=='zadania'&&P&&P.tasks.some(x=>x.status=='done'))return `<span class="badge">${P.tasks.filter(x=>x.status=='done').length}</span>`;
   return ''}
-function drawNav(){
-  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div><nav>${Object.entries(TABS).map(([k,v])=>`<button onclick="go('${k}')" ${k==tab?'aria-current="page"':''}>${svg(k)}${v}${navBadge(k)}</button>`).join('')}<button class="out" onclick="act(()=>api('logout',{})).then(logout)">${svg('out')}Wyloguj</button></nav>`}
+// ---------- aktywność: czas w programach i na stronach, limit albo blokada jednym kliknięciem ----------
+let aRange='dzis';
+const PAL=['#3ee08a','#22c7b8','#c3f75e','#7aa2ff','#ffb35c','#4b5563'];
+function ruleOf(kind,key){const c=P.config;
+  if(kind=='app'){const a=c.apps.find(x=>x.exe==key);return !a?'none':a.blocked?'block':a.free?'free':a.limit||'none'}
+  const r=c.siteLimits.find(x=>x.name.toLowerCase()==key.toLowerCase());return !r?'none':r.blocked?'block':r.limit||'none'}
+function setRule(kind,key,name,v){const c=P.config,lim=typeof v=='number'?v:0;
+  const msg=v=='block'?name+': zablokowane':v=='none'?name+': bez limitu':v=='free'?name+': zawsze dozwolony':name+': limit '+hm(v*60)+' dziennie';
+  if(kind=='app'){const a=c.apps.map(x=>({...x})),i=a.findIndex(x=>x.exe==key),r={exe:key,name:name||key,blocked:v=='block',free:v=='free',limit:lim};
+    if(v=='none'){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=r;else a.push(r);save({apps:a},msg)}
+  else{const a=c.siteLimits.map(x=>({...x})),i=a.findIndex(x=>x.name.toLowerCase()==key.toLowerCase()),r={name:key,limit:lim,blocked:v=='block'};
+    if(v=='none'){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=r;else a.push(r);save({siteLimits:a},msg)}}
+function chips(kind,key,name){const cur=ruleOf(kind,key),opts=[['none','Bez limitu'],[30,'30 min'],[60,'1 h'],[120,'2 h'],['block','Zablokuj']];
+  if(kind=='app')opts.splice(1,0,['free','Zawsze']);
+  if(typeof cur=='number'&&![30,60,120].includes(cur))opts.splice(kind=='app'?2:1,0,[cur,hm(cur*60)]);
+  const k=esc(JSON.stringify(key)),n=esc(JSON.stringify(name));
+  return `<div class="seg" role="group" aria-label="Zasada dla ${esc(name)}">${opts.map(([v,l])=>`<button class="${v===cur?'on':''} ${v=='block'?'blk':''}" aria-pressed="${v===cur}" onclick='setRule("${kind}",${k},${n},${JSON.stringify(v)})' title="${v=='free'?'Nie liczy się do dziennego limitu':''}">${l}</button>`).join('')}</div>`}
+function arow(kind,x,mx,i){const key=kind=='app'?x.exe:x.name,name=x.name||key,cur=ruleOf(kind,key),pass=P.passes[key];
+  const lim=typeof cur=='number'?cur*60:0,today=aRange=='dzis',pct=today&&lim?Math.min(100,x.sec/lim*100):x.sec/mx*100,warn=today&&lim&&x.sec>=lim*.9;
+  const tag=cur=='block'?'<span class="tag bad">zablokowane</span>':cur=='free'?'<span class="tag ok">zawsze dozwolony</span>':lim?`<span class="tag ${warn?'bad':''}">${today?'zostało '+hm(Math.max(0,lim-x.sec)):'limit '+hm(lim)+'/dzień'}</span>`:'';
+  return `<div class="arow" style="--d:${Math.min(i,12)*.035}s"><div class="app">${kind=='app'?ico(x.exe,name):ico('',name)}<div class="an"><div class="between"><b>${esc(name)}</b><span class="tm">${hm(x.sec)}</span></div><div class="bar ${warn?'hot':''}"><i style="width:${Math.max(2,pct)}%"></i></div><div class="row tags">${tag}${pass?`<span class="tag ok">odblokowane do ${pass}</span>`:''}</div></div></div>${chips(kind,key,name)}</div>`}
+function unlockTxt(u){const d=new Date(u*1000),n=new Date(),t=d.toTimeString().slice(0,5),m=Math.max(1,Math.round((u*1000-Date.now())/60000));return 'Laptop odblokuje się '+(d.getDate()!=n.getDate()?'jutro o ':'o ')+t+' (za '+(m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min')+')'}
+const AK={game:['Zablokowana gra','gra'],site:['Zablokowana strona','strony'],adult:['Treść nie dla dziecka','blok'],tamper:['Próba wyłączenia Ekranika','lock']};
+function alertsHTML(list,title,all){if(!list||!list.length)return '';const a=[...list].reverse().slice(0,all?30:5);
+  return `<section class="card alerts"><div class="between"><h2>${title}</h2>${all?'':`<button class="btn" onclick="go('akt');setTimeout(()=>document.querySelector('.alerts')?.scrollIntoView({behavior:'smooth'}),500)">Wszystkie</button>`}</div><div class="alist">${a.map((x,i)=>`<div class="al ${x.kind}" style="--d:${i*.04}s"><span class="ai">${svg(AK[x.kind]?.[1]||'lock')}</span><div><b>${esc(AK[x.kind]?.[0]||'Alert')}</b><span>${esc(x.what)}</span></div><time>${esc(x.time.slice(5).replace('-','.'))}</time></div>`).join('')}</div></section>`}
+// ---------- harmonogram: prosto i czytelnie ----------
+// Tryby: wyłączony, „tylko godziny” (np. 10–20) albo „godziny i okienka” (np. 10–11, 12–13…).
+// Domyślnie ustawiasz dwie grupy: dni szkolne i weekend; „każdy dzień osobno” dla wyjątków.
+let PL=null;
+const GR=[{k:'szk',n:'Dni szkolne',d:'pon.–pt.',days:[0,1,2,3,4]},{k:'wk',n:'Weekend',d:'sob.–niedz.',days:[5,6]}];
+const t2m=v=>{const[a,b]=(v||'0:0').split(':').map(Number);return a*60+b},m2t=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const same=(a,b)=>JSON.stringify(a)==JSON.stringify(b);
+function plInit(){const c=P.config,hs=c.hours.map(x=>x[1]>x[0]?[...x]:[600,1200]),sl=(c.slots||[[],[],[],[],[],[],[]]).map(x=>(x||[]).map(y=>[...y]));
+  const sep=GR.some(g=>g.days.some(d=>!same(hs[d],hs[g.days[0]])||!same(sl[d],sl[g.days[0]])));
+  PL={on:!!c.planOn,mode:!c.planOn?'off':sl.some(x=>x.length)?'slots':'hours',hours:hs,slots:sl,sep,open:-1}}
+function plWin(i){const h=PL.hours[i],sl=PL.mode=='slots'?PL.slots[i]:[];if(!sl.length)return[h];return sl.map(w=>[Math.max(w[0],h[0]),Math.min(w[1],h[1])]).filter(w=>w[1]>w[0])}
+function plSum(i){return plWin(i).reduce((a,x)=>a+x[1]-x[0],0)}
+function plSaved(){const c=P.config;return same([!!c.planOn,c.hours.map(x=>x[1]>x[0]?x:[600,1200]),(c.slots||[]).map(x=>x||[])],[PL.mode!='off',PL.hours,PL.mode=='slots'?PL.slots:PL.slots.map(()=>[])])}
+function tsel(v,on,lab){const o=[];for(let m=0;m<=1440;m+=15)o.push(m);if(!o.includes(v))o.push(v),o.sort((a,b)=>a-b);
+  return `<select class="tsel" aria-label="${lab}" onchange="${on}">${o.map(m=>`<option value="${m}" ${m==v?'selected':''}>${m==1440?'24:00':m2t(m)}</option>`).join('')}</select>`}
+function wins(ws){return ws.map(w=>m2t(w[0])+'–'+(w[1]==1440?'24:00':m2t(w[1]))).join(', ')}
+const hs=m=>m%60?m2t(m%1440||1440).replace(/^00:/,'0:'):String(m/60);
+const swins=ws=>ws.map(w=>hs(w[0])+'–'+hs(w[1])).join(', ');
+function plSentence(){if(PL.mode=='off')return'Wyłączony. Laptop działa o każdej porze (dzienny limit i pora snu działają dalej).';
+  const one=i=>{const w=plWin(i);if(!w.length)return'laptop wyłączony';return (PL.mode=='slots'&&PL.slots[i].length?swins(w):'od '+m2t(PL.hours[i][0])+' do '+e24(PL.hours[i][1]))+' · razem '+hm(plSum(i)*60)};
+  const grp=[];for(let i=0;i<7;i++){const t=one(i),g=grp.find(x=>x.t==t);g?g.d.push(i):grp.push({t,d:[i]})}
+  const nm=d=>d.length==7?'Codziennie':same(d,[0,1,2,3,4])?'Dni szkolne':same(d,[5,6])?'Weekend':d.length>2&&d[d.length-1]-d[0]==d.length-1?SH[d[0]]+'–'+SH[d[d.length-1]]:d.map(x=>SH[x]).join(', ');
+  return grp.map(g=>nm(g.d)+': '+g.t).join('\n')}
+function plSentenceOld(){if(PL.mode=='off')return'Harmonogram jest wyłączony: laptop działa w każdej porze (dalej obowiązują dzienny limit i pora snu).';
+  const part=(days,n)=>{const i=days[0],w=plWin(i);return `${n}: ${w.length?(PL.mode=='slots'&&PL.slots[i].length?'w okienkach '+wins(w):'od '+m2t(PL.hours[i][0])+' do '+(PL.hours[i][1]==1440?'24:00':m2t(PL.hours[i][1]))):'laptop wyłączony'} (razem ${hm(plSum(i)*60)})`};
+  return PL.sep?DAYS.map((d,i)=>part([i],d)).join('. ')+'.':GR.map(g=>part(g.days,g.n)).join('. ')+'.'}
+// zmiana grupy albo dnia: ta sama wartość trafia do wszystkich dni grupy
+function plSet(days,f){for(const d of days)f(d);drawParent()}
+function plEditor(days,title,sub){const i=days[0],h=PL.hours[i],sl=PL.slots[i],D=JSON.stringify(days),tot=plSum(i);
+  return `<div class="pg"><div class="pgh"><div><b>${title}</b><span class="mute small">${sub}</span></div><span class="ptot">${tot?hm(tot*60):'wyłączony'}</span></div>
+   <div class="ptl">${tl(plWin(i),days.includes((new Date().getDay()+6)%7))}</div>
+   <div class="pline"><span>Laptop działa od</span>${tsel(h[0],`plSet(${D},d=>PL.hours[d][0]=+this.value)`,title+': od')}<span>do</span>${tsel(h[1],`plSet(${D},d=>PL.hours[d][1]=+this.value)`,title+': do')}</div>
+   ${PL.mode=='slots'?`<div class="pslots2">${sl.map((w,j)=>`<div class="pw"><span class="pn">${j+1}.</span>${tsel(w[0],`plSet(${D},d=>PL.slots[d][${j}][0]=+this.value)`,title+': okienko '+(j+1)+' od')}<span>–</span>${tsel(w[1],`plSet(${D},d=>PL.slots[d][${j}][1]=+this.value)`,title+': okienko '+(j+1)+' do')}<button class="pdel" aria-label="Usuń okienko ${j+1}" onclick="plSet(${D},d=>PL.slots[d].splice(${j},1))">Usuń</button></div>`).join('')||'<p class="mute small">Brak okienek: laptop działa przez całe godziny powyżej.</p>'}
+     <div class="row" style="margin-top:10px;gap:8px"><button class="chipadd" onclick="plAdd(${D})">+ Dodaj okienko</button>
+     <span class="gen">albo ułóż sam: po ${`<select id="gl${i}" class="tsel">${[30,45,60,90,120].map(m=>`<option value="${m}" ${m==60?'selected':''}>${hm(m*60)}</option>`).join('')}</select>`} z przerwą ${`<select id="gp${i}" class="tsel">${[15,30,60,90,120].map(m=>`<option value="${m}" ${m==60?'selected':''}>${hm(m*60)}</option>`).join('')}</select>`}<button class="btn" onclick="plGen(${D},${i})">Ułóż</button></span></div></div>`:''}</div>`}
+// oś 0–24 z zaznaczonym czasem na laptop (i kreską „teraz” dla dzisiejszego dnia)
+function tl(ws,today){const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  return `<div class="tline">${[0,6,12,18,24].map(x=>`<i style="left:${x/24*100}%"><span>${x}</span></i>`).join('')}${ws.map(w=>`<em style="left:${w[0]/14.4}%;width:${(w[1]-w[0])/14.4}%" title="${m2t(w[0])}–${w[1]==1440?'24:00':m2t(w[1])}"></em>`).join('')}${today?`<b style="left:${nm/14.4}%"></b>`:''}</div>`}
+function planHTML(){if(!PL)plInit();const td=(new Date().getDay()+6)%7,dirty=!plSaved();
+  const modes=[['off','Wyłączony','laptop o każdej porze'],['hours','Godziny','np. 10:00–20:00'],['slots','Godziny i okienka','np. 10–11, 12–13, 14–15']];
+  return `<section class="card plan2"><h2>Harmonogram</h2><p class="psent">${esc(plSentence()).replace(/\n/g,'<br>')}</p>
+  <div class="pmode" role="radiogroup" aria-label="Tryb harmonogramu">${modes.map(([k,n,d])=>`<button role="radio" aria-checked="${PL.mode==k}" class="${PL.mode==k?'on':''}" onclick="PL.mode='${k}';if(PL.mode=='slots'&&!PL.slots.some(x=>x.length))plPreset('hourly',1);drawParent()"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+  ${PL.mode=='off'?'':`
+  <div class="pweek">${DAYS.map((d,i)=>`<div class="pwr ${i==td?'today':''}"><span>${SH[i]}</span>${tl(plWin(i),i==td)}<small>${plSum(i)?hm(plSum(i)*60):'—'}</small></div>`).join('')}</div>
+  <div class="between" style="margin:16px 0 4px"><span class="mute small">Szybko: <button class="link" onclick="plPreset('hourly')">co drugą godzinę</button> · <button class="link" onclick="plPreset('day')">10:00–20:00 codziennie</button> · <button class="link" onclick="plPreset('school')">szkoła 16–19, weekend 10–20</button></span>
+   <label class="sepl"><input type="checkbox" ${PL.sep?'checked':''} onchange="PL.sep=this.checked;if(!PL.sep)GR.forEach(g=>g.days.forEach(d=>{PL.hours[d]=[...PL.hours[g.days[0]]];PL.slots[d]=PL.slots[g.days[0]].map(x=>[...x])}));drawParent()"> Każdy dzień osobno</label></div>
+  <div class="pgs">${PL.sep?DAYS.map((d,i)=>plEditor([i],d,i==td?'dziś':'')).join(''):GR.map(g=>plEditor(g.days,g.n,g.d)).join('')}</div>`}
+  <div class="psave2 ${dirty?'dirty':''}">${dirty?`<span>Zmiany nie są jeszcze zapisane.</span><button class="btn" onclick="plInit();drawParent()">Cofnij</button><button class="btn main" onclick="plSave()">Zapisz harmonogram</button>`:`<span class="mute">${PL.mode=='off'?'Harmonogram wyłączony.':'Harmonogram zapisany i działa na laptopie.'}</span>`}</div></section>`}
+function plAdd(days){for(const d of days){const s=PL.slots[d],h=PL.hours[d],st=s.length?s[s.length-1][1]+60:h[0];if(st+30>1440){toast('Brak miejsca na kolejne okienko');return}s.push([st,Math.min(1440,st+60)])}drawParent()}
+function plGen(days,i){const L=+$('#gl'+i).value,G=+$('#gp'+i).value;for(const d of days){const h=PL.hours[d],out=[];for(let t=h[0];t+L<=h[1];t+=L+G)out.push([t,t+L]);PL.slots[d]=out}drawParent();toast('Ułożone. Sprawdź i kliknij Zapisz.')}
+function plPreset(k,quiet){for(let d=0;d<7;d++){const we=d>=5;
+  if(k=='hourly'){PL.hours[d]=[600,1200];PL.slots[d]=[[600,660],[720,780],[840,900],[960,1020],[1080,1140]];PL.mode='slots'}
+  if(k=='day'){PL.hours[d]=[600,1200];PL.slots[d]=[];PL.mode='hours'}
+  if(k=='school'){PL.hours[d]=we?[600,1200]:[960,1140];PL.slots[d]=[];PL.mode='hours'}}
+  PL.sep=false;if(!quiet){drawParent();toast('Gotowe. Kliknij „Zapisz harmonogram”.')}}
+function plSave(){for(const s of PL.slots)s.sort((a,b)=>a[0]-b[0]);const slots=PL.mode=='slots'?PL.slots:PL.slots.map(()=>[]);
+  act(async()=>{await api('config',{hours:PL.hours,slots,planOn:PL.mode!='off'});await loadP();plInit();drawParent()},PL.mode=='off'?'Harmonogram wyłączony':'Harmonogram zapisany')}
+function aktHTML(){const day=aRange=='dzis',apps=day?P.apps:(P.appsWeek||P.apps),sites=day?P.sites:(P.sitesWeek||P.sites);
+  const tot=day?P.used:P.week.reduce((a,x)=>a+x.sec,0),hrs=P.hours||[],f=hrs.findIndex(s=>s>0),l=hrs.length-1-[...hrs].reverse().findIndex(s=>s>0);
+  const top=apps.slice(0,5),rest=apps.slice(5).reduce((a,x)=>a+x.sec,0),sum=Math.max(1,apps.reduce((a,x)=>a+x.sec,0));
+  let acc=0;const parts=[...top.map((x,i)=>({n:x.name,s:x.sec,c:PAL[i]})),...(rest?[{n:'Inne',s:rest,c:PAL[5]}]:[])];
+  const cone=parts.map(p=>{const a=acc;acc+=p.s/sum*360;return `${p.c} ${a}deg ${acc}deg`}).join(',')||'#1b2027 0 360deg';
+  const mx=Math.max(1,...apps.map(x=>x.sec)),sx=Math.max(1,...sites.map(x=>x.sec));
+  return `<section class="card ahead"><div class="between"><div><h2>Aktywność</h2><p class="mute small">Ile czasu ${esc(P.child)} spędza w programach i na stronach. Limit albo blokadę ustawisz jednym kliknięciem przy każdej pozycji.</p></div>
+    <div class="rng" role="group" aria-label="Zakres"><span class="ri" style="transform:translateX(${day?0:100}%)"></span><button class="${day?'on':''}" onclick="aRange='dzis';drawParent();countUp()">Dziś</button><button class="${day?'':'on'}" onclick="aRange='tydz';drawParent();countUp()">7 dni</button></div></div>
+    <div class="astat">
+      <div><small>Łącznie</small><b data-up="${tot}">${hm(tot)}</b><span class="mute small">${day?'dziś':'średnio '+hm(tot/7)+' dziennie'}</span></div>
+      <div><small>Najdłużej</small><b class="nm">${esc(apps[0]?.name||'—')}</b><span class="mute small">${apps[0]?hm(apps[0].sec):'brak danych'}</span></div>
+      <div><small>Programy i strony</small><b data-n="${apps.length+sites.length}">${apps.length+sites.length}</b><span class="mute small">${apps.length} programów · ${sites.length} stron</span></div>
+      ${P.until&&day?`<div class="lock"><small>Odblokowanie</small><b>${new Date(P.until*1000).toTimeString().slice(0,5)}</b><span class="mute small">${unlockTxt(P.until).replace(/^Laptop odblokuje się /,'')}</span></div>`:`<div><small>${day?'Pierwsze i ostatnie użycie':'Najwięcej w dniu'}</small><b>${day?(f>=0?f+':00 – '+(l+1)+':00':'—'):(()=>{const m=P.week.reduce((a,x)=>x.sec>a.sec?x:a,P.week[0]);return SH[m.wd]})()}</b><span class="mute small">${day?(P.now?.online?'teraz: '+esc(P.now.app||'laptop'):'teraz nie korzysta'):hm(Math.max(...P.week.map(x=>x.sec)))}</span></div>`}
+    </div>
+    <div class="adonut"><div class="dnw"><div class="dn" style="background:conic-gradient(${cone})"></div><div class="dnc"><div><b>${hm(sum)}</b><small>w programach</small></div></div></div><ul>${parts.map(p=>`<li><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${Math.round(p.s/sum*100)}%</b></li>`).join('')||'<li class="mute">Brak danych</li>'}</ul></div>
+    ${day?strip(P):''}</section>
+  <section class="card"><div class="between"><h2>Programy i gry</h2><span class="mute small">${day?'dziś':'ostatnie 7 dni'}</span></div><div class="alist">${apps.map((x,i)=>arow('app',x,mx,i)).join('')||'<p class="mute">Jeszcze nic nie było używane.</p>'}</div></section>
+  <section class="card"><div class="between"><h2>Strony</h2><span class="mute small">nazwy z kart przeglądarki, bez adresów i treści</span></div><div class="alist">${sites.map((x,i)=>arow('site',x,sx,i)).join('')||'<p class="mute">Jeszcze nie było żadnych stron.</p>'}</div>
+  <p class="mute small" style="margin-top:12px">Pełne blokady stron po adresie i filtr treści są w zakładce <button class="link" style="margin:0;padding:0" onclick="go('blok')">Blokady</button>.</p></section>${alertsHTML(P.alerts,'Alerty i próby obejścia',1)}`}
+// liczby „naliczają się” przy wejściu w zakładkę
+function countUp(){document.querySelectorAll('[data-up]').forEach(el=>{const v=+el.dataset.up,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=hm(v*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  document.querySelectorAll('[data-n]').forEach(el=>{const v=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+// górny pasek nawigacji z przesuwanym podświetleniem (na telefonie: dolny)
+function drawNav(){const hd=$('#head');
+  if(!hd.querySelector('.tn')){
+    hd.innerHTML=`<div class="logo">${LOGO}<span>Ekranik</span></div><nav class="tn" aria-label="Panel rodzica"><span class="ind" aria-hidden="true"></span>${Object.entries(TABS).map(([k,v])=>`<button data-k="${k}" onclick="go('${k}')" title="${v}">${svg(k)}<span class="lb">${v}</span><span class="bd"></span></button>`).join('')}</nav>
+    <span class="ttlm"></span><div class="hr">${P?`<span class="who"><span class="av">${esc((P.child||'?')[0])}</span><span>${esc(P.child||'')}</span></span>`:''}<button class="ib qmfab" title="Szybkie menu (Ctrl+K)" aria-label="Szybkie menu" onclick="qmOpen()">${svg('zap')}</button>${window.EKREMOTE?`<button class="ib" title="Zmień laptopa" aria-label="Zmień laptopa" onclick="stopView();LS.set('ekDev','');setTok('');boot()">${svg('lap')}</button>`:''}<button class="ib" title="Wyloguj" aria-label="Wyloguj" onclick="act(()=>api('logout',{})).then(logout)">${svg('out')}</button></div>`}
+  const tt=hd.querySelector('.ttlm');if(tt&&tt.textContent!=TABS[tab]){tt.textContent=TABS[tab];tt.style.animation='none';void tt.offsetWidth;tt.style.animation=''}
+  hd.querySelectorAll('.tn button').forEach(b=>{if(b.dataset.k==tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');b.querySelector('.bd').innerHTML=navBadge(b.dataset.k)});
+  if(P&&!window.qmTipped&&!LS.get('ekQmTip')){window.qmTipped=1;setTimeout(()=>toast(matchMedia('(max-width:860px)').matches?'Nowość: piorun u góry otwiera szybkie menu':'Nowość: '+QMK+' otwiera szybkie menu (wiadomość, czas, podgląd)'),1800)}
+  requestAnimationFrame(()=>requestAnimationFrame(moveInd))}
+function moveInd(){const n=$('.tn'),b=n&&n.querySelector('[aria-current]');if(!b)return;const i=n.querySelector('.ind');i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`;
+  if(n.scrollWidth>n.clientWidth){const x=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2;n.scrollTo({left:x,behavior:'smooth'})}}
+addEventListener('resize',()=>moveInd());
+setTimeout(moveInd,600);
 const opt=(id,on,title,desc,ch)=>`<label class="opt"><input type="checkbox" id="${id}" ${on?'checked':''} onchange="${ch||`save({${id}:this.checked})`}"><div><b>${title}</b><span>${desc}</span></div></label>`;
 function drawParent(){
   const c=P.config;drawNav();
@@ -332,26 +870,29 @@ function drawParent(){
   if(tab=='dzis'){
     const[a,b]=status(P);
     if(pend.help=='wait')h+=`<div class="req between" style="border-color:rgba(255,80,80,.45);background:linear-gradient(135deg,rgba(255,80,80,.14),rgba(255,80,80,.04))"><div><h3>${esc(P.child)} prosi o pomoc zdalną</h3><p>Zobaczysz ekran i pomożesz myszą oraz klawiaturą.</p></div><button class="btn main" onclick="go('podglad');startHelp()">Połącz i pomóż</button></div>`;
-    h+=`<section class="card"><form class="between" onsubmit="return code(event)"><div><h2>Kod z ekranu dziecka</h2><p class="mute small">Dziecko pokazuje kod, a ty go wpisujesz. Prośba od razu zostaje przyjęta.</p></div><div class="row"><input id="cd" class="codein" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-label="Kod z ekranu dziecka"><button class="btn main">Zatwierdź</button></div></form></section>`;
+    const nReq=P.requests.filter(r=>r.status=='wait').length+P.tasks.filter(x=>x.status=='done').length;
+    if(nReq)h+=`<div class="subh"><h2>Czeka na Ciebie</h2><span class="badge">${nReq}</span></div>`;
     h+=P.requests.filter(r=>r.status=='wait').map(r=>`<div class="req between"><div class="app">${r.kind=='newapp'||r.kind=='app'?ico(r.target,nameOf(r.target)):''}<div><h3>${r.kind=='time'||!r.kind?'Prośba o '+hm(r.minutes*60):what(r)}</h3><p>${r.kind=='newapp'?'Pierwsze uruchomienie, ':''}${r.reason?esc(r.reason)+', ':''}godz. ${r.time}</p></div></div><div class="row"><button class="btn yes" onclick="doAct('yes',{id:${r.id}},'Zgoda wysłana')">Zgoda</button><button class="btn" onclick="doAct('no',{id:${r.id}},'Prośba odrzucona')">Odmów</button></div></div>`).join('');
     h+=P.tasks.filter(x=>x.status=='done').map(x=>`<div class="req between"><div><h3>Zrobione: ${esc(x.title)}</h3><p>Nagroda +${x.minutes} min, zgłoszone o ${esc(x.when)}</p></div><div class="row"><button class="btn yes" onclick="task('ok',${x.id},'Nagroda przyznana')">Zatwierdź</button><button class="btn" onclick="task('no',${x.id},'Zadanie wróciło do zrobienia')">Jeszcze nie</button></div></div>`).join('');
     const nw=P.now||{},blocked=c.locked||P.reason=='lock';
     h+=`<section class="card"><div class="hero">${ring(P)}<div><div class="row"><span class="pill ${nw.online?'on':''}"><i></i>${nw.online?'Teraz przy laptopie':'Nie korzysta z laptopa'}</span>${nw.online&&nw.exe?`<span class="pill">${ico(nw.exe,nw.app)}${esc(nw.app)}${nw.site?' · '+esc(nw.site):''}</span>`:''}${P.focus?'<span class="pill on"><i></i>Tryb nauki</span>':''}</div>
-    <h1 style="font-size:26px;margin-top:14px">${esc(P.child)}${P.reason?' · '+esc(a):''}</h1><p class="mute" style="margin-top:4px">${esc(b)}</p>
+    <h1 style="font-size:26px;margin-top:14px">${esc(P.child)}${P.reason?' · '+esc(a):''}</h1><p class="mute" style="margin-top:4px">${esc(b)}</p>${P.until?`<span class="unlock">${svg('limity')}${unlockTxt(P.until)}</span>`:''}
     <div class="stat"><span class="pill fire">${FIRE}${P.streak} ${P.streak==1?'dzień':'dni'} w limicie</span>${P.rollover?`<span class="pill">Bank czasu: ${hm(P.bank)}</span>`:''}</div></div></div>
     <div class="quick">
+     <button class="prim" onclick="openScan()">${svg('qr')}Skanuj kod<small>z ekranu dziecka</small></button>
      <button onclick="doAct('grant',{minutes:15},'Dodano 15 minut')">${svg('plus')}+15 min<small>więcej czasu</small></button>
      <button onclick="doAct('grant',{minutes:60},'Dodano godzinę')">${svg('plus')}+1 h<small>więcej czasu</small></button>
      <button onclick="doAct('dinner',{minutes:30},'Laptop zablokowany na obiad')">${svg('obiad')}Obiad<small>blokada na 30 min</small></button>
      <button class="${P.focus?'act':''}" onclick="${P.focus?`doAct('focusoff',{},'Koniec nauki')`:`doAct('focus',{minutes:45},'Tryb nauki na 45 min')`}">${svg('nauka')}${P.focus?'Zakończ naukę':'Nauka 45 min'}<small>tylko dozwolone programy</small></button>
      <button onclick="doAct('sleep',{},'Dobranoc! Laptop zablokowany do rana')">${svg('spac')}Idź spać<small>blokada do 7:00</small></button>
      <button class="${blocked?'act':'bad'}" onclick="${blocked?`doAct('unlock',{},'Laptop odblokowany')`:`doAct('lock',{},'Laptop zablokowany')`}">${svg('lock')}${blocked?'Odblokuj':'Zablokuj'}<small>${blocked?'koniec blokady':'od razu'}</small></button>
-    </div>${strip(P)}</section>`;
+    </div><form class="row codeline" onsubmit="return code(event)"><span class="mute small">albo wpisz kod z ekranu dziecka:</span><input id="cd" class="codein" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" aria-label="Kod z ekranu dziecka"><button class="btn">Zatwierdź</button></form>${strip(P)}</section>`;
     if(!c.users.length)h+='<p class="warn" style="margin:0 0 16px">Żadne konto nie jest pilnowane. Wybierz konto dziecka w Ustawieniach.</p>';
     const mx=Math.max(1,...P.apps.map(x=>x.sec)),sx=Math.max(1,...P.sites.map(x=>x.sec)),wm=Math.max(3600,...P.week.map(x=>x.sec));
-    h+=`<section class="card"><h2>Programy dziś</h2><div class="list" style="margin-top:8px">${P.apps.slice(0,10).map(x=>`<div><div class="between"><span class="app">${ico(x.exe,x.name)}${esc(x.name)}</span><span class="mute">${hm(x.sec)}</span></div><div class="bar"><i style="width:${x.sec/mx*100}%"></i></div></div>`).join('')||'<p class="mute">Nic jeszcze nie uruchomiono.</p>'}</div></section>
-    <section class="card"><h2>Strony dziś</h2><p class="mute small">Nazwy stron z kart przeglądarki, bez adresów i treści.</p><div class="list" style="margin-top:8px">${P.sites.slice(0,10).map(x=>`<div><div class="between"><span class="app">${ico('',x.name)}${esc(x.name)}</span><span class="mute">${hm(x.sec)}</span></div><div class="bar"><i style="width:${x.sec/sx*100}%"></i></div></div>`).join('')||'<p class="mute">Dziś nie było jeszcze stron.</p>'}</div></section>
-    <section class="card"><h2>Ostatnie 7 dni</h2><div class="week">${P.week.map((x,i)=>`<div class="${i==6?'today':''}"><div class="col" title="${hm(x.sec)}"><i style="height:${x.sec/wm*100}%"></i></div><div class="small" style="margin-top:6px">${SH[x.wd]}</div><div class="small mute">${x.sec?(x.sec/3600).toFixed(1).replace('.',',')+' h':'0'}</div></div>`).join('')}</div></section>`}
+    const topU=[...P.apps.map(x=>({...x,k:'app'})),...P.sites.map(x=>({...x,k:'site'}))].sort((a,b)=>b.sec-a.sec).slice(0,6),tm=Math.max(1,...topU.map(x=>x.sec));
+    h+=`<section class="card"><div class="between"><h2>Najczęściej dziś</h2><button class="btn" onclick="go('akt')">Cała aktywność i limity →</button></div><div class="topu">${topU.map((x,i)=>`<button class="tu" style="--d:${i*.05}s" onclick="go('akt')">${x.k=='app'?ico(x.exe,x.name):ico('',x.name)}<span><b>${esc(x.name)}</b><small>${hm(x.sec)}${ruleOf(x.k,x.k=='app'?x.exe:x.name)=='block'?' · zablokowane':''}</small></span><i style="width:${x.sec/tm*100}%"></i></button>`).join('')||'<p class="mute">Dziś jeszcze nic.</p>'}</div></section>`;
+    h+=alertsHTML(P.alerts,'Alerty');
+    h+=`<section class="card"><h2>Ostatnie 7 dni</h2><div class="week">${P.week.map((x,i)=>`<div class="${i==6?'today':''}"><div class="col" title="${hm(x.sec)}"><i style="height:${x.sec/wm*100}%"></i></div><div class="small" style="margin-top:6px">${SH[x.wd]}</div><div class="small mute">${x.sec?(x.sec/3600).toFixed(1).replace('.',',')+' h':'0'}</div></div>`).join('')}</div></section>`}
   if(tab=='wiad'){
     h+=`<section class="card"><h2>Wiadomości z ${esc(P.child)}</h2>${chat(msgs,'parent')}
     <form onsubmit="return parentMsg(event)" style="margin-top:12px"><label class="f" for="pm">Odpowiedź</label><textarea id="pm" maxlength="500" placeholder="np. Za 10 minut obiad!"></textarea>
@@ -368,6 +909,7 @@ function drawParent(){
     <section class="card">${opt('rollover',c.rollover,'Bank czasu','Niewykorzystane minuty przechodzą na następne dni, np. na weekend. Dziecko samo decyduje, kiedy je wykorzysta.')}<div class="row" style="margin-top:6px"><label for="rm" class="mute">Najwyżej w banku</label><select id="rm" onchange="save({rollMax:+this.value})">${[30,60,90,120,180,240].map(m=>`<option value="${m}" ${c.rollMax==m?'selected':''}>${hm(m*60)}</option>`).join('')}</select><span class="pill">Teraz w banku: ${hm(P.bank)}</span></div></section>
     <section class="card"><h2 class="fire">${FIRE}Seria: ${P.streak} ${P.streak==1?'dzień':'dni'} w limicie</h2><p class="mute small" style="margin-top:4px">Dziecko widzi swoją serię w panelu. Mieszczenie się w limicie dzień po dniu motywuje lepiej niż same blokady.</p></section>`}
   if(tab=='limity'){
+    h+=planHTML();
     h+=`<section class="card"><label class="c"><input type="checkbox" id="lo" ${c.limitOn?'checked':''}><h2>Dzienny limit czasu</h2></label><div style="margin-top:12px">${DAYS.map((d,i)=>`<div class="lim"><label for="l${i}">${d}</label><input type="range" id="l${i}" min="0" max="720" step="15" value="${c.limits[i]}" oninput="this.nextElementSibling.value=hm(this.value*60)"><output>${hm(c.limits[i]*60)}</output></div>`).join('')}</div></section>
     <section class="card"><label class="c"><input type="checkbox" id="bo" ${c.bedOn?'checked':''}><h2>Godziny snu</h2></label><p class="mute small" style="margin-top:4px">W tych godzinach laptop jest zablokowany.</p>
     ${[['a','Noce przed dniem szkoły (niedziela–czwartek)',c.bedWeek],['b','Noce weekendowe (piątek i sobota)',c.bedWeekend]].map(([k,t,b])=>`<p style="font-weight:600;margin:16px 0 6px">${t}</p><div class="row"><span>od</span><input type="time" id="${k}1" value="${b[0]}" aria-label="${t}, od"><span>do</span><input type="time" id="${k}2" value="${b[1]}" aria-label="${t}, do"></div>`).join('')}</section>
@@ -375,16 +917,19 @@ function drawParent(){
     <div class="row" style="margin-top:12px"><span>od</span><input type="time" id="s1" value="${c.school[0]}" aria-label="Czas szkoły, od"><span>do</span><input type="time" id="s2" value="${c.school[1]}" aria-label="Czas szkoły, do"></div></section>
     <section class="card"><label class="c"><input type="checkbox" id="bk" ${c.breaks?'checked':''}><h2>Przerwy dla oczu</h2></label><p class="mute small" style="margin-top:4px">Po dłuższym siedzeniu laptop sam robi krótką przerwę. Minutę wcześniej dziecko dostaje ostrzeżenie.</p>
     <div class="row" style="margin-top:12px"><span>co</span><select id="be">${[30,45,60,90].map(m=>`<option value="${m}" ${c.breakEvery==m?'selected':''}>${m} min</option>`).join('')}</select><span>przerwa</span><select id="bl">${[2,5,10,15].map(m=>`<option value="${m}" ${c.breakLen==m?'selected':''}>${m} min</option>`).join('')}</select></div></section><button class="btn main" onclick="saveLim()">Zapisz limity</button>`}
-  if(tab=='apki'){
+  if(tab=='akt')h+=aktHTML();
+  if(tab=='blok')h+=`<div class="subh"><h2>Programy</h2><span class="mute small">blokady, limity i nowe programy</span></div>`;
+  if(tab=='apki'||tab=='blok'){
     const known=P.known.filter(k=>!c.apps.some(a=>a.exe==k.exe));
     h+=`<section class="card"><h2>Zasady dla programów</h2><div class="list" style="margin-top:8px">${c.apps.map((a,i)=>`<div class="between"><div class="app">${ico(a.exe,a.name)}<div><h3>${esc(a.name)} ${P.passes[a.exe]?`<span class="tag ok">odblokowany do ${P.passes[a.exe]}</span>`:''}</h3><span class="mute small">${esc(a.exe)}</span></div></div><div class="row"><select aria-label="Zasada dla ${esc(a.name)}" onchange="setApp(${i},this.value)"><option value="block" ${a.blocked?'selected':''}>Zablokowany</option>${[15,30,45,60,90,120,180].map(m=>`<option value="${m}" ${!a.blocked&&!a.free&&a.limit==m?'selected':''}>Limit ${hm(m*60)}</option>`).join('')}<option value="free" ${a.free?'selected':''}>Zawsze dozwolony</option></select><button class="btn" onclick="delApp(${i})">Usuń</button></div></div>`).join('')||'<p class="mute">Nie ma jeszcze żadnych zasad. Dodaj program poniżej.</p>'}</div>
     <form onsubmit="return addApp(event)"><label class="f" for="ax">Dodaj program</label><div class="row"><input id="ax" list="kn" placeholder="np. RobloxPlayerBeta.exe" required style="flex:1 1 240px"><datalist id="kn">${known.map(k=>`<option value="${esc(k.exe)}">${esc(k.name)}</option>`).join('')}</datalist><button class="btn main">Dodaj</button></div><p class="mute small" style="margin-top:6px">„Zawsze dozwolony” nie liczy się do dziennego limitu i działa w czasie szkoły, np. Word albo program do lekcji.</p></form></section>
     ${known.length?`<section class="card"><h2>Używane na tym laptopie</h2><p class="mute small">Kliknij, żeby ustawić zasadę.</p><div class="list" style="margin-top:8px">${known.slice(0,30).map(k=>`<div class="between"><span class="app">${ico(k.exe,k.name)}<span>${esc(k.name)} <span class="mute small">${esc(k.exe)}</span></span></span><button class="btn" onclick="quickApp('${esc(k.exe)}')">Dodaj zasadę</button></div>`).join('')}</div></section>`:''}
     <section class="card">${opt('newApps',c.newApps,'Nowe programy wymagają zgody','Gdy dziecko pierwszy raz uruchomi program, którego jeszcze nie było na tym laptopie, program się zamknie, a ty dostaniesz prośbę z kodem. Wszystko, co już było używane, zostaje dozwolone.')}</section>`}
-  if(tab=='strony'){
+  if(tab=='blok')h+=`<div class="subh"><h2>Strony</h2><span class="mute small">filtr, limity i blokady stron</span></div>`;
+  if(tab=='strony'||tab=='blok'){
     h+=`<section class="card"><h2>Filtr stron</h2><p class="mute small" style="margin-top:4px">Działa w przeglądarkach Edge, Chrome i Brave na koncie dziecka. Gdy filtr jest włączony, Firefox, Opera i Vivaldi są zamykane. Zmiany zaczynają działać po ponownym otwarciu przeglądarki.</p><div style="margin-top:10px">
-    ${opt('safeSearch',c.safeSearch,'Bezpieczne wyszukiwanie','Google i Bing ukrywają treści dla dorosłych, a YouTube działa w trybie ograniczonym.')}
-    ${opt('adultBlock',c.adultBlock,'Blokuj strony dla dorosłych','Używa darmowego rodzinnego filtra Cloudflare, który blokuje strony dla dorosłych i strony z wirusami.')}
+    ${P.kidFilter?`<div class="lockf">${svg('blok')}<div><b>Filtr dla dzieci działa zawsze</b><span>Dziecko ma ${c.childAge} lat, więc bezpieczne wyszukiwanie, rodzinny filtr Cloudflare i blokada stron dla dorosłych, z hazardem${c.childAge<16?', randkami i drastycznymi treściami':''} są włączone na stałe. Gdy dziecko otworzy taką stronę, karta się zamyka, a ty dostajesz alert. Wiek zmienisz w Ustawieniach.</span></div></div>`:`${opt('safeSearch',c.safeSearch,'Bezpieczne wyszukiwanie','Google i Bing ukrywają treści dla dorosłych, a YouTube działa w trybie ograniczonym.')}
+    ${opt('adultBlock',c.adultBlock,'Blokuj strony dla dorosłych','Używa darmowego rodzinnego filtra Cloudflare, który blokuje strony dla dorosłych i strony z wirusami.')}`}
     ${opt('noPrivate',c.noPrivate,'Wyłącz tryb incognito','Bez okien prywatnych, w których nie widać historii.')}
     ${opt('allowOnly',c.allowOnly,'Tylko dozwolone strony','Działają wyłącznie strony z listy poniżej. Dobre dla młodszych dzieci.')}</div>
     ${c.allowOnly?`<div class="list" style="margin-top:8px">${c.allowSites.map((s,i)=>`<div class="between"><span class="app">${ico('',s)}${esc(s)}</span><button class="btn" onclick="delAllow(${i})">Usuń</button></div>`).join('')||'<p class="mute">Lista jest pusta, więc żadna strona nie działa.</p>'}</div><form onsubmit="return addAllow(event)"><label class="f" for="wx">Dodaj dozwoloną stronę</label><div class="row"><input id="wx" placeholder="np. wikipedia.org" required style="flex:1 1 240px"><button class="btn main">Dodaj</button></div></form>`:''}</section>
@@ -396,26 +941,48 @@ function drawParent(){
     <form onsubmit="return addSite(event)"><label class="f" for="sx">Dodaj stronę</label><div class="row"><input id="sx" placeholder="np. tiktok.com" required style="flex:1 1 240px"><button class="btn main">Dodaj</button></div><p class="mute small" style="margin-top:6px">Blokada działa tylko na pilnowanym koncie. Otwartą już stronę trzeba odświeżyć.</p></form></section>`}
   if(tab=='ustaw'){
     const bad=P.users.filter(u=>u.admin&&c.users.includes(u.name.toLowerCase()));
-    h+=`<section class="card"><h2>Dostęp spoza domu</h2><div style="margin-top:6px">${opt('remote',c.remote,'Panel i powiadomienia z każdego miejsca','Za darmo, bez zakładania kont. Ekranik uruchamia bezpieczny tunel Cloudflare (adres https) i wysyła powiadomienia przez darmową aplikację ntfy.')}</div>
+    h+=`<section class="card kid"><div class="famhead"><span class="famico">${svg('ucho')}</span><div><h2>Dla dziecka, które nie umie czytać</h2><p class="mute small">Duże obrazki zamiast tekstu i głos, który wszystko czyta.</p></div></div>
+    <div style="margin-top:8px">${opt('picture',c.picture,'Tryb obrazkowy','Panel dziecka ma duże kafelki z obrazkami, a plansza blokady pokazuje tylko najważniejsze: kiedy laptop się włączy, kod dla rodzica i dwa duże przyciski.')}
+    ${opt('hideBar',!c.hideBar,'Licznik czasu w rogu ekranu','Nad paskiem zadań, po lewej, zawsze na wierzchu: ile czasu zostało i o której koniec. Przy 10 minutach robi się pomarańczowy, przy 5 czerwony.',"save({hideBar:!this.checked})")}
+    ${opt('noAlerts',!c.noAlerts,'Alerty na telefon','Powiadomienie, gdy dziecko włącza zablokowaną grę albo stronę, otwiera treści nie dla swojego wieku albo próbuje wyłączyć Ekranik.',"save({noAlerts:!this.checked})")}
+    ${opt('reader',c.reader||c.picture,'Lektor czyta na głos','Powitanie, Twoje wiadomości, ostrzeżenia o czasie, plansze blokady i zablokowane gry są czytane głosem Windows. W trybie obrazkowym lektor jest zawsze włączony.')}</div></section>
+    <section class="card fam"><div class="famhead"><span class="famico">${svg('rodz')}</span><div><h2>Konto rodzinne</h2><p class="mute small">Jeden login i hasło dla aplikacji rodzica na wszystkich laptopach dzieci.</p></div></div>
+    ${P.family?`<div class="famok"><span class="pill on"><i></i>Połączone: <b>${esc(P.family)}</b></span><span class="pill">Laptop: ${esc(P.device||'ten komputer')}</span></div>
+    <ol class="steps"><li>Na telefonie otwórz <code>${esc(APP_URL)}</code> i zaloguj się loginem <b>${esc(P.family)}</b> i hasłem rodzica.</li><li>Dodaj aplikację do ekranu głównego (instrukcja niżej).</li><li>Drugi laptop? Zainstaluj na nim Ekranik i przy pierwszym uruchomieniu wpisz ten sam login i hasło. Pojawi się w aplikacji obok.</li></ol>`
+    :`<form class="famform" onsubmit="return famLink(event)"><label class="f" for="fl">Login konta rodzinnego</label><input id="fl" class="full" required minlength="3" maxlength="60" placeholder="np. kowalscy albo mama@poczta.pl" autocomplete="username"><label class="f" for="fp">Obecne hasło rodzica</label><input id="fp" type="password" class="full" required autocomplete="current-password"><button class="btn main" style="margin-top:14px">Połącz z kontem</button><p class="mute small" style="margin-top:8px">Włączy też dostęp spoza domu. Hasło rodzica jest hasłem konta.</p></form>`}</section>
+    <section class="card"><h2>Dostęp spoza domu</h2><div style="margin-top:6px">${opt('remote',c.remote,'Panel i powiadomienia z każdego miejsca','Za darmo, bez zakładania kont. Ekranik uruchamia bezpieczny tunel Cloudflare (adres https) i wysyła powiadomienia przez darmową aplikację ntfy.')}</div>
     ${c.remote?`<p style="margin-top:12px">${P.remoteURL?`Adres panelu: <code>${esc(P.remoteURL)}</code>`:'<span class="mute">Uruchamiam tunel… Za pierwszym razem pobiera się darmowy program Cloudflare (ok. minuty).</span>'}</p>
     <ol class="steps"><li>Zainstaluj na telefonie darmową aplikację <b>ntfy</b> (Google Play, App Store).</li><li>Kliknij w niej <b>+</b> i wpisz temat: <code>${esc(P.topic)}</code> <button class="btn" style="padding:4px 12px" onclick="copyTopic()">Kopiuj</button></li><li>Gotowe. O prośbach, wiadomościach i pomocy dostaniesz powiadomienie, a kliknięcie otwiera panel.</li></ol>
     <p class="mute small" style="margin-top:8px">Adres panelu zmienia się po ponownym uruchomieniu laptopa. Nowy przychodzi w powiadomieniu. Temat traktuj jak hasło i nie podawaj go innym.</p>`:''}</section>
     <section class="card"><h2>Aplikacja na telefon</h2><p class="mute small" style="margin-top:4px">Panel rodzica działa jak aplikacja na iPhonie i Androidzie, z ikoną na ekranie głównym.</p>
     <ol class="steps"><li><b>Android:</b> otwórz panel w Chrome, kliknij ⋮ i wybierz „Zainstaluj aplikację”.</li><li><b>iPhone:</b> otwórz panel w Safari, kliknij Udostępnij i wybierz „Do ekranu początkowego”.</li>
     ${c.remote?`<li><b>Z każdego miejsca:</b> otwórz <code>${esc(APP_URL)}</code> i wpisz temat <code>${esc(P.topic)}</code>. Aplikacja sama znajdzie laptopa, nawet gdy zmieni się jego adres.</li>`:'<li>Żeby aplikacja działała poza domem, włącz wyżej „Dostęp spoza domu”.</li>'}</ol></section>
+    <section class="card upd"><div class="famhead"><span class="famico">${svg('upd')}</span><div><h2>Aktualizacje</h2><p class="mute small">Nowe funkcje dochodzą same, bez ponownej instalacji.</p></div></div><div id="updbox" style="margin-top:12px"><p class="mute">Sprawdzam wersję…</p></div>
+    <div style="margin-top:6px">${opt('autoUpdate',c.autoUpdate,'Instaluj aktualizacje automatycznie','Ekranik co kilka godzin sprawdza stronę projektu na GitHubie. Nowa wersja jest sprawdzana sumą kontrolną i instaluje się sama.')}</div></section>
+    <section class="card hlth"><div class="famhead"><span class="famico">${svg('akt')}</span><div><h2>Stan Ekranika</h2><p class="mute small">Czy wszystko działa. Odświeża się samo.</p></div></div><div id="hbox" class="hrows"><p class="mute">Sprawdzam…</p></div></section>
     <section class="card"><h2>Bezpieczeństwo</h2>
     <div style="margin-top:6px">${opt('totp2',P.totp,'Kod z aplikacji przy logowaniu','Logując się spoza laptopa, oprócz hasła wpisujesz 6-cyfrowy kod z Google Authenticator albo Microsoft Authenticator. Nawet ktoś, kto pozna hasło, nie wejdzie.',P.totp?'totpOff(this)':'totpStart(this)')}<div id="totpbox"></div>
     ${opt('lanOn',c.lanOn,'Panel w domowym Wi-Fi','Otwieranie panelu w domu pod adresem z sieci lokalnej. To połączenie nie jest szyfrowane, więc lepiej używać aplikacji rodzica.')}</div>
     <p class="f" style="font-weight:600">Ostatnie logowania</p><div class="list" id="logins"><p class="mute">Wczytuję…</p></div></section>
-    <section class="card"><h2>Imię dziecka</h2><p class="mute small" style="margin-top:4px">Widać je w powiadomieniach i wiadomościach.</p><form class="row" style="margin-top:10px" onsubmit="event.preventDefault();save({childName:$('#cn').value});return false"><input id="cn" value="${esc(c.childName||'')}" placeholder="${esc(P.child)}" maxlength="30" style="flex:1 1 200px"><button class="btn main">Zapisz</button></form></section>
-    <section class="card"><h2>Pilnowane konta</h2><div style="margin-top:8px">${userPick(P.users,c.users)}</div>${bad.length?`<p class="warn">Konto ${esc(bad[0].name)} jest administratorem. Limity i blokady działają, ale ktoś, kto dobrze zna Windows, może usunąć Ekranik bez hasła. Pewniejsze jest konto standardowe.</p>`:''}<button class="btn main" style="margin-top:14px" onclick="save({users:picked()})">Zapisz konta</button></section>
+    <section class="card"><h2>Imiona i lektor</h2><p class="mute small" style="margin-top:4px">Imię dziecka widać w powitaniu i powiadomieniach, a Twoje w wiadomościach na ekranie dziecka („Wiadomość od: Mama”).</p><form style="margin-top:10px" onsubmit="event.preventDefault();save({childName:$('#cn').value,parentName:$('#pn').value});return false"><div class="row"><label class="mute" for="cn" style="width:120px">Dziecko</label><input id="cn" value="${esc(c.childName||'')}" placeholder="${esc(P.child)}" maxlength="30" style="flex:1 1 200px"></div><div class="row" style="margin-top:8px"><label class="mute" for="pn" style="width:120px">Ty (rodzic)</label><input id="pn" value="${esc(c.parentName||'')}" placeholder="np. Mama, Tata, Bartek" maxlength="30" style="flex:1 1 200px"></div><button class="btn main" style="margin-top:12px">Zapisz</button></form>
+    <div style="margin-top:12px">${opt('hello',c.hello,'Powitanie po zalogowaniu','Chwilę po zalogowaniu dziecko widzi „Cześć! Masz dziś tyle czasu” i przypomnienie o zadaniach.')}</div></section>
+    <section class="card"><h2>Plansza blokady</h2><p class="mute small" style="margin-top:4px">Gdy laptop jest zablokowany, dziecko widzi zegar, datę, pogodę i ciekawostki dobrane do wieku. Animacje zmieniają się same.</p>
+    <div class="row" style="margin-top:12px"><label class="mute" for="ag" style="width:120px">Wiek dziecka</label><select id="ag" onchange="save({childAge:+this.value})">${Array.from({length:16},(_,i)=>i+3).map(a=>`<option value="${a}" ${c.childAge==a?'selected':''}>${a} lat</option>`).join('')}</select></div>
+    <div class="row" style="margin-top:8px"><label class="mute" for="th" style="width:120px">Motyw</label><select id="th" onchange="save({theme:this.value})">${[['auto','Wszystkie na zmianę'],['zorza','Zorza'],['kosmos','Gwiezdny tunel'],['fale','Fale światła'],['neon','Neonowa siatka'],['babelki','Bańki'],['deszcz','Zielony deszcz']].map(([v,n])=>`<option value="${v}" ${(c.theme||'auto')==v?'selected':''}>${n}</option>`).join('')}</select></div>
+    <p class="mute small" style="margin-top:6px">W porze snu zawsze jest czarny ekran z przyciemnionymi animacjami. Po 20 sekundach bez ruchu plansza zamienia się w wygaszacz: zegar, data i ciekawostki pływają po ekranie.</p>
+    <form class="row" style="margin-top:8px" onsubmit="event.preventDefault();setCity();return false"><label class="mute" for="ct" style="width:120px">Pogoda dla</label><input id="ct" value="${esc(c.city||'')}" placeholder="np. Police" maxlength="60" style="flex:1 1 200px"><button class="btn main">Zapisz</button></form>
+    ${P.weather?`<p class="mute small" style="margin-top:8px">Teraz: ${esc(P.weather.city)}, ${Math.round(P.weather.temp)}°C, ${esc(P.weather.desc)}</p>`:''}
+    <div style="margin-top:8px">${opt('showWeather',c.showWeather,'Pogoda na planszy','Aktualna pogoda z darmowego serwisu Open-Meteo, odświeżana co 30 minut.')}${opt('showFacts',c.showFacts,'Ciekawostki i pomysły na planszy','Sprawdzone ciekawostki o przyrodzie, kosmosie i nauce oraz pomysły, co robić bez laptopa. Dobrane do wieku, bez wiadomości ze świata.')}</div></section>
+    <section class="card"><h2>Pilnowane konta</h2><div style="margin-top:6px">${opt('watchStd',c.watchStd,'Pilnuj każdego zwykłego konta','Każde konto bez praw administratora (też nowe albo konto gościa) podlega limitom. Dzięki temu dziecko nie obejdzie Ekranika, logując się na inne konto.')}</div><p class="f" style="font-weight:600">Konta zawsze pilnowane</p><div>${userPick(P.users,c.users)}</div>${bad.length?`<p class="warn">Konto ${esc(bad[0].name)} jest administratorem. Limity i blokady działają, ale ktoś, kto dobrze zna Windows, może usunąć Ekranik bez hasła. Pewniejsze jest konto standardowe.</p>`:''}<button class="btn main" style="margin-top:14px" onclick="save({users:picked()})">Zapisz konta</button></section>
     ${c.lanOn?`<section class="card"><h2>Panel w domowej sieci Wi-Fi</h2><p class="mute small" style="margin-top:4px">W domu możesz też otworzyć panel pod tym adresem w przeglądarce telefonu.</p>${P.lan.length?P.lan.map(u=>`<p style="margin-top:10px"><code>${esc(u)}</code></p>`).join(''):'<p class="warn">Laptop nie jest teraz połączony z siecią Wi-Fi.</p>'}<p class="mute small" style="margin-top:8px">Jeśli strona się nie otwiera, ustaw w Windows tę sieć Wi-Fi jako prywatną.</p></section>`:''}
     <section class="card"><h2>Napis podczas podglądu ekranu</h2><p class="mute small" style="margin-top:4px">W tym rogu ekranu dziecka pojawia się „Rodzic ogląda ekran”, gdy włączysz podgląd.</p><div class="row" style="margin-top:12px;gap:18px">${[['tl','Lewy górny'],['tr','Prawy górny'],['bl','Lewy dolny'],['br','Prawy dolny']].map(([k,v])=>`<label class="c"><input type="radio" name="cor" value="${k}" ${c.corner==k?'checked':''} onchange="save({corner:this.value},'Zapisano')">${v}</label>`).join('')}</div></section>
     <section class="card"><h2>Zmiana hasła</h2><form onsubmit="return pass(event)" style="max-width:360px"><label class="f" for="o">Obecne hasło</label><input id="o" type="password" class="full" required autocomplete="off"><label class="f" for="n">Nowe hasło (co najmniej 8 znaków)</label><input id="n" type="password" class="full" minlength="8" required autocomplete="new-password"><button class="btn main" style="margin-top:14px">Zmień hasło</button></form></section>
     <section class="card"><h2>Odinstalowanie</h2><p class="mute" style="margin-top:6px">Usuwa program, wszystkie zasady i statystyki. Blokady przestają działać od razu.</p><form onsubmit="return uninst(event)" style="max-width:360px"><label class="f" for="ud">Hasło rodzica</label><input id="ud" type="password" class="full" required autocomplete="off"><button class="btn bad" style="margin-top:14px">Odinstaluj Ekranik</button></form></section>`}
   $('#app').innerHTML=h;
+  if(['limity','blok','ustaw'].includes(tab))subTabs(tab);
   if(tab=='wiad')chatEnd();
   if(tab=='podglad'&&helpTimer)bindHelp();
+  if(tab=='ustaw'){loadUpd();loadHealth()}
   if(tab=='ustaw')api('logins').then(l=>{const el=$('#logins');if(el)el.innerHTML=l.slice(-8).reverse().map(x=>`<div class="between"><span>${x.ok?'Udane':'Nieudane'} · ${esc(x.where)}${x.note?` <span class="mute small">(${esc(x.note)})</span>`:''}</span><span class="tag ${x.ok?'ok':'bad'}">${esc(x.time.slice(5))}</span></div>`).join('')||'<p class="mute">Brak logowań.</p>'}).catch(()=>{})}
 
 // ---------- podgląd ----------
@@ -483,7 +1050,14 @@ function bindHelp(){
     e.preventDefault();pushEv({t:'key',vk,c:e.ctrlKey,sh:e.shiftKey,alt:e.altKey})})}
 
 // ---------- zapisywanie ----------
-function go(t){if(t!=tab)stopView();tab=t;drawParent();if(t=='wiad')loadMsgs()}
+let swapT;function swapIn(){const m=$('#app');m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap');countUp();clearTimeout(swapT);swapT=setTimeout(()=>m.classList.remove('swap'),1400)}
+function go(t){if(t!=tab)stopView();const ch=t!=tab;tab=t;
+  const run=()=>{drawParent();if(ch){swapIn();scrollTo({top:0,behavior:'smooth'})}};
+  if(ch&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(run);else run();
+  if(t=='wiad')loadMsgs()}
+// światło pod kursorem na kartach i fala po kliknięciu przycisku
+addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')},{passive:true});
+addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.quick button,.dev');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)},{passive:true});
 async function loadP(){P=await api('parent');drawParent()}
 async function loadMsgs(){try{msgs=await api('pmsgs');pend.unread=0;if(tab=='wiad'&&!typing()){drawParent()}else drawNav()}catch(e){}}
 function code(e){e.preventDefault();act(async()=>{const j=await api('code',{code:$('#cd').value});toast(j.kind=='newapp'?'Program dozwolony':j.kind=='time'?'Dodano '+hm(j.minutes*60):'Odblokowano na '+hm(j.minutes*60));await loadP()});return false}
@@ -503,12 +1077,80 @@ function delSL(i){save({siteLimits:P.config.siteLimits.filter((_,j)=>j!=i)})}
 function addSL(n){save({siteLimits:[...P.config.siteLimits,{name:n,limit:30,blocked:false}]},'Limit 30 min dodany. Możesz go zmienić.')}
 async function totpStart(cb){cb.checked=false;try{const j=await api('totp',{action:'start'});$('#totpbox').innerHTML=`<ol class="steps"><li>Zainstaluj na telefonie Google Authenticator albo Microsoft Authenticator.</li><li>Dodaj konto: <a class="btn" style="padding:4px 12px" href="${esc(j.uri)}">Otwórz w aplikacji</a> albo wpisz klucz ręcznie: <code>${esc(j.secret.replace(/(.{4})/g,'$1 ').trim())}</code></li><li>Wpisz kod, który pokazuje aplikacja:</li></ol><form class="row" style="margin-top:8px" onsubmit="event.preventDefault();act(async()=>{await api('totp',{action:'confirm',code:$('#tc').value.replace(/\\s/g,'')});await loadP()},'Kod z aplikacji włączony');return false"><input id="tc" class="codein" inputmode="numeric" maxlength="7" placeholder="000 000" autocomplete="one-time-code"><button class="btn main">Włącz</button></form>`}catch(e){toast(e.message)}}
 function totpOff(cb){cb.checked=true;$('#totpbox').innerHTML=`<form class="row" style="margin:8px 0" onsubmit="event.preventDefault();act(async()=>{await api('totp',{action:'off',password:$('#tpw').value});await loadP()},'Kod z aplikacji wyłączony');return false"><input id="tpw" type="password" placeholder="Hasło rodzica" autocomplete="current-password" style="flex:1 1 200px"><button class="btn bad">Wyłącz kod</button></form>`}
+const setCity=()=>act(async()=>{const r=await fetch(BASE+'/api/city',{method:'POST',headers:{'X-Ekranik':'1','X-Token':token,'Content-Type':'application/json'},body:JSON.stringify({city:$('#ct').value})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Nie udało się.');await loadP()},'Miejscowość zapisana');
 function delSite(i){save({sites:P.config.sites.filter((_,j)=>j!=i)})}
 function addSite(e){e.preventDefault();save({sites:[...P.config.sites,$('#sx').value]},'Strona zablokowana');return false}
 function delAllow(i){save({allowSites:P.config.allowSites.filter((_,j)=>j!=i)})}
 function addAllow(e){e.preventDefault();save({allowSites:[...P.config.allowSites,$('#wx').value]},'Strona dozwolona');return false}
 function parentMsg(e){e.preventDefault();act(async()=>{await api('pmsg',{text:$('#pm').value,popup:$('#pop').checked});$('#pm').value='';await loadMsgs()},$('#pop').checked?'Wysłano i pokazano na ekranie dziecka':'Wysłano');return false}
 function pass(e){e.preventDefault();act(async()=>{await api('password',{old:$('#o').value,password:$('#n').value});e.target.reset()},'Hasło zmienione');return false}
+// ---------- skaner kodów QR ----------
+// Rodzic wybiera, ile minut dać, i skanuje kod z planszy albo panelu dziecka. Bez wpisywania.
+let scanMin=0,scanStream=null,scanLoop=0;
+function openScan(){
+  const d=document.createElement('div');d.id='scan';d.className='scan';d.setAttribute('role','dialog');d.setAttribute('aria-label','Skanowanie kodu QR');
+  d.innerHTML=`<div class="scanbox"><div class="between"><h2>Skanuj kod dziecka</h2><button class="btn" onclick="closeScan()">Zamknij</button></div>
+  <p class="mute small" style="margin-top:6px">Ile czasu dać? Potem skieruj aparat na kod QR na laptopie.</p>
+  <div class="chips">${[[0,'Tyle, ile prosi'],[15,'15 min'],[30,'30 min'],[60,'1 h'],[120,'2 h']].map(([m,l])=>`<button class="chip ${m==scanMin?'on':''}" onclick="scanMin=${m};document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));this.classList.add('on')">${l}</button>`).join('')}</div>
+  <div class="cam"><video id="sv" playsinline muted></video><div class="frame"><i></i><i></i><i></i><i></i><b></b></div><p id="sh" class="camhint">Uruchamiam aparat…</p></div></div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));startCam()}
+function closeScan(){cancelAnimationFrame(scanLoop);scanStream?.getTracks().forEach(t=>t.stop());scanStream=null;const d=$('#scan');if(d){d.classList.remove('on');setTimeout(()=>d.remove(),300)}}
+async function startCam(){
+  if(window.EKscanDemo)return EKscanDemo();
+  const hint=m=>{const h=$('#sh');if(h)h.textContent=m};
+  if(!navigator.mediaDevices?.getUserMedia){hint('Aparat działa tylko w aplikacji rodzica (adres https). W domowym Wi-Fi wpisz 6 cyfr.');return}
+  try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}catch(e){hint('Brak dostępu do aparatu. Zezwól na aparat w ustawieniach przeglądarki albo wpisz 6 cyfr.');return}
+  const v=$('#sv');if(!v){closeScan();return}v.srcObject=scanStream;await v.play().catch(()=>{});hint('Skieruj aparat na kod QR');
+  let det=null;if('BarcodeDetector' in window){try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){}}
+  if(!det&&!window.jsQR){await new Promise(r=>{const s=document.createElement('script');s.src=(window.EKREMOTE?'':BASE+'/')+'jsqr.js';s.onload=s.onerror=r;document.head.appendChild(s)})}
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});let busy=false;
+  const tick=async()=>{if(!$('#sv'))return;scanLoop=requestAnimationFrame(tick);if(busy||v.readyState<2)return;busy=true;
+    try{let txt='';if(det){const r=await det.detect(v);txt=r[0]?.rawValue||''}else if(window.jsQR){const w=Math.min(640,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);txt=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'})?.data||''}
+      if(txt.startsWith('EKRANIK:')){cancelAnimationFrame(scanLoop);await scanned(txt);return}}catch(e){}busy=false};tick()}
+async function scanned(txt){
+  const [,code,dev]=txt.split(':');navigator.vibrate?.(60);
+  const cur=(LS.get('ekDev').split(' · ')[1]||'');
+  if(window.EKREMOTE&&dev&&cur&&dev.toLowerCase()!=cur.toLowerCase().slice(0,20)){scanFail('To kod z innego laptopa ('+dev+'). Wybierz go w zakładce Laptopy i zeskanuj jeszcze raz.');return}
+  try{const j=await api('code',{code,minutes:scanMin});scanOK(j)}catch(e){scanFail(e.message)}}
+function scanOK(j){const d=$('#scan .scanbox');if(!d)return;const w=j.kind=='newapp'?'Program dozwolony':j.kind=='app'||j.kind=='site'?'Odblokowane na '+j.minutes+' min':'Dodano '+j.minutes+' min';
+  scanStream?.getTracks().forEach(t=>t.stop());scanStream=null;
+  d.innerHTML=`<div class="okanim"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg><h2>${esc(w)}</h2><p class="mute">${esc(P?.child||'Dziecko')} już może dalej korzystać z laptopa.</p><button class="btn main" onclick="closeScan()">Gotowe</button></div>`;loadP().catch(()=>{})}
+function scanFail(m){const h=$('#sh');if(h){h.textContent=m;h.classList.add('bad')}setTimeout(()=>{if($('#sh')){$('#sh').classList.remove('bad');startCam()}},3500)}
+function updHTML(u){return `<div class="famok"><span class="pill on"><i></i>Wersja ${esc(u.version)}</span>${u.latest?`<span class="pill">Najnowsza: ${esc(u.latest)}</span>`:''}</div>
+  ${u.newer&&u.notes?`<p style="margin-top:10px"><b>Co nowego:</b> ${esc(u.notes)}</p>`:''}${u.status?`<p class="mute small" style="margin-top:8px">${esc(u.status)}</p>`:''}
+  <div class="row" style="margin-top:12px">${u.newer?`<button class="btn main" ${u.busy?'disabled':''} onclick="updDo('install')">Zainstaluj ${esc(u.latest)}</button>`:''}<button class="btn" ${u.busy?'disabled':''} onclick="updDo('check')">Sprawdź teraz</button></div>`}
+async function loadUpd(){try{const u=await api('update');const b=$('#updbox');if(b)b.innerHTML=updHTML(u);if(u.busy)setTimeout(loadUpd,2000)}catch(e){}}
+const updDo=a=>act(async()=>{const u=await api('update',{action:a});$('#updbox').innerHTML=updHTML({...u,busy:true});setTimeout(loadUpd,1500)});
+function ago2(t){if(!t)return'jeszcze nie';const m=Math.round((Date.now()/1000-t)/60);return m<1?'przed chwilą':m<60?m+' min temu':m<1440?Math.round(m/60)+' h temu':Math.round(m/1440)+' dni temu'}
+async function loadHealth(){try{const h=await api('health'),b=$('#hbox');if(!b)return;const up=h.uptime<3600?Math.round(h.uptime/60)+' min':h.uptime<86400?Math.round(h.uptime/3600)+' h':Math.round(h.uptime/86400)+' dni';
+  const row=(ok,t,d)=>`<div class="hrow"><i class="${ok===null?'nn':ok?'ok':'bad'}"></i><b>${t}</b><span>${d}</span></div>`;
+  b.innerHTML=row(true,'Ekranik działa','wersja '+esc(h.version)+', bez przerwy od '+up)
+   +row(h.child?h.agent:null,'Okno na koncie dziecka',h.child?(h.agent?'działa: plansza, licznik i powiadomienia':'nie odpowiada; uruchomi się samo, a jeśli nie, zrestartuj laptop'):'dziecko teraz nie jest zalogowane')
+   +row(h.remote?(h.tunnel&&h.tunOK!==false):null,'Dostęp spoza domu',!h.remote?'wyłączony':!h.tunnel?'łączę się…':h.tunAt?(h.tunOK?'działa, sprawdzone '+ago2(h.tunAt):'nie odpowiada, Ekranik sam go uruchomi ponownie'):'działa')
+   +row(h.remote?(h.pushAt?h.pushOK:null):null,'Powiadomienia na telefon',!h.remote?'wymagają dostępu spoza domu':h.pushAt?(h.pushOK?'ostatnie wysłane '+ago2(h.pushAt):'ostatnie nie doszło; sprawdź internet'):'jeszcze żadne nie było wysłane')
+   +row(h.updAt?!/nie|błęd|uszkodz|brak/i.test(h.updStatus||''):null,'Aktualizacje','sprawdzone '+ago2(h.updAt)+(h.updStatus?': '+esc(h.updStatus):''))
+   +row(h.weather,'Pogoda na planszy',h.weather?'działa':'brak danych (bez internetu plansza działa dalej)')
+   +row(true,'Dane na dysku',h.dataKB+' KB, historia z '+h.days+' dni (starsze same się usuwają)');
+  clearTimeout(window._ht);window._ht=setTimeout(()=>{if(tab=='ustaw')loadHealth()},15000)}catch(e){}}
+// ---------- podzakładki: zamiast długiego przewijania, kilka krótkich ekranów ----------
+const SUBS={limity:[['Harmonogram',['Harmonogram']],['Limit dzienny',['Dzienny limit']],['Sen i szkoła',['Godziny snu','Czas szkoły']],['Przerwy',['Przerwy']]],
+ ustaw:[['Dziecko',['Dla dziecka','Imiona','Plansza','Napis']],['Telefon i konto',['Konto rodzinne','Dostęp spoza','Aplikacja na telefon']],['Bezpieczeństwo',['Bezpieczeństwo','Pilnowane','Zmiana hasła']],['Stan i aktualizacje',['Aktualizacje','Stan Ekranika','Odinstalowanie']]],
+ kid:[['Poproś i napisz',['Poproś','Wiadomości','Pomoc zdalna','Dzisiejsze prośby']],['Mój dzień',['Mój dzień','Kiedy mogę','Moje gry','Mój tydzień']],['Zadania',['Zadania','Bank czasu']]]};
+const SUB={};
+function subTabs(key){const app=$('#app'),kids=[...app.children];let groups=[];
+  if(key=='blok'){let cur=null;kids.forEach(el=>{if(el.classList.contains('subh')){cur={n:el.querySelector('h2').textContent,els:[]};groups.push(cur);el.remove()}else if(cur)cur.els.push(el)})}
+  else if(SUBS[key]){groups=SUBS[key].map(([n])=>({n,els:[]}));kids.forEach(el=>{const t=el.querySelector('h2')?.textContent||'',i=SUBS[key].findIndex(([,k])=>k.some(x=>t.startsWith(x)));if(i>=0)groups[i].els.push(el);else if(key=='limity'&&!el.matches('section,.subh'))el.dataset.subs='1,2,3'})}
+  groups=groups.filter(g=>g.els.length);if(groups.length<2)return;
+  let cur=Math.min(SUB[key]||0,groups.length-1);
+  const bar=document.createElement('div');bar.className='subnav';bar.setAttribute('role','tablist');
+  bar.innerHTML=`<span class="si" aria-hidden="true"></span>`+groups.map((g,i)=>`<button role="tab" aria-selected="${i==cur}" onclick="subShow('${key}',${i})">${esc(g.n)}</button>`).join('');
+  groups[0].els[0].before(bar);groups.forEach((g,i)=>g.els.forEach(el=>{el.dataset.sub=i;el.hidden=i!=cur}));app.querySelectorAll('[data-subs]').forEach(el=>el.hidden=!el.dataset.subs.split(',').includes(String(cur)));requestAnimationFrame(subInd)}
+function subShow(key,i){SUB[key]=i;document.querySelectorAll('#app [data-sub]').forEach(el=>{const on=+el.dataset.sub==i;if(on&&el.hidden){el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='swapin .45s cubic-bezier(.2,.8,.2,1) both'}else if(!on)el.hidden=true});
+  document.querySelectorAll('#app [data-subs]').forEach(el=>el.hidden=!el.dataset.subs.split(',').includes(String(i)));
+  document.querySelectorAll('.subnav button').forEach((b,j)=>b.setAttribute('aria-selected',j==i));subInd();const n=$('.subnav');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({behavior:'smooth'})}
+function subInd(){const n=$('.subnav'),b=n&&n.querySelector('[aria-selected=true]');if(!b)return;const s=n.querySelector('.si');s.style.width=b.offsetWidth+'px';s.style.transform=`translateX(${b.offsetLeft}px)`;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}
+addEventListener('resize',()=>subInd());
+function famLink(e){e.preventDefault();act(async()=>{await api('family',{login:$('#fl').value,password:$('#fp').value});await loadP()},'Laptop połączony z kontem rodzinnym');return false}
 function copyTopic(){navigator.clipboard?.writeText(P.topic).then(()=>toast('Skopiowano'),()=>toast('Zaznacz temat i skopiuj ręcznie'))}
 function uninst(e){e.preventDefault();act(async()=>{await api('uninstall',{password:$('#ud').value});gone=true;$('#head').innerHTML='';$('#app').innerHTML='<section class="card narrow"><h2>Ekranik został odinstalowany</h2><p class="mute" style="margin-top:6px">Możesz zamknąć tę stronę.</p></section>'});return false}
 
@@ -534,33 +1176,139 @@ async function route(){
     C=await api('child');
     if(!C.setup){if(view!='setup'){view='setup';await drawSetup()}return}
     if(window.EKREMOTE&&location.hash!='#rodzic'){location.hash='rodzic';return}
+    if(location.hash=='#rodzic'&&C.childSession&&!window.EKREMOTE){
+      if(view!='childlock'){view='childlock';$('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>`;$('#app').innerHTML=`<section class="card lockmsg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h2 style="margin-top:14px">Panel rodzica jest na urządzeniu rodzica</h2><p class="mute" style="margin-top:8px">Na koncie dziecka działa tylko panel dziecka. Rodzic zarządza Ekranikiem ze swojego telefonu albo komputera.</p><button class="btn main" style="margin-top:18px" onclick="location.hash=''">Wróć do panelu dziecka</button></section>`}
+      return}
     if(location.hash=='#rodzic'){
       if(!token){if(view!='login'){view='login';drawLogin()}return}
-      if(view!='parent'){view='parent';pend=await api('pending');await loadP();if(tab=='wiad')loadMsgs()}
+      if(view!='parent'){view='parent';pend=await api('pending');await loadP();swapIn();if(tab=='wiad')loadMsgs()}
       else if(tab=='dzis'&&!typing())await loadP();
     }else{
       if(recorder)return;
       msgs=await api('msgs').catch(()=>msgs);
       if(view!='child'||!(typing()||($('#r')&&$('#r').value)||($('#cm')&&$('#cm').value))){view='child';drawChild()}
     }
-  }catch(e){if(e instanceof TypeError)toast('Brak połączenia z Ekranikiem');else toast(e.message)}}
+  }catch(e){if(e instanceof TypeError){if(window.EKREMOTE&&Date.now()-(window._refind||0)>20000){window._refind=Date.now();toast('Laptop zmienił adres, szukam go…');if(await findBase())route()}else toast('Brak połączenia z Ekranikiem')}else toast(e.message)}}
 addEventListener('hashchange',()=>{view='';stopHelp();route()});
-// Aplikacja rodzica z własnego adresu: znajduje laptopa po wiadomości w ntfy (adres tunelu się zmienia).
+// Aplikacja rodzica z własnego adresu. Login i hasło konta rodzinnego wyznaczają tajny temat w ntfy
+// (tak samo liczy go program na laptopie). Laptopy ogłaszają tam swoje adresy, aplikacja je zbiera.
+let FAMPW='';
+const LS={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+async function famTopic(login,pw){
+  const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('ekranik-rodzina:'+login.trim().toLowerCase()),iterations:200000},key,96);
+  return 'ekr-'+[...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const ago=t=>{const m=Math.round((Date.now()/1000-t)/60);return m<2?'przed chwilą':m<60?m+' min temu':Math.round(m/60)+' h temu'};
+async function devices(topic){
+  const r=await fetch('https://ntfy.sh/'+encodeURIComponent(topic)+'/json?poll=1&since=13h');
+  const lines=(await r.text()).trim().split('\n').map(l=>{try{return JSON.parse(l)}catch(e){return{}}});
+  const by={};for(const x of lines){if(!x.click||!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\//.test(x.click))continue;const k=(x.message||'Laptop').replace(/^Laptop:\s*/,'');if(!by[k]||by[k].time<x.time)by[k]={name:k,url:new URL(x.click).origin,time:x.time}}
+  return Object.values(by).sort((a,b)=>b.time-a.time)}
 async function findBase(){
-  let topic='';try{topic=localStorage.getItem('ekTopic')||''}catch(e){}
-  const m=location.hash.match(/^#t=([\w-]{8,64})$/);if(m){topic=m[1];try{localStorage.setItem('ekTopic',topic)}catch(e){}history.replaceState(null,'','#rodzic')}
+  let topic=LS.get('ekTopic');
+  const m=location.hash.match(/^#t=([\w-]{8,64})$/);if(m){topic=m[1];LS.set('ekTopic',topic);history.replaceState(null,'','#rodzic')}
   if(!topic){drawConnect();return false}
-  $('#app').innerHTML='<section class="card narrow"><h2>Szukam laptopa…</h2><p class="mute" style="margin-top:6px">To potrwa chwilę.</p></section>';
-  try{const r=await fetch('https://ntfy.sh/'+encodeURIComponent(topic)+'/json?poll=1&since=13h');const lines=(await r.text()).trim().split('\n').map(l=>{try{return JSON.parse(l)}catch(e){return{}}});
-    const hit=lines.filter(x=>x.click&&/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\//.test(x.click)).pop();
-    if(!hit){drawConnect('Nie widzę laptopa. Sprawdź, czy jest włączony i czy w Ustawieniach panelu jest włączony „Dostęp spoza domu”.');return false}
-    BASE=new URL(hit.click).origin;return true}catch(e){drawConnect('Brak internetu albo serwer powiadomień nie odpowiada.');return false}}
-function drawConnect(err){
   $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>`;
-  $('#app').innerHTML=`<section class="card narrow"><h2>Połącz z laptopem</h2><p class="mute" style="margin-top:6px">Wpisz temat z panelu na laptopie: Ustawienia, potem „Dostęp spoza domu”.</p>${err?`<p class="warn">${esc(err)}</p>`:''}<form onsubmit="event.preventDefault();try{localStorage.setItem('ekTopic',$('#tp').value.trim())}catch(e){}boot();return false"><label class="f" for="tp">Temat</label><input id="tp" class="full" required pattern="[\w-]{8,64}" placeholder="ekranik-…" autocomplete="off"><button class="btn main full" style="margin-top:16px">Połącz</button></form></section>`}
+  $('#app').innerHTML='<section class="card narrow seek"><div class="radar"><i></i><i></i><i></i>'+svg('lap')+'</div><h2>Szukam laptopów…</h2><p class="mute" style="margin-top:6px">Łączę się przez bezpieczny tunel. To potrwa chwilę.</p></section>';
+  let list;try{list=await devices(topic)}catch(e){drawConnect('Brak internetu albo serwer powiadomień nie odpowiada. Spróbuj za chwilę.');return false}
+  if(!list.length){drawConnect(LS.get('ekLogin')?'Nie widzę żadnego laptopa na tym koncie. Sprawdź, czy laptop jest włączony i połączony z internetem, oraz czy login i hasło są takie same jak na laptopie.':'Nie widzę laptopa. Sprawdź, czy jest włączony i czy w Ustawieniach jest włączony „Dostęp spoza domu”.');return false}
+  const want=LS.get('ekDev'),pick=list.find(d=>d.name==want)||(list.length==1?list[0]:null);
+  if(!pick){drawDevices(list);return false}
+  BASE=pick.url;LS.set('ekDev',pick.name);return true}
+function drawDevices(list){
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div><button class="btn" onclick="famOut()">Wyloguj</button>`;
+  $('#app').innerHTML=`<section class="card narrow"><h2>Wybierz laptopa</h2><p class="mute" style="margin-top:6px">Na koncie ${esc(LS.get('ekLogin')||'rodzinnym')} ${list.length<5?'są '+list.length+' laptopy':'jest '+list.length+' laptopów'}.</p><div class="devs">${list.map((d,i)=>`<button class="dev" style="animation-delay:${i*.06}s" onclick="pickDev(${i})"><span class="av">${esc(d.name.trim()[0]||'?')}</span><span><b>${esc(d.name.split(' · ')[0])}</b><small>${esc(d.name.split(' · ')[1]||'laptop')} · ${ago(d.time)}</small></span>${svg('lap')}</button>`).join('')}</div></section>`;
+  window._devs=list}
+function pickDev(i){const d=window._devs[i];LS.set('ekDev',d.name);BASE=d.url;route()}
+function famOut(){LS.set('ekTopic','');LS.set('ekDev','');LS.set('ekLogin','');FAMPW='';setTok('');BASE='';location.hash='rodzic';drawConnect()}
+function drawConnect(err,old){
+  $('#head').innerHTML=`<div class="logo">${LOGO}Ekranik</div>`;
+  $('#app').innerHTML=`<section class="card narrow hero2"><div class="orb">${LOGO}</div><h1 class="ttl">Ekranik</h1><p class="mute" style="margin-top:4px">Aplikacja rodzica</p>${err?`<p class="warn">${esc(err)}</p>`:''}
+  ${old?`<form onsubmit="event.preventDefault();LS.set('ekTopic',$('#tp').value.trim());LS.set('ekLogin','');boot();return false"><label class="f" for="tp">Temat z panelu na laptopie</label><input id="tp" class="full" required pattern="[\\w-]{8,64}" placeholder="ekranik-…" autocomplete="off"><button class="btn main full" style="margin-top:16px">Połącz</button></form><button class="link" onclick="drawConnect()">Mam konto rodzinne</button>`
+  :`<form onsubmit="return famIn(event)"><label class="f" for="fl">Login konta rodzinnego</label><input id="fl" class="full" required minlength="3" maxlength="60" autocomplete="username" value="${esc(LS.get('ekLogin'))}"><label class="f" for="fp">Hasło rodzica</label><input id="fp" type="password" class="full" required minlength="8" autocomplete="current-password"><button class="btn main full" style="margin-top:18px">Zaloguj</button></form><button class="link" onclick="drawConnect('',1)">Laptop bez konta rodzinnego? Wpisz temat</button>`}</section>`}
+function famIn(e){e.preventDefault();const l=$('#fl').value.trim(),p=$('#fp').value,b=e.target.querySelector('button');b.disabled=true;b.textContent='Loguję…';
+  (async()=>{try{const t=await famTopic(l,p);LS.set('ekTopic',t);LS.set('ekLogin',l);LS.set('ekDev','');FAMPW=p;await boot()}catch(x){drawConnect('Ta przeglądarka nie potrafi bezpiecznie policzyć klucza. Otwórz aplikację w Chrome albo Safari.')}})();return false}
+
+/* ===== Szybkie menu (Ctrl+K) ===== */
+const MAC=/Mac|iPhone|iPad/.test(navigator.platform||'');const QMK=MAC?'⌘K':'Ctrl+K';
+let QM=null;
+const qmMsgs=['Za 10 minut obiad!','Kończ grę, czas do nauki','Chodź na kolację','Za 5 minut koniec','Super, że skończyłeś zadanie!','Idź spać, dobranoc'];
+function qmItems(){if(!P)return[];const c=P.config,blocked=c.locked||P.reason=='lock',L=[];
+  const g=(grp,a)=>a.forEach(x=>L.push({grp,...x}));
+  const reqs=P.requests.filter(r=>r.status=='wait');
+  if(pend.help=='wait'||reqs.length)g('Czeka na Ciebie',[
+    ...(pend.help=='wait'?[{k:'help',ic:'dlon',t:'Przejmij kontrolę',d:esc(P.child)+' prosi o pomoc zdalną',hot:1,run:()=>{go('podglad');startHelp()}}]:[]),
+    ...reqs.slice(0,4).map(r=>({ic:'plus',t:'Zgoda: '+(r.kind=='time'||!r.kind?'prośba o '+hm(r.minutes*60):what(r)),d:(r.reason?esc(r.reason)+' · ':'')+'godz. '+r.time,run:()=>doAct('yes',{id:r.id},'Zgoda wysłana')}))]);
+  g('Najważniejsze',[
+    {k:'w',ic:'wiad',t:'Napisz wiadomość',d:'Pojawi się na ekranie dziecka',mode:'msg'},
+    {k:'d',ic:'limity',t:'Przedłuż czas',d:'Dodaj 15 min, 30 min, 1 h…',mode:'time'},
+    {k:'p',ic:'podglad',t:viewTimer?'Wyłącz podgląd':'Podgląd ekranu',d:'Dziecko widzi napis „Rodzic ogląda ekran”',run:()=>{go('podglad');setTimeout(()=>{if(!helpTimer&&$('#vbtn'))toggleView()},60)}},
+    {k:'k',ic:'dlon',t:'Przejmij kontrolę',d:pend.help=='wait'?'Dziecko czeka na pomoc':'Dostępne, gdy dziecko poprosi o pomoc zdalną',off:pend.help!='wait',run:()=>{go('podglad');startHelp()}},
+    {k:'z',ic:'lock',t:blocked?'Odblokuj laptop':'Zablokuj laptop',d:blocked?'Koniec blokady':'Od razu, plansza na cały ekran',red:!blocked,run:()=>blocked?doAct('unlock',{},'Laptop odblokowany'):doAct('lock',{},'Laptop zablokowany')},
+    {k:'s',ic:'qr',t:'Skanuj kod',d:'Kod lub QR z ekranu dziecka',run:()=>{go('dzis');setTimeout(openScan,80)}}]);
+  g('Szybkie akcje',[
+    {ic:'spac',t:'Idź spać',d:'Blokada do 7:00',run:()=>doAct('sleep',{},'Dobranoc! Laptop zablokowany do rana')},
+    {ic:'obiad',t:'Obiad',d:'Blokada na 30 min',run:()=>doAct('dinner',{minutes:30},'Laptop zablokowany na obiad')},
+    {ic:'nauka',t:P.focus?'Zakończ naukę':'Tryb nauki 45 min',d:'Tylko dozwolone programy',run:()=>P.focus?doAct('focusoff',{},'Koniec nauki'):doAct('focus',{minutes:45},'Tryb nauki na 45 min')}]);
+  g('Przejdź do',Object.entries(TABS).map(([k,v],i)=>({ic:k=='zadania'?'zadania':k=='blok'?'blok':k=='ustaw'?'ustaw':k,t:v,d:'Zakładka',kb:String(i+1),run:()=>go(k)})));
+  return L}
+function qmOpen(mode){if(view!='parent'||!P)return;if(QM){qmClose();return}
+  const el=document.createElement('div');el.className='qm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Szybkie menu');
+  el.innerHTML='<div class="qmb"></div>';el.addEventListener('mousedown',e=>{if(e.target==el)qmClose()});
+  document.body.appendChild(el);QM={el,mode:mode||'list',q:'',sel:0,prev:document.activeElement};qmDraw();
+  try{LS.set('ekQmTip','1')}catch(e){}}
+function qmClose(){if(!QM)return;const {el,prev}=QM;QM=null;el.classList.add('out');setTimeout(()=>el.remove(),190);try{prev&&prev.focus&&prev.focus()}catch(e){}}
+function qmVis(){const q=QM.q.trim().toLowerCase();const L=qmItems();if(!q)return L;
+  const n=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');const nq=n(q);
+  return L.filter(x=>n(x.t+' '+x.d.replace(/<[^>]+>/g,'')).includes(nq))}
+function qmDraw(){if(!QM)return;const b=QM.el.querySelector('.qmb');
+  if(QM.mode=='msg'){b.innerHTML=`<div class="qmh"><button class="bk" aria-label="Wróć" onclick="qmBack()">${svg('back')}</button>${svg('wiad')}<b style="flex:1">Wiadomość · ${esc(P.child)}</b><span class="qmk">Esc</span></div>
+    <div class="qmx"><textarea id="qmT" maxlength="500" placeholder="Napisz, co chcesz przekazać…"></textarea>
+    <div class="qmc">${qmMsgs.map((m,i)=>`<button type="button" onclick="qmPick(${i})">${esc(m)}</button>`).join('')}</div>
+    <div class="qmr"><label class="c"><input type="checkbox" id="qmPop" checked>Pokaż na wierzchu ekranu dziecka</label><button class="btn main" onclick="qmSend()">${svg('send')}Wyślij <span class="qmk" style="margin-left:6px;color:inherit;border-color:rgba(0,0,0,.25)">${MAC?'⌘':'Ctrl'}+Enter</span></button></div></div>`;
+    const t=b.querySelector('#qmT');if(!matchMedia('(pointer:coarse)').matches)t.focus();t.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();qmSend()}});return}
+  if(QM.mode=='time'){const T=[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1,5 h'],[120,'2 h']];
+    b.innerHTML=`<div class="qmh"><button class="bk" aria-label="Wróć" onclick="qmBack()">${svg('back')}</button>${svg('limity')}<b style="flex:1">Przedłuż czas · ${qmLeft()<0?'bez limitu':P.reason?'teraz zablokowany':'zostało '+hm(qmLeft())}</b><span class="qmk">Esc</span></div>
+    <div class="qmx"><div class="qmt">${T.map(([m,l],i)=>`<button class="${i==QM.sel?'sel':''}" onclick="qmGrant(${m})"><b>+${l}</b><small>do ${qmEnd(m)}</small><br><span class="qmk">${i+1}</span></button>`).join('')}</div>
+    <p class="mute small">Strzałki i Enter albo klawisze 1–6. Czas dodaje się od razu, laptop odblokuje się sam.</p></div>`;return}
+  const V=qmVis();QM.sel=Math.min(QM.sel,Math.max(0,V.length-1));
+  let h='',lg='';V.forEach((x,i)=>{if(x.grp!=lg){h+=`<div class="qmg">${x.grp}</div>`;lg=x.grp}
+    h+=`<button class="qmi${i==QM.sel?' sel':''}${x.red?' red':''}${x.hot?' hot':''}" data-i="${i}" ${x.off?'disabled':''} onmousemove="qmHover(${i})" onclick="qmRun(${i})"><span class="ic">${svg(x.ic)}</span><span class="tx"><b>${x.t}</b><small>${x.d}</small></span>${x.k&&x.k.length==1?`<span class="qmk">${x.k.toUpperCase()}</span>`:x.kb?`<span class="qmk">${x.kb}</span>`:''}</button>`});
+  const had=b.querySelector('.qmh input');
+  if(!had){b.innerHTML=`<div class="qmh">${svg('zap')}<input id="qmQ" placeholder="Co chcesz zrobić? np. wiadomość, czas, podgląd" autocomplete="off" spellcheck="false" aria-label="Szukaj akcji"><span class="qmk">Esc</span></div><div class="qml" role="listbox"></div>
+    <div class="qmf"><span><span class="qmk">↑↓</span>wybierz</span><span><span class="qmk">Enter</span>zrób</span><span><span class="qmk">W</span><span class="qmk">D</span><span class="qmk">P</span><span class="qmk">K</span>skróty</span><span style="margin-left:auto"><span class="qmk">${QMK}</span>otwórz / zamknij</span></div>`;
+    const inp=b.querySelector('#qmQ');inp.value=QM.q;if(!matchMedia('(pointer:coarse)').matches)inp.focus();inp.addEventListener('input',()=>{QM.q=inp.value;QM.sel=0;qmDraw()})}
+  b.querySelector('.qml').innerHTML=h||'<div class="qme">Nic nie pasuje. Spróbuj „czas”, „wiadomość” albo „blokada”.</div>';
+  b.querySelector('.qmi.sel')?.scrollIntoView({block:'nearest'})}
+function qmLeft(){return P.remaining<0?-1:P.reason?0:Math.max(0,P.remaining||0)}
+function qmEnd(m){const d=new Date(Date.now()+(Math.max(0,qmLeft())+m*60)*1000);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+function qmHover(i){if(QM&&QM.sel!=i){QM.sel=i;QM.el.querySelectorAll('.qmi').forEach(x=>x.classList.toggle('sel',x.dataset.i==i))}}
+function qmBack(){QM.mode='list';QM.sel=0;QM.el.querySelector('.qmb').innerHTML='';qmDraw()}
+function qmRun(i){const x=qmVis()[i];if(!x||x.off)return;if(x.mode){QM.mode=x.mode;QM.sel=x.mode=='time'?1:0;QM.el.querySelector('.qmb').innerHTML='';qmDraw();return}qmClose();x.run()}
+function qmPick(i){const t=$('#qmT');t.value=qmMsgs[i];t.focus()}
+function qmSend(){const t=$('#qmT'),v=t.value.trim();if(!v){t.focus();toast('Wpisz wiadomość albo wybierz gotową');return}const pop=$('#qmPop').checked;qmClose();
+  act(async()=>{await api('pmsg',{text:v,popup:pop});await loadMsgs()},pop?'Wysłano i pokazano na ekranie dziecka':'Wysłano')}
+function qmGrant(m){qmClose();doAct('grant',{minutes:m},'Dodano '+hm(m*60))}
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(e.key=='Escape'&&document.querySelector('#scan.on')){e.preventDefault();closeScan();return}
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&k=='k'){if(view=='parent'&&P){e.preventDefault();qmOpen()}return}
+  if(!QM)return;
+  if(e.key=='Escape'){e.preventDefault();QM.mode=='list'?qmClose():qmBack();return}
+  if(QM.mode=='msg')return;
+  if(QM.mode=='time'){const T=[15,30,45,60,90,120];
+    if(/^[1-6]$/.test(e.key)){e.preventDefault();qmGrant(T[+e.key-1]);return}
+    if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3}[e.key];QM.sel=(QM.sel+d+6)%6;qmDraw();return}
+    if(e.key=='Enter'){e.preventDefault();qmGrant(T[QM.sel])}return}
+  const V=qmVis();
+  if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(!V.length)return;let i=QM.sel;for(let n=0;n<V.length;n++){i=(i+(e.key=='ArrowDown'?1:-1)+V.length)%V.length;if(!V[i].off)break}QM.sel=i;qmDraw();return}
+  if(e.key=='Enter'){e.preventDefault();qmRun(QM.sel);return}
+  if(!QM.q&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const i=V.findIndex(x=>x.k==k||(x.kb&&x.kb==e.key));if(i>=0){e.preventDefault();qmRun(i)}}
+});
+let booted=false;
 async function boot(){
   if(window.EKREMOTE){if(!location.hash.startsWith('#t='))location.hash='rodzic';if(!await findBase())return}
-  route();setInterval(route,8000);setInterval(pollPending,4000)}
+  route();if(!booted){booted=true;setInterval(route,8000);setInterval(pollPending,4000)}}
 if('serviceWorker' in navigator&&!window.EKicon)navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
 </script>
